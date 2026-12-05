@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privileged On-Policy Distillation: Por que mais informação do professor pode piorar o aluno em RAG — arXiv em 5</title>
+<meta name="description" content="Um estudo empírico revela que dar ao professor evidências douradas (gold evidence) na distilação on-policy para RAG não melhora o desempenho; em alguns casos, reduz a precisão devido a falhas na compatibilidade dos tokens.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Privileged On-Policy Distillation: Por que mais informação do professor pode piorar o aluno em RAG">
+<meta property="og:description" content="Um estudo empírico revela que dar ao professor evidências douradas (gold evidence) na distilação on-policy para RAG não melhora o desempenho; em alguns casos, reduz a precisão devido a falhas na compatibilidade dos tokens.">
+<meta property="og:image" content="../../assets/papers/2611.36826/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2611.36826" rel="noopener">arXiv:2611.36826</a>
+    </div>
+    <h1><span class="s" data-s="t">Privileged On-Policy Distillation: Por que mais informação do professor pode piorar o aluno em RAG</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um estudo empírico revela que dar ao professor evidências douradas (gold evidence) na distilação on-policy para RAG não melhora o desempenho; em alguns casos, reduz a precisão devido a falhas na compatibilidade dos tokens.</span></p>
+    <p class="byline">
+      <span>Huang et al.</span>
+      <span>7 min de leitura</span>
+<span>27/11/2026</span>    </p>
+    <div class="listen" data-article="2611.36826" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=tkhIvrX5qsI" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O paradoxo da informação privilegiada</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A distilação de conhecimento é uma técnica padrão onde um modelo estudante aprende imitando as demonstrações de um professor.</span> <span class="s" data-s="b0-p0-s1">No entanto, a Distilação On-Policy (OPD, do inglês On-Policy Distillation) introduz uma nuance crítica: em vez de apenas imitar respostas pré-definidas, o professor avalia as próprias respostas geradas pelo estudante em tempo real.</span> <span class="s" data-s="b0-p0-s2">A ideia é que o estudante receba supervisão baseada nos estados e erros que ele realmente encontra durante a geração, o que deveria levar a uma adaptação mais precisa.</span></p><p><span class="s" data-s="b0-p1-s0">Recentemente, pesquisadores exploraram a &#39;distilação privilegiada&#39;, onde o professor recebe acesso a informações extras durante o treinamento, como respostas corretas (gold answers) ou evidências de suporte (gold evidence).</span> <span class="s" data-s="b0-p1-s1">A intuição é simples: um professor mais informado deveria fornecer uma supervisão mais útil e precisa.</span> <span class="s" data-s="b0-p1-s2">Esta premissa parece natural, especialmente em tarefas complexas de geração aumentada por recuperação (RAG), onde o contexto externo é crucial.</span></p><p><span class="s" data-s="b0-p2-s0">No entanto, um novo paper, &#39;More Informed Teachers, Less Reliable Supervision&#39;, desafia essa intuição.</span> <span class="s" data-s="b0-p2-s1">Os autores, afiliados à Academia Chinesa de Ciências e à Universidade da Academia Chinesa de Ciências, realizaram uma análise empírica rigorosa para testar se a privacidade de informação realmente melhora a OPD.</span> <span class="s" data-s="b0-p2-s2">O resultado foi contra-intuitivo: fornecer evidências douradas ao professor não melhorou consistentemente o desempenho do estudante.</span> <span class="s" data-s="b0-p2-s3">Em alguns conjuntos de dados, a presença dessas evidências até reduziu a precisão (F1 score) do modelo estudante.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.36826/figure1.webp" alt="Gráfico comparando o F1 Score com e sem evidências privilegiadas. Adicionar evidências reduz o F1 em HotpotQA e MuSiQue, mostrando que mais informação não garante melhor supervisão." loading="lazy">
+          <figcaption>
+            Gráfico comparando o F1 Score com e sem evidências privilegiadas. Adicionar evidências reduz o F1 em HotpotQA e MuSiQue, mostrando que mais informação não garante melhor supervisão.
+            <span class="source">Figura 1 do paper · Huang et al., arXiv:2611.36826</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">O mecanismo da Distilação On-Policy (OPD)</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Para entender por que o resultado é surpreendente, é preciso olhar para o mecanismo da OPD.</span> <span class="s" data-s="b2-p0-s1">Na Supervised Fine-Tuning (SFT) tradicional, o modelo é treinado para maximizar a probabilidade de uma sequência de tokens específica (a resposta correta).</span> <span class="s" data-s="b2-p0-s2">É um processo direto: o alvo é conhecido e fixo.</span></p><p><span class="s" data-s="b2-p1-s0">Na OPD, o processo é diferente.</span> <span class="s" data-s="b2-p1-s1">O estudante gera uma resposta livre (free-form response).</span> <span class="s" data-s="b2-p1-s2">O professor, então, atribui um peso (score) a cada token dessa resposta gerada.</span> <span class="s" data-s="b2-p1-s3">Se o professor acha que um token contribui para uma resposta boa, ele recebe um peso positivo; se contribui para algo ruim, um peso negativo.</span> <span class="s" data-s="b2-p1-s4">O estudante é atualizado com base nesses pesos, ajustando seus parâmetros para favorecer os tokens recompensados.</span></p><p><span class="s" data-s="b2-p2-s0">Aqui reside a primeira diferença crucial: na OPD, o estudante é atualizado com base em tokens que ele próprio gerou, não necessariamente na resposta ideal do professor.</span> <span class="s" data-s="b2-p2-s1">Isso significa que a supervisão depende da qualidade da amostra gerada pelo estudante e da capacidade do professor de interpretar corretamente essa amostra específica.</span></p>        <h2><span class="s" data-s="b3-h">A hipótese da informação privilegiada</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Na distilação privilegiada, o professor tem acesso a informações que o estudante não tem durante a inferência, como o documento de suporte correto (gold evidence).</span> <span class="s" data-s="b3-p0-s1">A expectativa é que, ao ver a evidência correta, o professor possa avaliar com mais precisão se a resposta do estudante está alinhada com os fatos.</span></p><p><span class="s" data-s="b3-p1-s0">Os autores testaram isso em tarefas de RAG multi-hop, como HotpotQA, 2WikiMultiHopQA e MuSiQue.</span> <span class="s" data-s="b3-p1-s1">Nessas tarefas, a pergunta requer a integração de informações de múltiplos documentos.</span> <span class="s" data-s="b3-p1-s2">Eles compararam dois cenários: um professor que só vê a pergunta e a resposta (answer-only) e um professor que vê a pergunta, a resposta e a evidência de suporte (evidence-privileged).</span></p><p><span class="s" data-s="b3-p2-s0">Todos os outros fatores foram mantidos constantes: o mesmo modelo estudante, os mesmos documentos recuperados, o mesmo orçamento de treinamento e os mesmos sementes aleatórias.</span> <span class="s" data-s="b3-p2-s1">Isso isolou a variável &#39;informação do professor&#39;, permitindo uma comparação justa do impacto da privacidade de informação.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b4-t">O achado contra-intuitivo</span></h3>
+          <p><span class="s" data-s="b4-c-s0">Adicionar evidências douradas ao professor reduziu o F1 em 2.05 pontos no HotpotQA e 2.72 no MuSiQue, enquanto teve um impacto insignificante (+0.13) no 2Wiki.</span> <span class="s" data-s="b4-c-s1">A informação extra não melhorou a supervisão; em muitos casos, a piorou.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b5-h">Por que a supervisão falha? A tríade de falhas</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Se o professor com evidências é mais sábio, por que o estudante aprende pior?</span> <span class="s" data-s="b5-p0-s1">Os autores propõem três requisitos para que a supervisão do professor se torne útil para o estudante: alcançabilidade (reachability), projeção (projection) e compatibilidade (compatibility).</span></p><p><span class="s" data-s="b5-p1-s0">1.</span> <span class="s" data-s="b5-p1-s1">Alcançabilidade: A resposta gerada pelo estudante deve conter a resposta correta.</span> <span class="s" data-s="b5-p1-s2">Se o estudante não gerar a resposta certa em nenhuma de suas amostras, o professor, por mais informado que seja, não tem nada para recompensar.</span> <span class="s" data-s="b5-p1-s3">A OPD só pode reforçar tokens que já foram gerados.</span></p><p><span class="s" data-s="b5-p2-s0">2.</span> <span class="s" data-s="b5-p2-s1">Projeção: Mesmo que a resposta correta esteja presente, ela precisa ser identificada e mapeada para um candidato de resposta normalizado.</span> <span class="s" data-s="b5-p2-s2">O sistema de avaliação deve ser capaz de reconhecer que a frase gerada corresponde à resposta esperada.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.36826/figure2.webp" alt="Visão geral da análise: mostra como a informação extra do professor pode enfraquecer a OPD e como a análise rastreia a supervisão útil através de alcançabilidade, projeção e compatibilidade." loading="lazy">
+          <figcaption>
+            Visão geral da análise: mostra como a informação extra do professor pode enfraquecer a OPD e como a análise rastreia a supervisão útil através de alcançabilidade, projeção e compatibilidade.
+            <span class="source">Figura 2 do paper · Huang et al., arXiv:2611.36826</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">A falha crítica: Compatibilidade dos Tokens</span></h2>
+<p><span class="s" data-s="b7-p0-s0">É aqui que a privacidade de informação se torna problemática.</span> <span class="s" data-s="b7-p0-s1">O terceiro requisito é a compatibilidade.</span> <span class="s" data-s="b7-p0-s2">O professor deve atribuir pesos positivos aos tokens que compõem a resposta correta.</span></p><p><span class="s" data-s="b7-p1-s0">Os autores descobriram que professores mais informados tendem a selecionar respostas corretas com mais frequência.</span> <span class="s" data-s="b7-p1-s1">No entanto, quando eles atribuem pesos, eles frequentemente falham em recompensar adequadamente os tokens específicos da resposta.</span> <span class="s" data-s="b7-p1-s2">Em vez de focar nos tokens da resposta, o professor pode estar focando nos tokens da evidência ou da explicação.</span></p><p><span class="s" data-s="b7-p2-s0">Por exemplo, se o estudante gera &#39;O G7 Research Group foi formado em 2014&#39;, o professor com evidências pode reconhecer que a resposta está correta, mas atribuir pesos negativos aos tokens &#39;G7 Research Group&#39; porque eles não aparecem exatamente no documento de suporte ou porque o professor está focado na estrutura da evidência.</span> <span class="s" data-s="b7-p2-s1">Isso resulta em um update que penaliza a resposta correta.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.36826/figure3.webp" alt="Exemplo de falha: o professor com evidências identifica a resposta correta, mas atribui pesos incompatíveis aos tokens da resposta, levando a uma atualização negativa para o estudante." loading="lazy">
+          <figcaption>
+            Exemplo de falha: o professor com evidências identifica a resposta correta, mas atribui pesos incompatíveis aos tokens da resposta, levando a uma atualização negativa para o estudante.
+            <span class="source">Figura 3 do paper · Huang et al., arXiv:2611.36826</span>
+          </figcaption>
+        </figure>
+        <aside class="callout">
+          <h3><span class="s" data-s="b9-t">Divergência entre seleção e recompensa</span></h3>
+          <p><span class="s" data-s="b9-c-s0">Em 782 traços analisados, o professor com evidências selecionou uma resposta correta em 60.4% dos casos, mas apenas 21.8% dos spans de resposta receberam pesos compatíveis.</span> <span class="s" data-s="b9-c-s1">A seleção é boa, mas a recompensa é falha.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b10-h">Comparação com SFT: O gap de coerência</span></h2>
+<p><span class="s" data-s="b10-p0-s0">Para confirmar que o problema não é apenas da OPD, mas da forma como a informação é usada, os autores compararam a OPD com a SFT.</span> <span class="s" data-s="b10-p0-s1">Eles criaram um cenário onde a sequência avaliada pela OPD era idêntica à resposta usada na SFT.</span></p><p><span class="s" data-s="b10-p1-s0">A análise revelou que, ao igualar a sequência, a diferença nos gradientes entre OPD e SFT foi reduzida em 93.8% a 99.3% across four datasets.</span> <span class="s" data-s="b10-p1-s1">Isso sugere que a principal fonte de ruído na OPD não é o objetivo em si, mas a desconexão entre o que o professor sabe (evidências) e o que ele recompensa (tokens do estudante).</span></p><p><span class="s" data-s="b10-p2-s0">Intervenções isoladas, como apenas reescalar as recompensas, não foram suficientes para corrigir o problema.</span> <span class="s" data-s="b10-p2-s1">Apenas quando os autores ajustaram a projeção da resposta e a seleção baseada na resposta (answer-aware selection) é que houve melhora, e mesmo assim, apenas quando esses ajustes atacavam o gargalo específico do caso.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.36826/figure4.webp" alt="Dados de ablação: mostram que o professor seleciona respostas corretas com alta frequência, mas falha em recompensar os tokens correspondentes, evidenciando a incompatibilidade." loading="lazy">
+          <figcaption>
+            Dados de ablação: mostram que o professor seleciona respostas corretas com alta frequência, mas falha em recompensar os tokens correspondentes, evidenciando a incompatibilidade.
+            <span class="source">Figura 4 do paper · Huang et al., arXiv:2611.36826</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b12-h">Implicações práticas e limitações</span></h2>
+<p><span class="s" data-s="b12-p0-s0">Este paper tem implicações importantes para o desenvolvimento de sistemas RAG.</span> <span class="s" data-s="b12-p0-s1">Ele nos alerta que adicionar mais contexto ao professor não é uma solução mágica.</span> <span class="s" data-s="b12-p0-s2">Se o mecanismo de recompensa da OPD não for ajustado para garantir que a informação privilegiada se traduza em pesos compatíveis para os tokens do estudante, o treinamento pode se tornar menos eficaz.</span></p><p><span class="s" data-s="b12-p1-s0">Os autores destacam que a privacidade deve se tornar uma supervisão compatível com a resposta.</span> <span class="s" data-s="b12-p1-s1">Isso requer intervenções mais sofisticadas do que apenas fornecer dados extras.</span> <span class="s" data-s="b12-p1-s2">É necessário garantir que o professor &#39;olhe&#39; para os tokens certos e os recompense da maneira certa.</span></p><p><span class="s" data-s="b12-p2-s0">As limitações do estudo incluem o foco em benchmarks de QA multi-hop específicos.</span> <span class="s" data-s="b12-p2-s1">Os autores sugerem que a estrutura de alcançabilidade, projeção e compatibilidade pode ser estendida para geração de texto longo, recuperação em corpus abertos e configurações multilíngues.</span> <span class="s" data-s="b12-p2-s2">Além disso, mais pesquisas são necessárias para entender como essas falhas escalam com diferentes famílias de modelos e técnicas de recuperação.</span></p>        <h2><span class="s" data-s="b13-h">Conclusão</span></h2>
+<p><span class="s" data-s="b13-p0-s0">O paper &#39;More Informed Teachers, Less Reliable Supervision&#39; oferece uma correção importante à narrativa atual de que &#39;mais dados são sempre melhores&#39;.</span> <span class="s" data-s="b13-p0-s1">Na distilação on-policy, a qualidade da supervisão depende não apenas do conhecimento do professor, mas da capacidade de traduzir esse conhecimento em sinais de gradiente úteis para o estudante.</span></p><p><span class="s" data-s="b13-p1-s0">A descoberta de que evidências privilegiadas podem prejudicar o desempenho é um lembrete de que a engenharia de sistemas de IA é complexa e cheia de contra-intuições.</span> <span class="s" data-s="b13-p1-s1">Para avançar, precisamos de métodos que garantam que a informação privilegiada seja projetada de forma compatível com a estrutura de tokens do estudante, e não apenas fornecida como um dado bruto.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Mais informação do professor na distilação on-policy não melhora o desempenho do estudante; em RAG multi-hop, pode reduzir a precisão.</span></li><li><span class="s" data-s="k1">O problema não é a seleção de respostas corretas, mas a incompatibilidade na atribuição de pesos aos tokens da resposta correta.</span></li><li><span class="s" data-s="k2">A supervisão útil requer que a informação privilegiada seja projetada e compatível com os tokens gerados pelo estudante, não apenas disponível.</span></li><li><span class="s" data-s="k3">Intervenções simples de reescalação de recompensas são insuficientes; é necessário ajustar a projeção e a seleção de respostas.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2611.36826" rel="noopener">More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2611.36826" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>
