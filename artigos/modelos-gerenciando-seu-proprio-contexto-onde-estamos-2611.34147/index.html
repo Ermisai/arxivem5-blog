@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos Gerenciando seu Próprio Contexto: Onde Estamos — arXiv em 5</title>
+<meta name="description" content="Um estudo sobre o uso de uma API de contexto que permite ao modelo LLM decidir quando resumir sua própria história, comparando essa abordagem com o controle padrão feito pelo agente.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Modelos Gerenciando seu Próprio Contexto: Onde Estamos">
+<meta property="og:description" content="Um estudo sobre o uso de uma API de contexto que permite ao modelo LLM decidir quando resumir sua própria história, comparando essa abordagem com o controle padrão feito pelo agente.">
+<meta property="og:image" content="../../assets/papers/2611.34147/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2611.34147" rel="noopener">arXiv:2611.34147</a>
+    </div>
+    <h1><span class="s" data-s="t">Modelos Gerenciando seu Próprio Contexto: Onde Estamos</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um estudo sobre o uso de uma API de contexto que permite ao modelo LLM decidir quando resumir sua própria história, comparando essa abordagem com o controle padrão feito pelo agente.</span></p>
+    <p class="byline">
+      <span>Devoto et al.</span>
+      <span>7 min de leitura</span>
+<span>25/11/2026</span>    </p>
+    <div class="listen" data-article="2611.34147" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=nDm-lGCzRBs" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Problema da Memória Limitada</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Os modelos de linguagem (LLMs) operam dentro de uma janela de contexto finita.</span> <span class="s" data-s="b0-p0-s1">À medida que um agente realiza tarefas complexas, sua história de chamadas de ferramenta, saídas e interações cresce, eventualmente preenchendo essa janela.</span> <span class="s" data-s="b0-p0-s2">O fenômeno conhecido como &#39;context rot&#39; (deterioração do contexto) ocorre quando informações relevantes ficam perdidas no meio de uma sequência longa, dificultando a recuperação precisa de dados.</span></p><p><span class="s" data-s="b0-p1-s0">Atualmente, a maioria das &#39;agent harnesses&#39; (estruturas de orquestração de agentes) gerencia esse contexto de forma passiva.</span> <span class="s" data-s="b0-p1-s1">Quando o uso da janela atinge um limite pré-definido, a própria estrutura dispara uma operação de compactação.</span> <span class="s" data-s="b0-p1-s2">Um modelo auxiliar ou o próprio LLM é solicitado a resumir o histórico antigo, e o resumo é inserido no contexto, enquanto os detalhes originais são descartados ou arquivados.</span></p><p><span class="s" data-s="b0-p2-s0">Essa abordagem &#39;harness-driven&#39; (controlada pela estrutura) assume que a estrutura sabe melhor quando e como resumir.</span> <span class="s" data-s="b0-p2-s1">No entanto, ela ignora o conhecimento interno do modelo sobre o que é relevante naquele momento específico.</span> <span class="s" data-s="b0-p2-s2">O paper &#39;Letting Models Manage Their Own Context: Where We Stand&#39;, da NVIDIA, propõe inverter essa lógica: permitir que o modelo decida quando e como compactar seu próprio contexto através de uma API dedicada.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.34147/figure1.webp" alt="Comparação visual entre o gerenciamento de contexto tradicional, onde a estrutura dispara o resumo automaticamente, e o gerenciamento orientado pelo modelo, onde o LLM edita seu próprio contexto durante a execução." loading="lazy">
+          <figcaption>
+            Comparação visual entre o gerenciamento de contexto tradicional, onde a estrutura dispara o resumo automaticamente, e o gerenciamento orientado pelo modelo, onde o LLM edita seu próprio contexto durante a execução.
+            <span class="source">Figura 1 do paper · Devoto et al., arXiv:2611.34147</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">A Abordagem Model-Driven</span></h2>
+<p><span class="s" data-s="b2-p0-s0">A proposta central é o uso de uma API de contexto que concede ao modelo o controle direto sobre sua janela de atenção.</span> <span class="s" data-s="b2-p0-s1">Em vez de esperar um limite rígido, o modelo pode, a qualquer momento, escolher quais partes do histórico compactar, quais manter intactas e quais arquivar.</span> <span class="s" data-s="b2-p0-s2">Isso transforma a gestão de memória em uma ação ativa e contínua, integrada ao raciocínio do agente.</span></p><p><span class="s" data-s="b2-p1-s0">Os autores implementaram essa funcionalidade no NOOA (NVIDIA Open Agent Orchestrator), uma estrutura de agente de código aberto.</span> <span class="s" data-s="b2-p1-s1">O objetivo era comparar duas estratégias: a padrão, onde a estrutura gerencia a compactação, e a nova, onde o modelo usa a API para editar seu próprio contexto.</span> <span class="s" data-s="b2-p1-s2">O experimento foi conduzido em tarefas de pesquisa de documentos e engenharia de machine learning, utilizando orçamentos de contexto que variam de 8K a 512K tokens.</span></p>        <h2><span class="s" data-s="b3-h">Resultados de Precisão e Eficiência</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Os resultados indicam que modelos que utilizam a API de contexto de forma eficaz alcançam maior precisão.</span> <span class="s" data-s="b3-p0-s1">O ganho é mais pronunciado em orçamentos de contexto apertados.</span> <span class="s" data-s="b3-p0-s2">Por exemplo, no benchmark OfficeQA Pro v2, com uma janela de 32K tokens, o modelo GPT 6.1 Sol quase triplicou sua pontuação, passando de 21% para 56%, quando comparado à abordagem tradicional controlada pela estrutura.</span></p><p><span class="s" data-s="b3-p1-s0">Além da precisão, houve uma melhoria significativa na eficiência de tokens.</span> <span class="s" data-s="b3-p1-s1">O modelo Kimi, ao usar o gerenciamento orientado pelo modelo, obteve ganhos de desempenho utilizando até 41% menos tokens de entrada.</span> <span class="s" data-s="b3-p1-s2">Isso sugere que, ao permitir que o modelo decida o que é essencial manter no contexto imediato, evita-se o ruído desnecessário que consome a janela de atenção e dilui a informação relevante.</span></p><p><span class="s" data-s="b3-p2-s0">A figura abaixo ilustra a relação entre a pontuação obtida e o orçamento de contexto disponível.</span> <span class="s" data-s="b3-p2-s1">Nota-se uma divergência clara entre os modelos que se adaptam bem à API e aqueles que não a utilizam eficientemente, reforçando que o potencial da técnica depende da capacidade do modelo de entender sua própria memória.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.34147/figure3.webp" alt="Gráfico mostrando a pontuação versus o orçamento de contexto. Modelos que usam a API de contexto (model-driven) superam consistentemente a abordagem padrão (harness-driven), especialmente em janelas menores." loading="lazy">
+          <figcaption>
+            Gráfico mostrando a pontuação versus o orçamento de contexto. Modelos que usam a API de contexto (model-driven) superam consistentemente a abordagem padrão (harness-driven), especialmente em janelas menores.
+            <span class="source">Figura 3 do paper · Devoto et al., arXiv:2611.34147</span>
+          </figcaption>
+        </figure>
+        <aside class="callout">
+          <h3><span class="s" data-s="b5-t">A Variabilidade do Uso da API</span></h3>
+          <p><span class="s" data-s="b5-c-s0">Nem todos os modelos usam a API da mesma forma.</span> <span class="s" data-s="b5-c-s1">Alguns raramente a invocam, outros compactam de forma agressiva e em grandes blocos, e alguns o fazem muito antes do necessário.</span> <span class="s" data-s="b5-c-s2">O timing da compactação também é sensível a mudanças no prompt, o que indica que o treinamento atual não padronizou esse comportamento.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b6-h">Heterogeneidade no Comportamento dos Modelos</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Um dos achados mais importantes do paper é a grande variabilidade no comportamento dos modelos.</span> <span class="s" data-s="b6-p0-s1">A capacidade de gerenciar o contexto não é uniforme.</span> <span class="s" data-s="b6-p0-s2">Alguns modelos usam a API de forma esparsa, confiando na estrutura para lidar com a memória.</span> <span class="s" data-s="b6-p0-s3">Outros adotam uma estratégia agressiva, compactando o histórico em etapas grandes assim que sentem que a janela está ficando cheia.</span></p><p><span class="s" data-s="b6-p1-s0">Outros modelos, no entanto, tendem a compactar cedo demais, antes de realmente precisar, o que pode levar à perda prematura de informações que ainda seriam úteis.</span> <span class="s" data-s="b6-p1-s1">Essa inconsistência sugere que os modelos atuais não possuem uma &#39;intuição&#39; nativa e consistente sobre a gestão de sua própria janela de contexto.</span> <span class="s" data-s="b6-p1-s2">O comportamento é altamente dependente do prompt e da configuração inicial, o que torna o resultado menos previsível em cenários de produção sem ajuste fino.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.34147/figure10.webp" alt="Relação entre a pontuação final e o total de tokens de entrada consumidos. O gráfico demonstra que o gerenciamento orientado pelo modelo pode alcançar resultados superiores com um consumo total de tokens significativamente menor." loading="lazy">
+          <figcaption>
+            Relação entre a pontuação final e o total de tokens de entrada consumidos. O gráfico demonstra que o gerenciamento orientado pelo modelo pode alcançar resultados superiores com um consumo total de tokens significativamente menor.
+            <span class="source">Figura 10 do paper · Devoto et al., arXiv:2611.34147</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Otimização de Inferência com KV Cache</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Além da precisão, o paper aborda a eficiência computacional.</span> <span class="s" data-s="b8-p0-s1">Em sistemas tradicionais, quando o contexto é editado (por exemplo, ao inserir um resumo no meio da história), o motor de inferência precisa recalcular o estado de atenção para todos os tokens subsequentes.</span> <span class="s" data-s="b8-p0-s2">Isso ocorre porque o mecanismo de atenção é sequencial e sensível a mudanças na sequência de entrada.</span></p><p><span class="s" data-s="b8-p1-s0">Os autores demonstram que motores de inferência podem ser otimizados para tornar as edições de contexto mais baratas.</span> <span class="s" data-s="b8-p1-s1">A técnica envolve reutilizar o &#39;KV cache&#39; (os vetores de chave e valor calculados para os tokens já processados) do sufixo inalterado.</span> <span class="s" data-s="b8-p1-s2">Em uma edição de contexto, apenas o prefixo (o início da história) é modificado.</span> <span class="s" data-s="b8-p1-s3">Os tokens que permanecem no final da sequência não mudam, portanto, seus cálculos de atenção já estão prontos e podem ser reaproveitados.</span></p><p><span class="s" data-s="b8-p2-s0">Ao implementar essa reutilização do KV cache para o sufixo inalterado, os autores conseguiram cortar o custo de computação de pré-processamento (prefill) em até 15% por solicitação, sem nenhuma perda mensurável na precisão do modelo.</span> <span class="s" data-s="b8-p2-s1">Isso é crucial para tornar a abordagem model-driven viável em larga escala, pois a compactação frequente pode se tornar um gargalo computacional se não for otimizada.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.34147/figure13.webp" alt="Comparação do uso de KV cache. A reutilização do sufixo (suffix KV reuse) reduz o número de tokens pré-processados por solicitação em comparação com o caching de prefixo padrão, mantendo a mesma precisão." loading="lazy">
+          <figcaption>
+            Comparação do uso de KV cache. A reutilização do sufixo (suffix KV reuse) reduz o número de tokens pré-processados por solicitação em comparação com o caching de prefixo padrão, mantendo a mesma precisão.
+            <span class="source">Figura 13 do paper · Devoto et al., arXiv:2611.34147</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b10-h">Limitações e Considerações</span></h2>
+<p><span class="s" data-s="b10-p0-s0">Apesar dos resultados promissores, o paper destaca limitações importantes.</span> <span class="s" data-s="b10-p0-s1">A eficácia da API de contexto depende fortemente do modelo específico e de como ele foi treinado.</span> <span class="s" data-s="b10-p0-s2">Modelos que não foram explicitamente treinados para gerenciar seu próprio contexto podem não usar a API de forma eficaz, às vezes piorando o desempenho ao comparar com a abordagem passiva da estrutura.</span></p><p><span class="s" data-s="b10-p1-s0">Além disso, a timing da compactação é instável.</span> <span class="s" data-s="b10-p1-s1">Pequenas alterações no prompt podem mudar drasticamente quando o modelo decide compactar, o que introduz uma variabilidade indesejada em sistemas que exigem previsibilidade.</span> <span class="s" data-s="b10-p1-s2">Isso indica que, embora a arquitetura seja sólida, o treinamento dos modelos ainda precisa evoluir para internalizar melhor essa responsabilidade.</span></p><p><span class="s" data-s="b10-p2-s0">O estudo também se concentra em tarefas específicas de pesquisa e engenharia.</span> <span class="s" data-s="b10-p2-s1">Não está claro se os mesmos ganhos se aplicam a outros domínios, como geração criativa ou conversação casual, onde a retenção de detalhes finos pode ser mais crítica do que a síntese de informações técnicas.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b11-t">Fronteira de Co-design</span></h3>
+          <p><span class="s" data-s="b11-c-s0">O paper conclui que o futuro do gerenciamento de contexto exige um co-design entre modelos e motores de inferência.</span> <span class="s" data-s="b11-c-s1">Modelos precisam ser treinados para gerenciar sua própria memória, e os motores precisam suportar edições eficientes de contexto através da manipulação avançada do KV cache.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b12-h">Conclusão: Um Novo Paradigma de Co-design</span></h2>
+<p><span class="s" data-s="b12-p0-s0">O estudo aponta para uma nova fronteira no design de agentes de IA.</span> <span class="s" data-s="b12-p0-s1">A separação rígida entre o modelo (que raciocina) e a estrutura (que gerencia a memória) está se tornando obsoleta.</span> <span class="s" data-s="b12-p0-s2">Permitir que o modelo tenha controle direto sobre sua janela de atenção, através de APIs dedicadas, oferece um caminho para maior precisão e eficiência, especialmente em cenários com restrições de recursos.</span></p><p><span class="s" data-s="b12-p1-s0">No entanto, isso não é uma solução mágica.</span> <span class="s" data-s="b12-p1-s1">A implementação eficaz requer um esforço conjunto.</span> <span class="s" data-s="b12-p1-s2">Os modelos precisam ser ajustados para tomar decisões inteligentes sobre o que manter e o que resumir.</span> <span class="s" data-s="b12-p1-s3">Simultaneamente, os motores de inferência precisam evoluir para suportar essas edições dinâmicas de forma eficiente, aproveitando técnicas como a reutilização do KV cache de sufixos.</span></p><p><span class="s" data-s="b12-p2-s0">Para desenvolvedores e cientistas de dados, a mensagem é clara: a gestão de contexto não deve ser mais um problema resolvido apenas pela infraestrutura externa.</span> <span class="s" data-s="b12-p2-s1">À medida que os modelos se tornam mais capazes, a autonomia sobre sua própria memória será um componente crítico para a construção de agentes robustos e escaláveis.</span> <span class="s" data-s="b12-p2-s2">O paper da NVIDIA serve como um ponto de partida importante para essa transição, demonstrando tanto o potencial quanto os desafios técnicos que ainda precisam ser superados.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Modelos com controle direto sobre o contexto alcançam maior precisão, especialmente em janelas de 32K tokens.</span></li><li><span class="s" data-s="k1">A estratégia reduz o consumo de tokens em até 41% sem perder desempenho nas tarefas avaliadas.</span></li><li><span class="s" data-s="k2">O uso da API varia drasticamente entre modelos; alguns compactam cedo demais, outros nunca o fazem.</span></li><li><span class="s" data-s="k3">Reutilizar o KV cache de sufixos inalterados pode cortar o custo de pré-processamento em até 15%.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2611.34147" rel="noopener">Letting Models Manage Their Own Context: Where We Stand</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2611.34147" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABot-World-0.5: Escalando a Inteligência Física com Causalidade — arXiv em 5</title>
+<meta name="description" content="O paper do AMAP CV Lab propõe que o realismo visual não é o gargalo, mas sim a consistência causal. Apresentamos a arquitetura e os resultados de modelos que aprendem consequências físicas escaláveis.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ABot-World-0.5: Escalando a Inteligência Física com Causalidade">
+<meta property="og:description" content="O paper do AMAP CV Lab propõe que o realismo visual não é o gargalo, mas sim a consistência causal. Apresentamos a arquitetura e os resultados de modelos que aprendem consequências físicas escaláveis.">
+<meta property="og:image" content="../../assets/papers/2612.05986/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Vídeo</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.05986" rel="noopener">arXiv:2612.05986</a>
+    </div>
+    <h1><span class="s" data-s="t">ABot-World-0.5: Escalando a Inteligência Física com Causalidade</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper do AMAP CV Lab propõe que o realismo visual não é o gargalo, mas sim a consistência causal.</span> <span class="s" data-s="d-s1">Apresentamos a arquitetura e os resultados de modelos que aprendem consequências físicas escaláveis.</span></p>
+    <p class="byline">
+      <span>Jiang et al.</span>
+      <span>7 min de leitura</span>
+<span>03/12/2026</span>    </p>
+    <div class="listen" data-article="2612.05986" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=6DUI5FFSZl8" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Problema da Desconexão Física</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A geração de vídeo por IA evoluiu rapidamente de clipes estáticos para cenas dinâmicas onde personagens e objetos interagem.</span> <span class="s" data-s="b0-p0-s1">No entanto, a maioria dos modelos atuais falha em uma propriedade fundamental: a consistência causal.</span> <span class="s" data-s="b0-p0-s2">Em muitos sistemas, um personagem pode atravessar uma parede ou um objeto pode cair sem seguir a gravidade.</span> <span class="s" data-s="b0-p0-s3">Isso ocorre porque os modelos são treinados para prever pixels plausíveis, não para simular um mundo com regras físicas imutáveis.</span></p><p><span class="s" data-s="b0-p1-s0">O paper ABot-World-0.5, da equipe do AMAP CV Lab da Alibaba Group, identifica que o próximo passo não é aumentar a resolução ou o realismo estético, mas garantir o que eles chamam de &#39;Chain of Causation&#39; (CoC).</span> <span class="s" data-s="b0-p1-s1">A CoC é a garantia de que cada ação altera o estado da cena e que essa alteração dita o que acontece em seguida.</span> <span class="s" data-s="b0-p1-s2">Sem isso, o mundo é apenas uma alucinação visual desconectada, inútil para simulações ou jogos interativos.</span></p><p><span class="s" data-s="b0-p2-s0">Para resolver isso, os autores não criaram um novo tipo de física do zero, mas sim uma infraestrutura de dados e treinamento que força o modelo a aprender a física.</span> <span class="s" data-s="b0-p2-s1">Eles introduzem dois modelos: Iris-5B, focado em vídeo condicionado a ações, e Halo-30B, que gera áudio e vídeo sincronizados nativamente.</span> <span class="s" data-s="b0-p2-s2">O foco do paper é demonstrar como escalar a quantidade de dados de interação e a capacidade do modelo melhora drasticamente a confiabilidade física.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.05986/figure1.webp" alt="Diversidade de agentes e ambientes no ABot-World-0.5, mostrando desde interações humanas até veículos e combate, evidenciando a amplitude das simulações físicas." loading="lazy">
+          <figcaption>
+            Diversidade de agentes e ambientes no ABot-World-0.5, mostrando desde interações humanas até veículos e combate, evidenciando a amplitude das simulações físicas.
+            <span class="source">Figura 1 do paper · Jiang et al., arXiv:2612.05986</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">A Arquitetura: Iris e Halo</span></h2>
+<p><span class="s" data-s="b2-p0-s0">A proposta central é comparar e escalar dois modelos de tamanhos diferentes.</span> <span class="s" data-s="b2-p0-s1">O Iris-5B é um modelo de 5 bilhões de parâmetros que gera vídeo condicionado à ação do usuário.</span> <span class="s" data-s="b2-p0-s2">Ele serve como base para entender como a interação afeta o estado visual.</span> <span class="s" data-s="b2-p0-s3">O Halo-30B, com 30 bilhões de parâmetros, é uma arquitetura mais complexa baseada em Diffusion Transformer (DiT) que gera vídeo e áudio simultaneamente.</span> <span class="s" data-s="b2-p0-s4">A chave do Halo não é apenas a quantidade de parâmetros, mas sua capacidade de processar tokens de áudio e vídeo de forma bidirecional, permitindo que o som influencie a geração visual e vice-versa.</span></p><p><span class="s" data-s="b2-p1-s0">Ambos os modelos operam em um loop de geração contínua.</span> <span class="s" data-s="b2-p1-s1">Diferente de gerar um vídeo de 10 segundos de uma vez, o sistema gera chunks (pedaços) de vídeo enquanto o usuário interage.</span> <span class="s" data-s="b2-p1-s2">Isso permite que o modelo ajuste a física em tempo real.</span> <span class="s" data-s="b2-p1-s3">Se o usuário empurra uma caixa, o modelo deve prever o movimento da caixa e as reações do ambiente nos próximos frames, mantendo a coerência com o que foi gerado anteriormente.</span> <span class="s" data-s="b2-p1-s4">O Halo-30B é projetado para suportar essa latência baixa, gerando vídeo em 720p a 24 FPS com áudio sincronizado.</span></p>        <h2><span class="s" data-s="b3-h">O Pipeline de Dados: PhysTracer e EventAlign</span></h2>
+<p><span class="s" data-s="b3-p0-s0">O gargalo para treinar modelos de física não é a falta de vídeos, mas a falta de anotações causais.</span> <span class="s" data-s="b3-p0-s1">Vídeos comuns mostram eventos, mas não explicam as relações de causa e efeito estruturadas.</span> <span class="s" data-s="b3-p0-s2">Para isso, os autores criaram o PhysTracer.</span> <span class="s" data-s="b3-p0-s3">Este pipeline não apenas coleta vídeos, mas os anota temporalmente, identificando exatamente quando uma ação começa, qual é a consequência física imediata e qual é o estado final da cena.</span> <span class="s" data-s="b3-p0-s4">Sem essa granularidade, o modelo não sabe qual evento deve ser associado a qual mudança visual.</span></p><p><span class="s" data-s="b3-p1-s0">Com os dados anotados, o sistema EventAlign entra em ação.</span> <span class="s" data-s="b3-p1-s1">Durante o treinamento, o modelo recebe prompts locais (descrições de eventos específicos, como &#39;pulo&#39; ou &#39;colisão&#39;) e os alinha com os latents de vídeo e áudio correspondentes.</span> <span class="s" data-s="b3-p1-s2">O mecanismo usa máscaras de atenção para garantir que o prompt específico afete apenas a região temporal correta, mas permita que o modelo &#39;olhe&#39; para o contexto ao redor.</span> <span class="s" data-s="b3-p1-s3">Isso ensina o modelo a entender que um evento não é isolado; ele é parte de uma sequência causal.</span> <span class="s" data-s="b3-p1-s4">O prompt diz &#39;o personagem cai&#39;, e o modelo aprende a gerar a animação da queda e o som do impacto simultaneamente.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.05986/figure2.webp" alt="Diagrama do pipeline PhysTracer e do ciclo de autoaperfeiçoamento físico (RSI), mostrando como falhas na simulação geram novos dados de treinamento para corrigir o modelo." loading="lazy">
+          <figcaption>
+            Diagrama do pipeline PhysTracer e do ciclo de autoaperfeiçoamento físico (RSI), mostrando como falhas na simulação geram novos dados de treinamento para corrigir o modelo.
+            <span class="source">Figura 2 do paper · Jiang et al., arXiv:2612.05986</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b5-h">Autoaperfeiçoamento Guiado por Física (RSI)</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Um dos pontos mais técnicos e interessantes do paper é o uso de Recursive Self-Improvement (RSI) guiado por física.</span> <span class="s" data-s="b5-p0-s1">Em vez de apenas coletar dados estáticos, o sistema usa o próprio modelo para identificar suas falhas.</span> <span class="s" data-s="b5-p0-s2">Se o modelo gera um vídeo onde um personagem entra na água, mas a superfície não mostra ondulações (falha na física de superfície), o sistema registra isso como um erro.</span></p><p><span class="s" data-s="b5-p1-s0">O RSI usa esses erros para guiar a seleção de novos dados.</span> <span class="s" data-s="b5-p1-s1">O sistema procura especificamente por clipes de treinamento que mostrem a consequência física correta que faltou (no caso, as ondulações na água).</span> <span class="s" data-s="b5-p1-s2">Ao adicionar esses clipes ao corpus de treinamento, o modelo é retreinado para corrigir a lacuna.</span> <span class="s" data-s="b5-p1-s3">Isso cria um ciclo virtuoso: o modelo falha em uma área física, o sistema coleta dados específicos para essa falha, e o modelo melhora nessa área.</span> <span class="s" data-s="b5-p1-s4">Isso é crucial porque a cobertura completa de todas as interações físicas possíveis é infinita; o RSI foca o esforço de dados onde o modelo é mais fraco.</span></p>        <h2><span class="s" data-s="b6-h">Inferência e Controle: FantasyDecoder e FantasyEvo</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Treinar o modelo é apenas metade da batalha; a inferência em tempo real é o outro.</span> <span class="s" data-s="b6-p0-s1">Para gerar vídeo e áudio rapidamente, o Halo-30B utiliza poucas etapas de distilação causal (few-step causal distillation).</span> <span class="s" data-s="b6-p0-s2">Isso reduz o número de passos de denoising necessários para gerar um frame, acelerando a geração sem perder muita qualidade.</span> <span class="s" data-s="b6-p0-s3">O FantasyDecoder então streama esses dados, permitindo que o áudio e o vídeo sejam entregues ao usuário com sincronia perfeita, mesmo em conexões de rede variáveis.</span></p><p><span class="s" data-s="b6-p1-s0">Para o controle do usuário, o paper introduz o FantasyEvo.</span> <span class="s" data-s="b6-p1-s1">Em vez de o usuário digitar prompts longos e complexos, o FantasyEvo evolui &#39;prompt harnesses&#39; (estruturas de prompt) offline.</span> <span class="s" data-s="b6-p1-s2">Ele pega feedback das rollouts (gerações anteriores) e refina como as instruções do usuário são traduzidas em prompts estruturados que o modelo entende melhor.</span> <span class="s" data-s="b6-p1-s3">Isso permite um direcionamento preciso de eventos futuros, como &#39;traga um carro vermelho para a estrada&#39;, mantendo a consistência física do ambiente existente.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.05986/figure4.webp" alt="Arquitetura do Halo: processamento bidirecional de áudio e vídeo com o mecanismo EventAlign alinhando prompts locais aos latents temporais correspondentes." loading="lazy">
+          <figcaption>
+            Arquitetura do Halo: processamento bidirecional de áudio e vídeo com o mecanismo EventAlign alinhando prompts locais aos latents temporais correspondentes.
+            <span class="source">Figura 4 do paper · Jiang et al., arXiv:2612.05986</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Resultados: Escalabilidade e Consistência</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Os resultados do paper são avaliados através de um benchmark de física dedicado e comparações com outros modelos de mundo interativo.</span> <span class="s" data-s="b8-p0-s1">O benchmark testa cinco dimensões: colisão, gravidade, contato com NPCs, interação com superfícies e memória de longo prazo.</span> <span class="s" data-s="b8-p0-s2">A métrica principal é a &#39;Causal Fidelity&#39;, onde um juiz baseado em LLM (Qwen3.8-27B) avalia se as consequências físicas são naturais e consistentes.</span></p><p><span class="s" data-s="b8-p1-s0">O achado mais importante é a relação entre escala de dados e precisão física.</span> <span class="s" data-s="b8-p1-s1">Ao escalar o conjunto de treinamento de 150K para 1.2M amostras, a confiabilidade física dos modelos mais que dobrou.</span> <span class="s" data-s="b8-p1-s2">Fenômenos que antes eram quase falhos, como a gravidade e colisões, tornaram-se comportamentos consistentes.</span> <span class="s" data-s="b8-p1-s3">Isso valida a hipótese de que a física é uma propriedade que escala linearmente com a quantidade e qualidade dos dados de interação, não apenas com o tamanho do modelo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.05986/figure10.webp" alt="Gráfico de desempenho: o Halo-30B supera o Iris-5B e escala melhor com mais dados, alcançando pontuações mais altas em consistência física com 37,5% menos dados." loading="lazy">
+          <figcaption>
+            Gráfico de desempenho: o Halo-30B supera o Iris-5B e escala melhor com mais dados, alcançando pontuações mais altas em consistência física com 37,5% menos dados.
+            <span class="source">Figura 10 do paper · Jiang et al., arXiv:2612.05986</span>
+          </figcaption>
+        </figure>
+        <aside class="callout">
+          <h3><span class="s" data-s="b10-t">O Salto do Halo-30B</span></h3>
+          <p><span class="s" data-s="b10-c-s0">Enquanto o Iris-5B atinge um platô de desempenho em memória de longo prazo e reações de múltiplos agentes com 5B de parâmetros, o Halo-30B quebra esse limite.</span> <span class="s" data-s="b10-c-s1">Além disso, o Halo alcançou pontuações superiores às do Iris-5B treinado com o máximo de dados (1.2M), usando apenas 37,5% menos amostras.</span> <span class="s" data-s="b10-c-s2">Isso sugere que a arquitetura multimodal nativa do Halo é mais eficiente na aprendizagem causal.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b11-h">Limitações e Escopo</span></h2>
+<p><span class="s" data-s="b11-p0-s0">Apesar dos avanços, o paper reconhece limitações claras.</span> <span class="s" data-s="b11-p0-s1">A memória de longo prazo e as reações de múltiplos agentes ainda são áreas onde o modelo pode falhar, especialmente em cenários muito complexos.</span> <span class="s" data-s="b11-p0-s2">O sistema depende fortemente da qualidade do PhysTracer; se os dados anotados tiverem ruídos ou falhas na causalidade, o modelo aprenderá essas falhas.</span> <span class="s" data-s="b11-p0-s3">Além disso, a avaliação é feita principalmente com um juiz baseado em LLM, que, embora poderoso, pode não capturar todas as nuances físicas sutis que um simulador físico tradicional (como MuJoCo) detectaria.</span></p><p><span class="s" data-s="b11-p1-s0">Outra limitação é o escopo dos materiais e superfícies.</span> <span class="s" data-s="b11-p1-s1">O benchmark cobre água, neve, areia e grama, mas interações com materiais mais complexos ou deformáveis (como tecidos finos ou fluidos viscosos) não são o foco principal.</span> <span class="s" data-s="b11-p1-s2">O modelo funciona bem dentro do domínio dos dados de treinamento; fora desse domínio, a física pode quebrar.</span> <span class="s" data-s="b11-p1-s3">O paper não afirma ter resolvido a simulação física geral, mas sim ter criado um caminho prático para mundos interativos com consequências previsíveis.</span></p>        <h2><span class="s" data-s="b12-h">Conclusão: O Fim da Alucinação Solta</span></h2>
+<p><span class="s" data-s="b12-p0-s0">O ABot-World-0.5 representa uma mudança de paradigma na geração de vídeo interativo.</span> <span class="s" data-s="b12-p0-s1">Ao priorizar a Chain of Causation, os autores do AMAP CV Lab mostram que a inteligência física pode ser escalada através de dados anotados causalmente e arquiteturas multimodais robustas.</span> <span class="s" data-s="b12-p0-s2">A combinação de PhysTracer, EventAlign e RSI cria um ciclo de melhoria contínua que transforma falhas de simulação em oportunidades de aprendizado.</span></p><p><span class="s" data-s="b12-p1-s0">Para desenvolvedores e cientistas de dados, a lição é clara: a qualidade da interação depende da qualidade da causalidade nos dados.</span> <span class="s" data-s="b12-p1-s1">Modelos maiores ajudam, mas sem um pipeline de dados que respeite as leis de causa e efeito, o modelo continuará alucinando.</span> <span class="s" data-s="b12-p1-s2">O ABot-World-0.5 não é apenas um gerador de vídeo; é uma infraestrutura para mundos virtuais onde as ações têm consequências reais, permitindo que agentes e humanos explorem, testem hipóteses e aprendam com resultados previsíveis.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">A consistência causal (Chain of Causation) é mais crítica que o realismo visual para mundos interativos confiáveis.</span></li><li><span class="s" data-s="k1">O pipeline PhysTracer e o EventAlign permitem alinhar eventos físicos específicos com latents de áudio e vídeo.</span></li><li><span class="s" data-s="k2">O RSI (Recursive Self-Improvement) usa falhas de física para gerar dados de treinamento focados, corrigindo o modelo iterativamente.</span></li><li><span class="s" data-s="k3">O Halo-30B supera o Iris-5B em eficiência, alcançando melhor física com menos dados graças à sua arquitetura multimodal nativa.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.05986" rel="noopener">ABot-World-0.5: Reliable Physical Intelligence via Scaling</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.05986" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

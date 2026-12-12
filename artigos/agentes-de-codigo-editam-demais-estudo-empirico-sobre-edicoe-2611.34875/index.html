@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes de código editam demais? Estudo empírico sobre edições desnecessárias — arXiv em 5</title>
+<meta name="description" content="Um estudo da Microsoft analisa 7.660 patches de agentes, introduzindo o método DRA para separar o código necessário do ruído e comparar a eficiência de 18 modelos com desenvolvedores humanos.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agentes de código editam demais? Estudo empírico sobre edições desnecessárias">
+<meta property="og:description" content="Um estudo da Microsoft analisa 7.660 patches de agentes, introduzindo o método DRA para separar o código necessário do ruído e comparar a eficiência de 18 modelos com desenvolvedores humanos.">
+<meta property="og:image" content="../../assets/papers/2611.34875/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Agentes</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2611.34875" rel="noopener">arXiv:2611.34875</a>
+    </div>
+    <h1><span class="s" data-s="t">Agentes de código editam demais? Estudo empírico sobre edições desnecessárias</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um estudo da Microsoft analisa 7.660 patches de agentes, introduzindo o método DRA para separar o código necessário do ruído e comparar a eficiência de 18 modelos com desenvolvedores humanos.</span></p>
+    <p class="byline">
+      <span>Goel et al.</span>
+      <span>8 min de leitura</span>
+<span>25/11/2026</span>    </p>
+    <div class="listen" data-article="2611.34875" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=z9Gwu73-Q9o" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O mito do over-editing em agentes de código</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A promessa dos agentes de codificação autônomos é transformar instruções em patches de código funcionais.</span> <span class="s" data-s="b0-p0-s1">No entanto, uma crítica comum é que esses agentes tendem a &#39;over-edit&#39;, ou seja, fazer mais alterações do que o estritamente necessário.</span> <span class="s" data-s="b0-p0-s2">A intuição sugere que, ao tentar consertar um bug, o agente reescreva arquivos inteiros ou adicione lógica redundante, criando um patch difícil de revisar e propenso a efeitos colaterais.</span></p><p><span class="s" data-s="b0-p1-s0">Estudos anteriores indicam que patches de agentes bem-sucedidos contêm aproximadamente o dobro de mudanças em relação aos patches de desenvolvedores humanos.</span> <span class="s" data-s="b0-p1-s1">Essa diferença de tamanho é frequentemente interpretada como ineficiência ou falta de precisão do modelo.</span> <span class="s" data-s="b0-p1-s2">Se um patch é grande, assume-se que o agente está &#39;chutando no escuro&#39; ou aplicando soluções genéricas que quebram a minimidade do código.</span></p><p><span class="s" data-s="b0-p2-s0">Mas o tamanho do patch é uma métrica cega.</span> <span class="s" data-s="b0-p2-s1">Ele não diz se as edições extras são necessárias, qual é a natureza delas ou em qual etapa do raciocínio do agente elas foram inseridas.</span> <span class="s" data-s="b0-p2-s2">Um patch grande pode conter testes robustos ou melhorias de documentação que são valiosos, mesmo que não sejam estritamente para corrigir o bug reportado.</span> <span class="s" data-s="b0-p2-s3">O problema é que benchmarks padrão não distinguem entre &#39;edição necessária&#39; e &#39;ruído&#39;.</span></p><p><span class="s" data-s="b0-p3-s0">Neste artigo, analisamos o paper &#39;How Much Do Coding Agents Over-Edit, and Why?&#39;, da Microsoft.</span> <span class="s" data-s="b0-p3-s1">Os autores questionam se a percepção de over-editing é justificada quando se considera a necessidade real do código.</span> <span class="s" data-s="b0-p3-s2">Eles propõem uma metodologia para decompor o patch final e avaliar cada unidade de mudança individualmente, oferecendo uma visão mais granular e honesta do desempenho dos agentes.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.34875/figure1.webp" alt="Visão geral do método DRA: replay da trajetória, rastreamento de cada bloco de patch até o passo que o criou, reversão individual e teste para verificar necessidade." loading="lazy">
+          <figcaption>
+            Visão geral do método DRA: replay da trajetória, rastreamento de cada bloco de patch até o passo que o criou, reversão individual e teste para verificar necessidade.
+            <span class="source">Figura 1 do paper · Goel et al., arXiv:2611.34875</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Introduzindo o DRA: Rastreando a origem da mudança</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Para responder a essas perguntas, os autores desenvolveram o Delta Residue Attribution (DRA).</span> <span class="s" data-s="b2-p0-s1">O DRA não se limita a comparar o patch final com o código original.</span> <span class="s" data-s="b2-p0-s2">Em vez disso, ele reexecuta a trajetória completa do agente, passo a passo.</span> <span class="s" data-s="b2-p0-s3">A ideia central é atribuir cada bloco de código modificado no patch final ao passo específico da trajetória que o escreveu.</span></p><p><span class="s" data-s="b2-p1-s0">O processo funciona da seguinte forma: primeiro, o patch final é dividido em unidades, definidas como blocos contíguos de linhas alteradas que podem ser revertidas independentemente.</span> <span class="s" data-s="b2-p1-s1">Em seguida, o DRA rastreia historicamente cada unidade até o momento exato em que ela foi introduzida na árvore de arquivos do agente.</span> <span class="s" data-s="b2-p1-s2">Isso permite saber, por exemplo, se uma linha de código foi escrita durante a fase de exploração, depuração ou na fase final de correção.</span></p><p><span class="s" data-s="b2-p2-s0">Uma vez atribuída a origem, a unidade é revertida e os testes da tarefa são reexecutados.</span> <span class="s" data-s="b2-p2-s1">Se o teste falhar após a remoção, a unidade é considerada &#39;necessária&#39;.</span> <span class="s" data-s="b2-p2-s2">Se o teste passar, a unidade é classificada como &#39;desnecessária&#39; (unneeded).</span> <span class="s" data-s="b2-p2-s3">Essa abordagem segue a tradição do delta debugging, mas aplicada à minimidade de patches de agentes em nível de repositório.</span></p><p><span class="s" data-s="b2-p3-s0">A métrica principal derivada do DRA é a Necessity Precision (NP), que representa a fração de unidades necessárias.</span> <span class="s" data-s="b2-p3-s1">Para focar no código efetivo, os autores usam o NPcode, que calcula essa fração apenas sobre as unidades de código, excluindo testes e documentação.</span> <span class="s" data-s="b2-p3-s2">Isso é crucial, pois agentes frequentemente adicionam testes que não são exigidos pelo benchmark, mas que validam a correção.</span></p>        <h2><span class="s" data-s="b3-h">Metodologia e Escopo do Experimento</span></h2>
+<p><span class="s" data-s="b3-p0-s0">O estudo aplica o DRA a 7.660 trajetórias resolvidas de agentes de codificação do GitHub Copilot CLI.</span> <span class="s" data-s="b3-p0-s1">Esses dados provêm de 18 modelos de ponta (frontier models) avaliados em dois benchmarks populares: SWE-bench Verified (com 6.728 tarefas) e DeepSWE (com 932 tarefas).</span> <span class="s" data-s="b3-p0-s2">O SWE-bench é conhecido por tarefas de correção de bugs em repositórios reais, enquanto o DeepSWE foca em implementações de funcionalidades mais complexas.</span></p><p><span class="s" data-s="b3-p1-s0">Os autores também aplicam o mesmo método DRA aos patches de desenvolvedores humanos correspondentes a essas tarefas.</span> <span class="s" data-s="b3-p1-s1">Isso estabelece uma linha de base sólida.</span> <span class="s" data-s="b3-p1-s2">Ao comparar o NPcode dos agentes com o dos humanos, eles podem responder se os agentes são realmente mais &#39;gastos&#39; ou se apenas produzem mais código útil.</span></p><p><span class="s" data-s="b3-p2-s0">Uma limitação importante é a definição de &#39;necessidade&#39;.</span> <span class="s" data-s="b3-p2-s1">O DRA usa os testes existentes na tarefa para determinar se uma mudança é necessária.</span> <span class="s" data-s="b3-p2-s2">No entanto, testes podem não cobrir todos os comportamentos corretos.</span> <span class="s" data-s="b3-p2-s3">Para mitigar isso, os autores utilizam &#39;behavioral probes&#39; e mutação para verificar se unidades classificadas como desnecessárias realmente alteram o comportamento do programa de maneira indesejada.</span></p><p><span class="s" data-s="b3-p3-s0">O estudo também classifica os passos da trajetória do agente em categorias: exploração (entender o bug), reprodução (criar um caso de teste que falha), depuração (tentar consertar) e correção final.</span> <span class="s" data-s="b3-p3-s1">Isso permite analisar não apenas o que foi editado, mas quando o agente cometeu erros ou fez edições supérfluas.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.34875/figure3.webp" alt="Composição das edições extras: no SWE-bench, a maioria são testes e docs; no DeepSWE, o código extra domina. Isso mostra que o &#39;over-editing&#39; tem naturezas diferentes." loading="lazy">
+          <figcaption>
+            Composição das edições extras: no SWE-bench, a maioria são testes e docs; no DeepSWE, o código extra domina. Isso mostra que o &#39;over-editing&#39; tem naturezas diferentes.
+            <span class="source">Figura 3 do paper · Goel et al., arXiv:2611.34875</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b5-h">Resultados: O que compõe o patch extra?</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Os resultados confirmam que os patches dos agentes são fisicamente maiores.</span> <span class="s" data-s="b5-p0-s1">No SWE-bench Verified, o modelo mediano altera 2,33 vezes mais linhas do que o patch do desenvolvedor.</span> <span class="s" data-s="b5-p0-s2">No entanto, ao olhar para a necessidade, a história muda.</span> <span class="s" data-s="b5-p0-s3">A maior parte dessas linhas extras não é código de correção redundante.</span></p><p><span class="s" data-s="b5-p1-s0">No SWE-bench Verified, 61% das edições extras são em arquivos de teste e 13% são documentação.</span> <span class="s" data-s="b5-p1-s1">Isso explica parte do tamanho inflado: os agentes estão sendo proativos em adicionar cobertura de teste, algo que desenvolvedores humanos nem sempre fazem em correções rápidas.</span> <span class="s" data-s="b5-p1-s2">Apenas 21% das edições extras são código de produção.</span></p><p><span class="s" data-s="b5-p2-s0">No DeepSWE, o cenário é diferente.</span> <span class="s" data-s="b5-p2-s1">Como as tarefas são implementações de features, 58% das edições extras são código e 26% são testes.</span> <span class="s" data-s="b5-p2-s2">Isso sugere que a natureza da tarefa influencia drasticamente o que o agente decide alterar.</span> <span class="s" data-s="b5-p2-s3">Em correções de bugs, ele foca em testes; em novas features, ele escreve mais código.</span></p><p><span class="s" data-s="b5-p3-s0">Um ponto crítico é a qualidade do código extra.</span> <span class="s" data-s="b5-p3-s1">Entre as unidades de código consideradas desnecessárias pelo DRA no SWE-bench, 89% alteram o comportamento do programa.</span> <span class="s" data-s="b5-p3-s2">Isso significa que, embora não sejam necessárias para passar nos testes atuais, elas podem introduzir novos comportamentos ou quebrar casos de uso não testados.</span> <span class="s" data-s="b5-p3-s3">Isso valida a preocupação com over-editing: o código &#39;inerte&#39; é raro; a maioria das edições desnecessárias é ativa e potencialmente perigosa.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b6-t">Agentes vs. Humanos: Quem é mais preciso?</span></h3>
+          <p><span class="s" data-s="b6-c-s0">Ao comparar o NPcode (precisão de necessidade do código), os agentes não ficam atrás dos humanos.</span> <span class="s" data-s="b6-c-s1">No SWE-bench, 11 dos 18 modelos deixaram menos código desnecessário que os desenvolvedores humanos (média de 0,887 vs 0,864).</span> <span class="s" data-s="b6-c-s2">Apenas três modelos, todos da família Gemini Flash, foram significativamente piores.</span> <span class="s" data-s="b6-c-s3">No DeepSWE, os agentes ficaram em paridade com os humanos (0,797 vs 0,785).</span></p>
+        </aside>
+        <h2><span class="s" data-s="b7-h">Quem escreve o código desnecessário?</span></h2>
+<p><span class="s" data-s="b7-p0-s0">O DRA permite responder a uma pergunta interessante: em que fase do raciocínio o agente gera o código ruim?</span> <span class="s" data-s="b7-p0-s1">Se o código desnecessário fosse apenas &#39;sujeira&#39; de depuração, poderíamos limpar o patch no final.</span> <span class="s" data-s="b7-p0-s2">Se fosse parte da correção, o modelo precisaria ser treinado para ser mais preciso.</span></p><p><span class="s" data-s="b7-p1-s0">Os resultados mostram que os passos de depuração (exploração, reprodução, sondagem) escrevem quase nenhum código desnecessário final.</span> <span class="s" data-s="b7-p1-s1">Apenas 154 das 3.987 unidades de código residuais vieram dessas etapas.</span> <span class="s" data-s="b7-p1-s2">Isso é bom: o agente sabe quando descartar experimentos.</span></p><p><span class="s" data-s="b7-p2-s0">No entanto, 83% do código desnecessário é escrito durante os passos de correção (fix steps).</span> <span class="s" data-s="b7-p2-s1">Isso indica que o modelo, ao tentar consertar o bug, introduz lógica que não é estritamente necessária para a solução, mas que ele acredita ser parte da implementação.</span> <span class="s" data-s="b7-p2-s2">Isso é um problema de modelagem ou de treinamento, não apenas de limpeza pós-processamento.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.34875/figure2.webp" alt="Comparação de NPcode entre agentes e desenvolvedores. A maioria dos modelos está próxima da linha zero, indicando paridade de eficiência no código necessário." loading="lazy">
+          <figcaption>
+            Comparação de NPcode entre agentes e desenvolvedores. A maioria dos modelos está próxima da linha zero, indicando paridade de eficiência no código necessário.
+            <span class="source">Figura 2 do paper · Goel et al., arXiv:2611.34875</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b9-h">Correlação com Taxa de Resolução</span></h2>
+<p><span class="s" data-s="b9-p0-s0">Uma hipótese comum é que modelos mais inteligentes (que resolvem mais bugs) também seriam mais precisos e escreveriam menos código desnecessário.</span> <span class="s" data-s="b9-p0-s1">O estudo testa essa correlação usando o coeficiente de Spearman.</span></p><p><span class="s" data-s="b9-p1-s0">No SWE-bench Verified, não há correlação significativa entre a taxa de resolução e a necessidade de código (Spearman -0,10).</span> <span class="s" data-s="b9-p1-s1">Isso significa que um modelo pode ser muito bom em resolver bugs, mas ainda assim gerar patches sujos, ou vice-versa.</span> <span class="s" data-s="b9-p1-s2">A capacidade de resolver e a capacidade de ser minimalista são habilidades distintas.</span></p><p><span class="s" data-s="b9-p2-s0">No DeepSWE, há uma correlação negativa significativa (-0,59).</span> <span class="s" data-s="b9-p2-s1">Modelos que resolvem mais bugs tendem a deixar mais código desnecessário.</span> <span class="s" data-s="b9-p2-s2">Isso pode indicar que, em tarefas mais complexas, a busca por uma solução que passe nos testes leva o modelo a adicionar camadas extras de lógica, aumentando a chance de over-editing.</span></p><p><span class="s" data-s="b9-p3-s0">Essa discrepância entre os benchmarks sugere que a &#39;qualidade&#39; do patch depende do tipo de tarefa.</span> <span class="s" data-s="b9-p3-s1">Em correções de bugs simples (SWE-bench), a precisão é independente da resolução.</span> <span class="s" data-s="b9-p3-s2">Em implementações complexas (DeepSWE), há um trade-off entre resolver e manter o código limpo.</span></p>        <h2><span class="s" data-s="b10-h">Podemos limpar o patch automaticamente?</span></h2>
+<p><span class="s" data-s="b10-p0-s0">Dado que 11% do código dos agentes é desnecessário, podemos remover esse código?</span> <span class="s" data-s="b10-p0-s1">Os autores testam duas abordagens pós-geração.</span></p><p><span class="s" data-s="b10-p1-s0">A primeira é o &#39;self-audit&#39;: pedir ao próprio agente para revisar seu diff e justificar cada hunk.</span> <span class="s" data-s="b10-p1-s1">Essa abordagem é precisa (65,7% de precisão), mas encontra apenas 35,5% do código desnecessário.</span> <span class="s" data-s="b10-p1-s2">O agente é conservador e tende a manter suas próprias edições.</span></p><p><span class="s" data-s="b10-p2-s0">A segunda abordagem é usar os testes do próprio agente e os testes de regressão do repositório para filtrar o patch.</span> <span class="s" data-s="b10-p2-s1">Isso remove 67,3% do código desnecessário, mas com precisão menor (46,3%).</span> <span class="s" data-s="b10-p2-s2">Ou seja, ele remove mais ruído, mas também remove código necessário (falsos positivos).</span></p><p><span class="s" data-s="b10-p3-s0">Mesmo com essa poda, 89% dos patches ainda resolvem a tarefa.</span> <span class="s" data-s="b10-p3-s1">Isso é um resultado promissor para engenharia de software: podemos usar testes para limpar patches de agentes, aceitando um pequeno risco de remover código útil, pois a taxa de sucesso permanece alta.</span></p>        <h2><span class="s" data-s="b11-h">Limitações e Conclusão</span></h2>
+<p><span class="s" data-s="b11-p0-s0">O estudo tem limitações.</span> <span class="s" data-s="b11-p0-s1">A métrica de necessidade depende dos testes disponíveis.</span> <span class="s" data-s="b11-p0-s2">Se os testes são fracos, o DRA pode classificar código desnecessário como necessário, ou vice-versa.</span> <span class="s" data-s="b11-p0-s3">Os autores usam probes comportamentais para mitigar isso, mas o oracle nunca é perfeito.</span></p><p><span class="s" data-s="b11-p1-s0">Além disso, o estudo foca em trajetórias resolvidas.</span> <span class="s" data-s="b11-p1-s1">Não sabemos como o over-editing se comporta em trajetórias que falham, onde o agente pode ter feito centenas de edições antes de desistir.</span></p><p><span class="s" data-s="b11-p2-s0">Em conclusão, a percepção de que agentes de código são &#39;gastos&#39; e imprecisos é parcialmente um mito.</span> <span class="s" data-s="b11-p2-s1">Eles produzem patches maiores, mas a maior parte desse tamanho vem de testes e documentação.</span> <span class="s" data-s="b11-p2-s2">O código de produção gerado por agentes é, em média, tão necessário quanto o de humanos.</span> <span class="s" data-s="b11-p2-s3">O over-editing real existe, mas é um problema de modelo e não de volume.</span> <span class="s" data-s="b11-p2-s4">A solução passa por treinamento para minimização e poda baseada em testes, não por desconfiança na capacidade do agente.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b12-t">Recomendação para Benchmarks</span></h3>
+          <p><span class="s" data-s="b12-c-s0">Os autores recomendam que benchmarks futuros relatem a &#39;necessidade de código&#39; (NPcode) junto com a taxa de resolução.</span> <span class="s" data-s="b12-c-s1">Medir apenas se o bug foi corrigido esconde a qualidade e a manutenibilidade do código gerado.</span></p>
+        </aside>
+
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Agentes geram patches maiores que humanos, mas a maior parte das linhas extras são testes e documentação, não código bugado.</span></li><li><span class="s" data-s="k1">O método DRA permite rastrear cada bloco de código até o passo exato que o criou, testando sua necessidade real.</span></li><li><span class="s" data-s="k2">Na maioria dos modelos, o código necessário é igual ou superior ao dos desenvolvedores humanos.</span></li><li><span class="s" data-s="k3">A precisão do agente em gerar código limpo não correlaciona diretamente com sua taxa de resolução de bugs.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2611.34875" rel="noopener">How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2611.34875" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

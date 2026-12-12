@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PokéWorld: Treinando memória de longo prazo em mundos visuais — arXiv em 5</title>
+<meta name="description" content="PokéWorld introduz um benchmark e método de treinamento para que modelos visuais lembrem eventos de horas atrás em RPGs, elevando a consistência de 1% para 86%.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PokéWorld: Treinando memória de longo prazo em mundos visuais">
+<meta property="og:description" content="PokéWorld introduz um benchmark e método de treinamento para que modelos visuais lembrem eventos de horas atrás em RPGs, elevando a consistência de 1% para 86%.">
+<meta property="og:image" content="../../assets/papers/2612.07628/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Vídeo</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.07628" rel="noopener">arXiv:2612.07628</a>
+    </div>
+    <h1><span class="s" data-s="t">PokéWorld: Treinando memória de longo prazo em mundos visuais</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">PokéWorld introduz um benchmark e método de treinamento para que modelos visuais lembrem eventos de horas atrás em RPGs, elevando a consistência de 1% para 86%.</span></p>
+    <p class="byline">
+      <span>Hwang et al.</span>
+      <span>7 min de leitura</span>
+<span>04/12/2026</span>    </p>
+    <div class="listen" data-article="2612.07628" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=izrsPqtjzDU" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da memória de curto prazo em mundos visuais</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Os modelos de mundo visual (video world models) têm avançado rapidamente na simulação de jogos como DOOM, Counter-Strike e Minecraft.</span> <span class="s" data-s="b0-p0-s1">Eles geram vídeos plausíveis em tempo real e respondem a entradas interativas com alta fidelidade visual.</span> <span class="s" data-s="b0-p0-s2">No entanto, a maioria desses modelos opera com uma janela de memória limitada, lembrando-se apenas de segundos ou, no máximo, um minuto de contexto.</span> <span class="s" data-s="b0-p0-s3">Isso funciona bem para jogos de ação rápida, mas é insuficiente para Role-Playing Games (RPGs), onde decisões tomadas no início da partida determinam eventos críticos horas depois.</span></p>        <h2><span class="s" data-s="b1-h">Por que RPGs exigem memória de longo prazo</span></h2>
+<p><span class="s" data-s="b1-p0-s0">Em jogos de RPG, a lógica do jogo é profundamente dependente do histórico.</span> <span class="s" data-s="b1-p0-s1">Escolhas feitas minutos ou horas antes definem o que aparece na tela, quais personagens estão presentes e se certos eventos de história devem ser ativados.</span> <span class="s" data-s="b1-p0-s2">A qualidade visual ou a capacidade de controle não garantem consistência com escolhas passadas.</span> <span class="s" data-s="b1-p0-s3">Se um modelo não lembra qual Pokémon o jogador escolheu como parceiro no início, ele não pode gerar o adversário correto em batalhas posteriores.</span> <span class="s" data-s="b1-p0-s4">Se ele não lembra que já encontrou um NPC específico, ele pode gerar o encontro novamente, quebrando a imersão e a lógica do jogo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.07628/figure1.webp" alt="Figura 1: O modelo deve lembrar que o parceiro inicial, visto 3,7 min antes, deve reaparecer. Abaixo, dois históricos levam ao mesmo local, mas exigem resultados visuais distintos baseados em eventos passados." loading="lazy">
+          <figcaption>
+            Figura 1: O modelo deve lembrar que o parceiro inicial, visto 3,7 min antes, deve reaparecer. Abaixo, dois históricos levam ao mesmo local, mas exigem resultados visuais distintos baseados em eventos passados.
+            <span class="source">Figura 1 do paper · Hwang et al., arXiv:2612.07628</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b3-h">Introduzindo o benchmark POKÉLOGIC</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Para estudar essa lacuna de memória em partidas longas, os autores criaram o benchmark POKÉLOGIC.</span> <span class="s" data-s="b3-p0-s1">Eles utilizaram o jogo Pokémon Emerald, focando desde o início do jogo até a conquista da primeira insígnia de academia.</span> <span class="s" data-s="b3-p0-s2">O benchmark é construído a partir de gravações completas de jogabilidade, anotadas com o estado do programa, entradas de botões e frames.</span> <span class="s" data-s="b3-p0-s3">Isso permite testar três capacidades principais: respostas a entradas de botões, persistência de fatos passados e ocorrência de eventos de história dependentes do contexto.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b4-t">O desafio do recall de 3,7 minutos</span></h3>
+          <p><span class="s" data-s="b4-c-s0">No benchmark, um teste crítico envolve o &#39;parceiro&#39; inicial do jogador.</span> <span class="s" data-s="b4-c-s1">Ele é selecionado no início e desaparece da tela por até 3,7 minutos durante o overworld (visão superior).</span> <span class="s" data-s="b4-c-s2">Quando uma batalha começa, o modelo deve gerar o mesmo Pokémon na tela, mesmo sem vê-lo recentemente.</span> <span class="s" data-s="b4-c-s3">Modelos padrão falham nisso, gerando parceiros errados ou nenhum parceiro.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b5-h">Por que o treinamento padrão falha</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Os autores identificaram três limitações fundamentais no treinamento padrão de modelos de mundo visual quando aplicados a este problema.</span> <span class="s" data-s="b5-p0-s1">Primeiro, os clipes de treinamento começam com um estado vazio.</span> <span class="s" data-s="b5-p0-s2">Se um fato importante (como a escolha do parceiro) ocorreu antes do início do clipe, o modelo não tem informação dentro do clipe para saber qual Pokémon foi escolhido.</span> <span class="s" data-s="b5-p0-s3">Segundo, previsões que exigem esse tipo de recall são raras, representando apenas cerca de 0,2% dos frames.</span> <span class="s" data-s="b5-p0-s4">Terceiro, o modelo é sempre treinado com todos os frames gravados como contexto, o que significa que ele nunca aprende a decidir se um evento deve começar, apenas a continuá-lo se já estiver em curso.</span></p>        <h2><span class="s" data-s="b6-h">A solução: O método PokéWorld em três etapas</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Para superar essas limitações, os autores propõem o PokéWorld, uma receita de treinamento em três etapas.</span> <span class="s" data-s="b6-p0-s1">O objetivo não é projetar uma memória externa complexa, mas adaptar o treinamento de backbones recorrentes existentes para aprender lógica de contexto longo.</span> <span class="s" data-s="b6-p0-s2">A arquitetura base mantém um estado recorrente, mas o processo de aprendizado é modificado para forçar a retenção e o uso correto de fatos passados.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.07628/figure3.webp" alt="Figura 3: Pipeline de treinamento. (a) Pré-treinamento em clipes curtos ensina controle básico. (b) Treinamento com estado persistente carrega o estado através de janelas maiores. (c) Treinamento de rolagem pareada expõe o modelo a históricos divergentes." loading="lazy">
+          <figcaption>
+            Figura 3: Pipeline de treinamento. (a) Pré-treinamento em clipes curtos ensina controle básico. (b) Treinamento com estado persistente carrega o estado através de janelas maiores. (c) Treinamento de rolagem pareada expõe o modelo a históricos divergentes.
+            <span class="source">Figura 3 do paper · Hwang et al., arXiv:2612.07628</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Etapa 1: Pré-treinamento em clipes curtos</span></h2>
+<p><span class="s" data-s="b8-p0-s0">A primeira etapa é o pré-treinamento tradicional em clipes curtos de gameplay gravado.</span> <span class="s" data-s="b8-p0-s1">Isso permite que o modelo aprenda a física básica do jogo, a renderização de sprites e a resposta imediata a entradas de botões.</span> <span class="s" data-s="b8-p0-s2">Embora essencial para a qualidade visual e controle local, esta etapa por si só não ensina o modelo a manter informações sobre minutos.</span> <span class="s" data-s="b8-p0-s3">Os clipes começam com um estado vazio, então o modelo aprende a copiar informações do passado recente, mas não do passado distante.</span></p>        <h2><span class="s" data-s="b9-h">Etapa 2: Treinamento com Estado Persistente</span></h2>
+<p><span class="s" data-s="b9-p0-s0">A segunda etapa é crucial para a memória de longo prazo.</span> <span class="s" data-s="b9-p0-s1">O treinamento com estado persistente (stateful training) carrega o estado recorrente do modelo através de whole playthroughs (partidas completas) ou segmentos longos.</span> <span class="s" data-s="b9-p0-s2">Em vez de resetar o estado a cada clipe, o modelo é treinado para manter informações ativas por minutos.</span> <span class="s" data-s="b9-p0-s3">Além disso, os autores introduzem uma perda auxiliar (auxiliary readout loss) que supervisiona tokens de registro que o gerador lê e escreve.</span> <span class="s" data-s="b9-p0-s4">Isso é feito usando anotações de estado do programa apenas durante o treinamento, forçando a rede a estruturar sua memória interna de forma acessível.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b10-t">Memória interna vs. Entrada visual</span></h3>
+          <p><span class="s" data-s="b10-c-s0">Um ponto chave do método é que, no tempo de teste (inference), o modelo não recebe as anotações de estado do programa.</span> <span class="s" data-s="b10-c-s1">Ele recebe apenas frames e inputs.</span> <span class="s" data-s="b10-c-s2">O treinamento com perda auxiliar serve apenas para moldar como o estado recorrente interno armazena as informações necessárias para prever o futuro corretamente.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b11-h">Etapa 3: Treinamento de Rolagem Pareada</span></h2>
+<p><span class="s" data-s="b11-p0-s0">A terceira etapa, o treinamento de rolagem pareada (paired rollout training), foca no uso da memória para eventos de história.</span> <span class="s" data-s="b11-p0-s1">Aqui, o modelo continua a partir de seus próprios frames gerados (self-rollouts).</span> <span class="s" data-s="b11-p0-s2">O treino utiliza pares de históricos: dois cenários diferentes que levam à mesma tela e recebem as mesmas entradas, mas exigem resultados visuais distintos.</span> <span class="s" data-s="b11-p0-s3">Por exemplo, um NPC que deve aparecer em um cenário e não aparecer em outro.</span> <span class="s" data-s="b11-p0-s4">O modelo é forçado a decidir qual resultado gerar com base apenas na sua memória interna, diferenciando os dois caminhos.</span></p>        <h2><span class="s" data-s="b12-h">Arquitetura de Retenção Seletiva</span></h2>
+<p><span class="s" data-s="b12-p0-s0">Uma inovação arquitetural importante é o uso de uma backbone recorrente onde cada canal do estado tem sua própria taxa de retenção.</span> <span class="s" data-s="b12-p0-s1">Isso permite que fatos antigos persistam em alguns canais específicos enquanto outros canais processam a tela atual.</span> <span class="s" data-s="b12-p0-s2">Em vez de uma memória única e monolítica que pode ser saturada ou corrompida, o modelo pode manter o &#39;quem é o parceiro&#39; em um canal estável, enquanto outros canais lidam com a posição atual do jogador e os inimigos na batalha.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.07628/table1.webp" alt="Tabela 1: Resultados comparativos. O método PokéWorld supera o treinamento padrão em métricas de lógica de jogo. O recall de parceiros sobe drasticamente, e a pontuação de consistência de histórico melhora de 1% para 86%." loading="lazy">
+          <figcaption>
+            Tabela 1: Resultados comparativos. O método PokéWorld supera o treinamento padrão em métricas de lógica de jogo. O recall de parceiros sobe drasticamente, e a pontuação de consistência de histórico melhora de 1% para 86%.
+            <span class="source">Tabela 1 do paper · Hwang et al., arXiv:2612.07628</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b14-h">Resultados: Consistência em Horas de Jogo</span></h2>
+<p><span class="s" data-s="b14-p0-s0">Os testes em loop fechado (closed-loop), inicializados a partir de históricos gravados, mostram melhorias massivas.</span> <span class="s" data-s="b14-p0-s1">O recall correto do parceiro inicial aumentou de 31% no treinamento padrão para 91% no PokéWorld.</span> <span class="s" data-s="b14-p0-s2">A pontuação de consistência de história (history score), que mede se eventos de história ocorrem conforme o passado ditado, subiu de 1% para 86%.</span> <span class="s" data-s="b14-p0-s3">Essas métricas foram avaliadas em nove partidas mantidas fora do treino, com três sementes diferentes, garantindo robustez estatística.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.07628/figure5.webp" alt="Figura 5: Desempenho de memória ao longo do tempo. O gráfico mostra a taxa de acerto na localização e no parceiro em intervalos de 20 minutos. Enquanto o modelo padrão decai rapidamente, o PokéWorld mantém a consistência por até 3,7 horas de jogo." loading="lazy">
+          <figcaption>
+            Figura 5: Desempenho de memória ao longo do tempo. O gráfico mostra a taxa de acerto na localização e no parceiro em intervalos de 20 minutos. Enquanto o modelo padrão decai rapidamente, o PokéWorld mantém a consistência por até 3,7 horas de jogo.
+            <span class="source">Figura 5 do paper · Hwang et al., arXiv:2612.07628</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b16-h">Análise Interna: Onde a memória vive</span></h2>
+<p><span class="s" data-s="b16-p0-s0">Os autores realizaram análises extensas para entender como a lógica do jogo evolui dentro do modelo.</span> <span class="s" data-s="b16-p0-s1">Substituindo ou apagando partes do estado recorrente, eles descobriram que locais, parceiros e estados de história se localizam em cabeças (heads) específicas.</span> <span class="s" data-s="b16-p0-s2">Um único canal pode manter um fato por minutos, enquanto a maioria dos outros canais esquece o mesmo fato em menos de um segundo.</span> <span class="s" data-s="b16-p0-s3">Isso confirma que a retenção seletiva é real e funcional, não apenas um artefato do treinamento.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b17-t">Armazenar vs. Usar</span></h3>
+          <p><span class="s" data-s="b17-c-s0">As ablações separam o aprendizado em dois aspectos não equivalentes: armazenar fatos e usá-los.</span> <span class="s" data-s="b17-c-s1">É possível que o modelo armazene a informação, mas falhe em acessá-la no momento exato para gerar o evento correto.</span> <span class="s" data-s="b17-c-s2">O treinamento pareado é essencial para fechar essa lacuna entre memória e ação.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b18-h">Limitações e Escopo</span></h2>
+<p><span class="s" data-s="b18-p0-s0">É importante notar que este estudo foca especificamente no Pokémon Emerald, até a primeira insígnia.</span> <span class="s" data-s="b18-p0-s1">Embora o jogo seja complexo, ele representa um subconjunto limitado de mecânicas de RPG.</span> <span class="s" data-s="b18-p0-s2">O benchmark POKÉLOGIC testa memória de longo prazo, mas não avalia necessariamente a complexidade narrativa ou a inteligência artificial de NPCs além da lógica de estado programático.</span> <span class="s" data-s="b18-p0-s3">Além disso, o treinamento com anotações de estado do programa durante o treino pode não ser diretamente transferível para jogos onde o estado interno não é acessível ou anotável.</span></p>        <h2><span class="s" data-s="b19-h">Conclusão: O que o paper não mostra</span></h2>
+<p><span class="s" data-s="b19-p0-s0">O paper não afirma que os modelos de mundo visual estão prontos para substituir engines de jogos tradicionais em todos os aspectos.</span> <span class="s" data-s="b19-p0-s1">Ele não aborda a geração de narrativas abertas ou diálogos complexos.</span> <span class="s" data-s="b19-p0-s2">O foco é estritamente na consistência visual e lógica de estado em interações fechadas.</span> <span class="s" data-s="b19-p0-s3">No entanto, ao demonstrar que é possível treinar modelos visuais para lembrar de eventos de horas atrás sem memória externa explícita, o PokéWorld abre um caminho para mundos simulados mais coerentes e persistentes, desafiando a noção de que a memória de longo prazo requer arquiteturas radicalmente novas.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Modelos padrão esquecem fatos após minutos; o PokéWorld mantém consistência por horas.</span></li><li><span class="s" data-s="k1">O benchmark POKÉLOGIC testa recall de parceiros e eventos dependentes de histórico.</span></li><li><span class="s" data-s="k2">Treinamento em 3 etapas (estado persistente e rolagem pareada) eleva recall de 31% para 91%.</span></li><li><span class="s" data-s="k3">Canais específicos da rede armazenam fatos por minutos, enquanto outros esquecem em segundos.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.07628" rel="noopener">PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.07628" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>
