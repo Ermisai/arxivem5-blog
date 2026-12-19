@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CausalViT: Codificador visual causal nativo para escala de milhões de tokens — arXiv em 5</title>
+<meta name="description" content="CausalViT é um encoder visual que processa vídeos longos mantendo causalidade temporal e memória constante, reduzindo custos de pré-filling em LLMs com PatchSelector.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CausalViT: Codificador visual causal nativo para escala de milhões de tokens">
+<meta property="og:description" content="CausalViT é um encoder visual que processa vídeos longos mantendo causalidade temporal e memória constante, reduzindo custos de pré-filling em LLMs com PatchSelector.">
+<meta property="og:image" content="../../assets/papers/2612.11463/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Imagem</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.11463" rel="noopener">arXiv:2612.11463</a>
+    </div>
+    <h1><span class="s" data-s="t">CausalViT: Codificador visual causal nativo para escala de milhões de tokens</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">CausalViT é um encoder visual que processa vídeos longos mantendo causalidade temporal e memória constante, reduzindo custos de pré-filling em LLMs com PatchSelector.</span></p>
+    <p class="byline">
+      <span>Diao et al.</span>
+      <span>8 min de leitura</span>
+<span>07/12/2026</span>    </p>
+    <div class="listen" data-article="2612.11463" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=BaIQDm8ge0I" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Desafio da Escala Temporal em Visão Computacional</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Modelos de linguagem multimodais (MLLMs) têm se tornado cada vez mais dependentes de encoders visuais robustos.</span> <span class="s" data-s="b0-p0-s1">No entanto, a maioria dos encoders tradicionais, como os Vision Transformers (ViTs) padrão, opera de forma frame-wise, processando cada quadro de vídeo isoladamente.</span> <span class="s" data-s="b0-p0-s2">Isso ignora o contexto temporal essencial para entender ações ou eventos que se desenrolam ao longo do tempo.</span> <span class="s" data-s="b0-p0-s3">Por outro lado, abordagens que utilizam atenção global espaço-temporal permitem capturar dependências longas, mas impõem um custo computacional quadrático em relação ao número de frames, tornando-as inviáveis para vídeos de longa duração ou fluxos em tempo real.</span></p><p><span class="s" data-s="b0-p1-s0">Este artigo apresenta o CausalViT, um encoder visual nativamente causal projetado para escalar a milhões de tokens visuais.</span> <span class="s" data-s="b0-p1-s1">O objetivo central é manter a semântica espacial fina e o contexto temporal de longo alcance, enquanto se garante que o modelo não &#39;veja o futuro&#39; (causalidade estrita) e que o uso de memória permaneça constante, independentemente do comprimento da sequência de vídeo.</span> <span class="s" data-s="b0-p1-s2">A proposta visa preencher a lacuna entre a eficiência de encoders frame-wise e a capacidade contextual de modelos de atenção global, mas com restrições de causalidade e escalabilidade.</span></p><p><span class="s" data-s="b0-p2-s0">Além da arquitetura do encoder, os autores introduzem uma estratégia de seleção de tokens chamada PatchSelector, acoplada a um processo de distilação on-policy (D2S-OPD).</span> <span class="s" data-s="b0-p2-s1">Essa combinação permite reduzir drasticamente o número de tokens enviados ao LLM downstream, acelerando a fase de pré-filling sem comprometer significativamente a precisão.</span> <span class="s" data-s="b0-p2-s2">O trabalho é estruturado em três pilares: uma backbone híbrida causal, um pré-treinamento em duas etapas e uma adaptação eficiente para inferência.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.11463/figure1.webp" alt="Comparação de paradigmas de codificação espaço-temporal: (a) ViT frame-wise sem contexto temporal; (b) atenção global com custo quadrático; (c) CausalViT com interação bidirecional intra-frame e causalidade estrita inter-frame." loading="lazy">
+          <figcaption>
+            Comparação de paradigmas de codificação espaço-temporal: (a) ViT frame-wise sem contexto temporal; (b) atenção global com custo quadrático; (c) CausalViT com interação bidirecional intra-frame e causalidade estrita inter-frame.
+            <span class="source">Figura 1 do paper · Diao et al., arXiv:2612.11463</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Arquitetura Híbrida: KDA e MoTA</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O núcleo do CausalViT é uma backbone híbrida espaço-temporal que opera sob a restrição de causalidade estrita entre frames, mas permite interação bidirecional dentro de cada frame.</span> <span class="s" data-s="b2-p0-s1">Isso significa que, ao processar um frame, o modelo pode acessar todas as suas partes internas (bidirecional), mas só pode acessar frames anteriores no tempo (causal).</span> <span class="s" data-s="b2-p0-s2">Para implementar isso de forma eficiente, os autores propõem dois mecanismos de atenção complementares: Kimi Delta Attention (KDA) e Mixture-of-Time Attention (MoTA).</span></p><p><span class="s" data-s="b2-p1-s0">A Kimi Delta Attention (KDA) é projetada para propagar o contexto temporal de longo alcance.</span> <span class="s" data-s="b2-p1-s1">Em vez de armazenar todos os frames anteriores, a KDA utiliza um estado recorrente de tamanho fixo.</span> <span class="s" data-s="b2-p1-s2">Isso permite que o modelo acumule informação temporal ao longo de vídeos extremamente longos sem que o consumo de memória cresça linearmente ou exponencialmente.</span> <span class="s" data-s="b2-p1-s3">O &#39;delta&#39; refere-se à atualização incremental desse estado, garantindo que a complexidade espacial seja constante em relação ao número de frames processados.</span></p><p><span class="s" data-s="b2-p2-s0">Enquanto a KDA lida com o longo alcance, a Mixture-of-Time Attention (MoTA) fornece acesso direto a janelas temporais recentes e limitadas.</span> <span class="s" data-s="b2-p2-s1">A MoTA permite que o modelo foque em detalhes locais e mudanças rápidas que podem ser perdidas se apenas o estado recorrente for utilizado.</span> <span class="s" data-s="b2-p2-s2">A combinação dessas duas abordagens cria um equilíbrio: a KDA mantém a coerência global e o contexto histórico, enquanto a MoTA captura nuances temporais de curto prazo.</span> <span class="s" data-s="b2-p2-s3">Além disso, o modelo utiliza codificação de tempo contínuo, permitindo que ele generalize para durações de vídeo não vistas durante o treinamento.</span></p>        <h2><span class="s" data-s="b3-h">Pré-treinamento em Duas Etapas</span></h2>
+<p><span class="s" data-s="b3-p0-s0">O CausalViT é pré-treinado em duas etapas distintas, cada uma com um objetivo específico.</span> <span class="s" data-s="b3-p0-s1">Na primeira etapa, o modelo é treinado em 20 bilhões de pares de imagem-texto.</span> <span class="s" data-s="b3-p0-s2">Este estágio foca no aprendizado de semânticas visuais gerais e na alinhamento entre texto e imagem, utilizando supervisão conjunta com SigLIP e SuperClass.</span> <span class="s" data-s="b3-p0-s3">O objetivo aqui é construir uma representação visual rica e robusta para imagens estáticas, estabelecendo uma base sólida antes de introduzir a complexidade temporal.</span></p><p><span class="s" data-s="b3-p1-s0">Na segunda etapa, o encoder é estendido para modelar causalidade temporal.</span> <span class="s" data-s="b3-p1-s1">Os dados utilizados incluem 5 bilhões de pares de imagem-texto e 1 milhão de horas de dados de vídeo-texto, que consistem em legendas (captions) e perguntas e respostas (QA) sobre vídeos.</span> <span class="s" data-s="b3-p1-s2">Este estágio é crucial para treinar os mecanismos KDA e MoTA, permitindo que o modelo aprenda a propagar informações ao longo do tempo de forma causal.</span> <span class="s" data-s="b3-p1-s3">A grande escala de dados de vídeo é necessária para que o modelo generalize bem para diferentes tipos de conteúdo e durações.</span></p><p><span class="s" data-s="b3-p2-s0">Essa estratégia de duas etapas permite que o CausalViT seja um backbone visual standalone e transferível.</span> <span class="s" data-s="b3-p2-s1">Ele pode ser usado em tarefas que envolvem apenas imagens, aproveitando o conhecimento aprendido na primeira etapa, ou em tarefas de vídeo, aproveitando a causalidade aprendida na segunda.</span> <span class="s" data-s="b3-p2-s2">A separação dos estágios também facilita a otimização dos hiperparâmetros e a estabilidade do treinamento, já que a introdução da complexidade temporal é feita após o modelo já ter aprendido representações visuais de alta qualidade.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.11463/figure2.webp" alt="Fluxo de pré-treinamento em duas etapas: da semântica imagem-texto no Estágio 1 para a modelagem causal temporal no Estágio 2, seguido pela adaptação para fluxos de vídeo." loading="lazy">
+          <figcaption>
+            Fluxo de pré-treinamento em duas etapas: da semântica imagem-texto no Estágio 1 para a modelagem causal temporal no Estágio 2, seguido pela adaptação para fluxos de vídeo.
+            <span class="source">Figura 2 do paper · Diao et al., arXiv:2612.11463</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b5-h">PatchSelector e Redução de Tokens</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Um dos principais gargalos na inferência de MLLMs é o custo de pré-filling, que escala com o número de tokens visuais enviados ao LLM.</span> <span class="s" data-s="b5-p0-s1">Para mitigar isso, os autores propõem o PatchSelector, um seletor de tokens esparsos que opera sobre as características contextualizadas do CausalViT.</span> <span class="s" data-s="b5-p0-s2">Diferente de métodos que dependem da consulta do LLM (query-dependent), o PatchSelector é independente da consulta, o que significa que ele pode filtrar os tokens visuais antes que o LLM inicie o processamento, economizando tempo e memória.</span></p><p><span class="s" data-s="b5-p1-s0">O PatchSelector utiliza um mecanismo de pontuação independente para identificar quais patches (blocos de imagem) contêm informação mais relevante.</span> <span class="s" data-s="b5-p1-s1">Em seguida, ele seleciona um subconjunto esparsos desses patches, reduzindo drasticamente o número de tokens.</span> <span class="s" data-s="b5-p1-s2">Para treinar este seletor de forma eficaz, os autores introduzem a distilação on-policy densa-para-esparsa (D2S-OPD).</span> <span class="s" data-s="b5-p1-s3">Este processo envolve o uso de uma recompensa baseada na verossimilhança de legendas (caption-likelihood reward) e aprendizado de política relativo ao grupo (group-relative policy learning).</span></p><p><span class="s" data-s="b5-p2-s0">O D2S-OPD treina o PatchSelector para imitar o comportamento de um modelo que usa todos os tokens, mas fazendo isso de forma esparsa.</span> <span class="s" data-s="b5-p2-s1">A recompensa é projetada para garantir que os tokens selecionados mantenham a capacidade do LLM de gerar legendas precisas.</span> <span class="s" data-s="b5-p2-s2">Isso resulta em uma redução de 60% a 75% dos tokens visuais, com uma perda de precisão quase nula.</span> <span class="s" data-s="b5-p2-s3">A combinação do CausalViT com o PatchSelector oferece uma solução prática para lidar com vídeos longos sem sobrecarregar o LLM.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b6-t">Eficiência de Hardware e Kernel Design</span></h3>
+          <p><span class="s" data-s="b6-c-s0">Os autores implementaram kernels específicos para hardware eficiente, incluindo kernels Halo-Shared para MoTA e adaptações de sequência-paralela para KDA.</span> <span class="s" data-s="b6-c-s1">Isso é crucial para manter a baixa latência em sequências longas, permitindo que o modelo seja escalável em ambientes de produção.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b7-h">Resultados e Avaliações</span></h2>
+<p><span class="s" data-s="b7-p0-s0">O CausalViT foi avaliado em uma variedade de benchmarks, incluindo recuperação de imagens, compreensão de imagens e compreensão de vídeo com encoder congelado.</span> <span class="s" data-s="b7-p0-s1">Nos benchmarks de compreensão de imagens, o CausalViT superou os encoders visuais mainstream, apresentando uma melhoria média de 3.40 pontos.</span> <span class="s" data-s="b7-p0-s2">Em benchmarks de vídeo de longa duração, o modelo também se saiu bem, demonstrando sua capacidade de capturar contexto temporal sem a necessidade de fine-tuning extensivo.</span></p><p><span class="s" data-s="b7-p1-s0">A tabela 3 do paper compara o CausalViT com outros modelos em benchmarks de vídeo, utilizando o Qwen3.5-0.8B-LM como LLM downstream.</span> <span class="s" data-s="b7-p1-s1">Os resultados mostram que o CausalViT, mesmo com um encoder congelado, compete com ou supera modelos que utilizam seus próprios encoders nativos.</span> <span class="s" data-s="b7-p1-s2">Isso destaca a qualidade das representações aprendidas pelo CausalViT e sua capacidade de transferência para diferentes LLMs.</span></p><p><span class="s" data-s="b7-p2-s0">No que diz respeito ao PatchSelector, a tabela 5 demonstra a eficácia da redução de tokens.</span> <span class="s" data-s="b7-p2-s1">Ao combinar o CausalViT com o Qwen3.5-4B-LM, o PatchSelector conseguiu remover 60% a 75% dos tokens visuais, resultando em um speedup de 2.23x no tempo de pré-filling do LLM para contextos de 256K tokens.</span> <span class="s" data-s="b7-p2-s2">A perda de precisão foi mínima, validando a eficácia do D2S-OPD e do PatchSelector.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.11463/table3.webp" alt="Comparação de desempenho em benchmarks de vídeo com encoder congelado. O CausalViT supera modelos concorrentes em compreensão temporal, demonstrando robustez em diferentes configurações." loading="lazy">
+          <figcaption>
+            Comparação de desempenho em benchmarks de vídeo com encoder congelado. O CausalViT supera modelos concorrentes em compreensão temporal, demonstrando robustez em diferentes configurações.
+            <span class="source">Tabela 3 do paper · Diao et al., arXiv:2612.11463</span>
+          </figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="../../assets/papers/2612.11463/table5.webp" alt="Impacto do PatchSelector na redução de tokens. A tabela mostra a manutenção da precisão (∆Mean) mesmo com a remoção de até 75% dos tokens visuais, após a aplicação do D2S-OPD." loading="lazy">
+          <figcaption>
+            Impacto do PatchSelector na redução de tokens. A tabela mostra a manutenção da precisão (∆Mean) mesmo com a remoção de até 75% dos tokens visuais, após a aplicação do D2S-OPD.
+            <span class="source">Tabela 5 do paper · Diao et al., arXiv:2612.11463</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b10-h">Análise e Limitações</span></h2>
+<p><span class="s" data-s="b10-p0-s0">Os autores realizaram ablações para analisar a contribuição de cada componente do CausalViT.</span> <span class="s" data-s="b10-p0-s1">As ablações do pré-treinamento em duas etapas mostram que a separação entre aprendizado de semântica de imagem e modelagem temporal é benéfica para o desempenho final.</span> <span class="s" data-s="b10-p0-s2">Além disso, a análise comparativa entre vídeo causal e codificação frame-wise confirma que a causalidade estrita melhora a compreensão temporal, especialmente em vídeos longos.</span></p><p><span class="s" data-s="b10-p1-s0">A análise da janela da MoTA também revela que o tamanho da janela afeta o desempenho.</span> <span class="s" data-s="b10-p1-s1">Janelas muito pequenas podem perder contexto importante, enquanto janelas muito grandes podem introduzir ruído e aumentar o custo computacional.</span> <span class="s" data-s="b10-p1-s2">Os resultados sugerem que um tamanho de janela balanceado é ideal para a maioria das tarefas.</span></p><p><span class="s" data-s="b10-p2-s0">Apesar dos resultados promissores, é importante notar que o paper foca em benchmarks específicos e não aborda todos os cenários possíveis de uso.</span> <span class="s" data-s="b10-p2-s1">A generalização para domínios muito específicos ou dados com ruído extremo pode exigir mais investigação.</span> <span class="s" data-s="b10-p2-s2">Além disso, a complexidade da arquitetura híbrida e do processo de treinamento pode ser um obstáculo para a adoção por pesquisadores com recursos computacionais limitados.</span></p>        <h2><span class="s" data-s="b11-h">Conclusão</span></h2>
+<p><span class="s" data-s="b11-p0-s0">O CausalViT representa um avanço significativo na codificação visual para vídeos longos, oferecendo uma solução escalável e causalmente consistente.</span> <span class="s" data-s="b11-p0-s1">Ao combinar a Kimi Delta Attention com a Mixture-of-Time Attention, o modelo consegue manter memória constante e capturar contexto temporal de longo alcance.</span> <span class="s" data-s="b11-p0-s2">A integração com o PatchSelector e o D2S-OPD adiciona uma camada de eficiência, reduzindo o custo de inferência em LLMs downstream.</span></p><p><span class="s" data-s="b11-p1-s0">Este trabalho estabelece o CausalViT como um backbone visual transferível e escalável, adequado para aplicações que exigem compreensão de vídeos de longa duração, fluxos de vídeo ao vivo e agentes multimodais de múltiplas interações.</span> <span class="s" data-s="b11-p1-s1">A abordagem híbrida e a estratégia de seleção de tokens oferecem um caminho viável para lidar com a crescente demanda por processamento de vídeo em tempo real e em grande escala.</span></p><p><span class="s" data-s="b11-p2-s0">Para desenvolvedores e pesquisadores, o CausalViT oferece uma alternativa robusta aos encoders tradicionais, especialmente quando a causalidade temporal e a eficiência de memória são críticas.</span> <span class="s" data-s="b11-p2-s1">A disponibilidade do código e dos pesos pré-treinados (se aplicável, conforme indicado no paper) facilitará a experimentação e a adaptação do modelo para novas tarefas.</span> <span class="s" data-s="b11-p2-s2">O trabalho abre portas para futuras pesquisas em codificação visual eficiente e causal, incentivando a exploração de novas arquiteturas que equilibrem desempenho e custo computacional.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">CausalViT usa atenção híbrida (KDA + MoTA) para modelar vídeos longos com memória constante, sem custo quadrático.</span></li><li><span class="s" data-s="k1">PatchSelector remove 60-75% dos tokens visuais, acelerando o pré-filling do LLM em 2.23x com perda mínima de precisão.</span></li><li><span class="s" data-s="k2">Pré-treinamento em duas etapas (imagens e vídeos) resulta em superioridade em benchmarks de compreensão temporal.</span></li><li><span class="s" data-s="k3">A arquitetura é projetada para fluxos contínuos, permitindo raciocínio em vídeos de horas e agentes multimodais.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.11463" rel="noopener">CausalViT: A Native Causal Vision Encoder at Million-Token Scale</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.11463" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

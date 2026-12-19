@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PuzzleMixEscape: O abismo entre raciocínio e ação em agentes multimodais — arXiv em 5</title>
+<meta name="description" content="Um benchmark de 94 níveis em salas de fuga 3D revela que MLLMs falham drasticamente na execução física e planejamento de longo prazo, mesmo quando entendem a lógica do enigma.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PuzzleMixEscape: O abismo entre raciocínio e ação em agentes multimodais">
+<meta property="og:description" content="Um benchmark de 94 níveis em salas de fuga 3D revela que MLLMs falham drasticamente na execução física e planejamento de longo prazo, mesmo quando entendem a lógica do enigma.">
+<meta property="og:image" content="../../assets/papers/2612.00725/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Agentes</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.00725" rel="noopener">arXiv:2612.00725</a>
+    </div>
+    <h1><span class="s" data-s="t">PuzzleMixEscape: O abismo entre raciocínio e ação em agentes multimodais</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um benchmark de 94 níveis em salas de fuga 3D revela que MLLMs falham drasticamente na execução física e planejamento de longo prazo, mesmo quando entendem a lógica do enigma.</span></p>
+    <p class="byline">
+      <span>Chen et al.</span>
+      <span>7 min de leitura</span>
+<span>01/12/2026</span>    </p>
+    <div class="listen" data-article="2612.00725" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=Dun_13xKCAc" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">Do estático ao encarnado: o problema da execução</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Os Modelos de Linguagem Multimodais (MLLMs) evoluíram rapidamente de sistemas que analisam imagens isoladas para núcleos de decisão em agentes robóticos.</span> <span class="s" data-s="b0-p0-s1">No entanto, existe uma diferença fundamental entre responder perguntas sobre um vídeo pré-selecionado e operar no mundo físico.</span> <span class="s" data-s="b0-p0-s2">Em ambientes reais ou simulados de alta fidelidade, as evidências necessárias para tomar uma decisão raramente são fornecidas de imediato.</span> <span class="s" data-s="b0-p0-s3">Um agente encarnado deve fechar um loop contínuo de percepção, raciocínio e ação: navegar para descobrir pistas ocultas, integrar visões parciais ao longo do tempo e executar operações cujas pré-condições físicas podem falhar.</span></p><p><span class="s" data-s="b0-p1-s0">Os benchmarks atuais frequentemente isolam fatias desse processo.</span> <span class="s" data-s="b0-p1-s1">Alguns testam compreensão espacial sobre diagramas estáticos, enquanto outros situam modelos em cenas interativas, mas poucos disentem se o fracasso do agente se deve à incapacidade de encontrar evidências, de raciocinar sobre elas ou de executar dependências multiestágio.</span> <span class="s" data-s="b0-p1-s2">Essa falta de granularidade mascara as verdadeiras limitações dos modelos quando confrontados com a complexidade combinada de exploração e resolução de problemas.</span></p><p><span class="s" data-s="b0-p2-s0">Para abordar essa lacuna, pesquisadores da Universidade de Hong Kong, Universidade Jiao Tong de Xangai e Universidade de Ciência e Tecnologia de Hong Kong (Guangzhou) introduziram o PuzzleMixEscape.</span> <span class="s" data-s="b0-p2-s1">Este é um benchmark interativo de salas de fuga 3D que exige que o agente não apenas interprete, mas atue ativamente, modificando o ambiente e sintetizando pistas dispersas.</span> <span class="s" data-s="b0-p2-s2">O objetivo é medir a capacidade do modelo de explorar, pensar e agir de forma confiável, expondo o abismo entre o conhecimento teórico e a execução prática.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.00725/table1.webp" alt="Tabela 1 compara o PuzzleMixEscape com benchmarks anteriores, destacando sua capacidade única de combinar exploração 3D autônoma, mecanismos de puzzle diversos e dependências multiestágio em tarefas interativas." loading="lazy">
+          <figcaption>
+            Tabela 1 compara o PuzzleMixEscape com benchmarks anteriores, destacando sua capacidade única de combinar exploração 3D autônoma, mecanismos de puzzle diversos e dependências multiestágio em tarefas interativas.
+            <span class="source">Tabela 1 do paper · Chen et al., arXiv:2612.00725</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">A arquitetura do desafio: PuzzleMixEscape</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O PuzzleMixEscape consiste em 94 níveis validados por humanos, organizados em quatro níveis de dificuldade (Fácil, Médio-A, Médio-B e Difícil) que cruzam o escopo da exploração com a complexidade do puzzle.</span> <span class="s" data-s="b2-p0-s1">Os modelos são avaliados em uma interface unificada em primeira pessoa.</span> <span class="s" data-s="b2-p0-s2">A cada passo, o agente recebe sua visão RGB atual, seu inventário, notas mantidas pelo próprio sistema e uma janela rolante das 10 etapas mais recentes de interação.</span> <span class="s" data-s="b2-p0-s3">Registros anteriores permanecem acessíveis através de uma ferramenta de recall explícita, que não consome uma ação do ambiente, permitindo que o modelo busque informações históricas sob demanda.</span></p><p><span class="s" data-s="b2-p1-s0">O ambiente impõe orçamentos de ação rigorosos: 150 passos para Fácil, 200 para Médio-A e Médio-B, e 250 para Difícil.</span> <span class="s" data-s="b2-p1-s1">Um episódio termina quando o modelo escapa ou esgota o orçamento.</span> <span class="s" data-s="b2-p1-s2">Para evitar que o agente fique estagnado, é permitido um único dica automática por episódio, acionada após um número específico de ações consecutivas sem progresso em checkpoints.</span> <span class="s" data-s="b2-p1-s3">Isso força o modelo a demonstrar competência espacial e física antes de solicitar ajuda externa.</span></p><p><span class="s" data-s="b2-p2-s0">A estrutura do benchmark testa seis capacidades centrais: Exploração, Lógica, Matemática, Raciocínio Espacial, Interação Física e Planejamento de Longo Alcance.</span> <span class="s" data-s="b2-p2-s1">Diferente de outros testes onde o agente recebe a informação pronta, aqui ele deve navegar, manipular objetos para expor estados ocultos e manter uma memória coerente através de observações sequenciais.</span> <span class="s" data-s="b2-p2-s2">A complexidade aumenta não apenas pela dificuldade do enigma, mas pela necessidade de coordenar ações físicas precisas em um espaço 3D dinâmico.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.00725/figure2.webp" alt="Figura 2 ilustra a trajetória de um modelo no PuzzleMixEscape, mostrando a descoberta de pistas, a coleta de códigos através de salas e a recuperação da chave para abrir a saída final." loading="lazy">
+          <figcaption>
+            Figura 2 ilustra a trajetória de um modelo no PuzzleMixEscape, mostrando a descoberta de pistas, a coleta de códigos através de salas e a recuperação da chave para abrir a saída final.
+            <span class="source">Figura 2 do paper · Chen et al., arXiv:2612.00725</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b4-h">O abismo entre saber e fazer</span></h2>
+<p><span class="s" data-s="b4-p0-s0">A avaliação de seis modelos de ponta (Qwen-3.8-Max, GPT-6-astra, GPT-6.1-sol, GPT-6.1-terra, Claude-Opus-5.5 e Gemini-3.8-Flash) revelou um contraste nítido entre a performance humana e a dos modelos.</span> <span class="s" data-s="b4-p0-s1">Jogadores humanos escaparam de 100% dos níveis em todas as categorias de dificuldade, sem necessidade de dicas.</span> <span class="s" data-s="b4-p0-s2">Já os modelos apresentaram uma queda drástica à medida que a complexidade escalava.</span> <span class="s" data-s="b4-p0-s3">Em níveis Fáceis, onde as pistas são localizadas e a exploração é mínima, modelos como o GPT-6.1-sol alcançaram taxas de escape de 81,8%, demonstrando capacidade de resolver puzzles isolados.</span></p><p><span class="s" data-s="b4-p1-s0">No entanto, em níveis Difíceis, que exigem resolução de puzzles complexos combinada com exploração extensa por múltiplos cômodos, as taxas de escape colapsaram para no máximo 9,1% nos melhores modelos.</span> <span class="s" data-s="b4-p1-s1">O que é mais interessante é que, mesmo nos episódios falhos, os modelos alcançaram cobertura de checkpoint de 44,3% a 47,1%.</span> <span class="s" data-s="b4-p1-s2">Isso indica que o fracasso não está em não começar ou não entender o objetivo inicial, mas em sustentar uma execução coerente através de uma cadeia interdependente de ações.</span> <span class="s" data-s="b4-p1-s3">O modelo sabe o que fazer, mas falha em fazer consistentemente.</span></p><p><span class="s" data-s="b4-p2-s0">Análises detalhadas por capacidade mostram assimetrias claras.</span> <span class="s" data-s="b4-p2-s1">Modelos como GPT-6-astra e GPT-6.1-sol alcançaram 100% de resolução em puzzles de Matemática sem dicas.</span> <span class="s" data-s="b4-p2-s2">Eles também se recuperaram bem em puzzles de Lógica (91%) e Exploração (77%) quando recebiam dicas, pois essas dicas fornecem fatos concretos ou ponteiros de pistas.</span> <span class="s" data-s="b4-p2-s3">Contudo, eles tiveram benefícios muito menores em Raciocínio Espacial e Interação Física.</span> <span class="s" data-s="b4-p2-s4">Ser informado do que fazer não resolve o desafio encarnado de estimar posições 3D, orientações e pré-condições físicas precisas.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.00725/figure6.webp" alt="Figura 6 apresenta a análise diagnóstica do comportamento do modelo, mostrando mapas de densidade de caminho espacial e a taxa de sucesso na interação versus a taxa de escape final." loading="lazy">
+          <figcaption>
+            Figura 6 apresenta a análise diagnóstica do comportamento do modelo, mostrando mapas de densidade de caminho espacial e a taxa de sucesso na interação versus a taxa de escape final.
+            <span class="source">Figura 6 do paper · Chen et al., arXiv:2612.00725</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b6-h">Diagnóstico de falhas: Percepção e Planejamento</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Os diagnósticos de trajetória expuseram duas fraquezas principais.</span> <span class="s" data-s="b6-p0-s1">Primeiro, os modelos lutam para perceber visualmente as consequências de ações físicas falhas.</span> <span class="s" data-s="b6-p0-s2">Se um agente tenta mover um objeto e ele não se move devido a uma restrição física não percebida, o modelo frequentemente não atualiza seu estado interno corretamente, continuando a tentar a mesma ação ou ignorando a nova configuração do ambiente.</span> <span class="s" data-s="b6-p0-s3">Segundo, o planejamento de longo prazo é o gargalo universal.</span> <span class="s" data-s="b6-p0-s4">A taxa de resolução de puzzles de Planejamento de Longo Alcance foi a mais baixa para todos os modelos, com GPT-6-astra e GPT-6.1-sol atingindo apenas 57,3% e 54,6%, respectivamente.</span></p><p><span class="s" data-s="b6-p1-s0">As etapas de um plano multi-etapa são interdependentes; falhar em uma etapa inicial, como não notar que uma porta está trancada ou não coletar uma chave específica, torna as etapas subsequentes impossíveis.</span> <span class="s" data-s="b6-p1-s1">As dicas fornecidas pelo sistema raramente resgatam uma cadeia quebrada, pois elas fornecem fatos faltantes, mas não corrigem a competência espacial ou física do agente.</span> <span class="s" data-s="b6-p1-s2">Isso sugere que o problema não é apenas a memória de curto prazo, mas a incapacidade de integrar feedback visual imediato com o plano de alto nível.</span></p><p><span class="s" data-s="b6-p2-s0">A diferença entre os modelos também foi notável.</span> <span class="s" data-s="b6-p2-s1">Enquanto GPT-6-astra e GPT-6.1-sol mostraram robustez em lógica e matemática, os outros quatro modelos tiveram desempenho significativamente pior em recuperação de pistas de exploração (55%) e lógica (32%).</span> <span class="s" data-s="b6-p2-s2">Isso underscores que revelar evidências relevantes não compensa um raciocínio dedutivo mais fraco ou uma compreensão espacial limitada.</span> <span class="s" data-s="b6-p2-s3">A falha é sistêmica, afetando desde a percepção básica até a execução complexa.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.00725/figure5.webp" alt="Figura 5 descreve a arquitetura CoordMem, mostrando como o agente de memória converte visões em operações baseadas em evidências e como o solver usa contexto selecionado para guiar ações." loading="lazy">
+          <figcaption>
+            Figura 5 descreve a arquitetura CoordMem, mostrando como o agente de memória converte visões em operações baseadas em evidências e como o solver usa contexto selecionado para guiar ações.
+            <span class="source">Figura 5 do paper · Chen et al., arXiv:2612.00725</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">CoordMem: Memória fundamentada em evidências</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Para mitigar a perda de estado de longo prazo, os autores propuseram a CoordMem, uma arquitetura de memória fundamentada em evidências.</span> <span class="s" data-s="b8-p0-s1">A premissa é que despejar toda a memória histórica no contexto do modelo não traz ganhos significativos, pois introduz ruído e consome janelas de atenção valiosas.</span> <span class="s" data-s="b8-p0-s2">Em vez disso, a CoordMem desacopla a curadoria da memória da seleção da ação.</span> <span class="s" data-s="b8-p0-s3">Um agente de memória processa cada nova visão e feedback, realizando operações de adicionar, atualizar ou arquivar informações baseadas em sua relevância para a tarefa atual.</span></p><p><span class="s" data-s="b8-p1-s0">A memória estruturada rastrega quatro categorias principais: Mapa (geometria do ambiente), Pistas (informações coletadas), Tarecas Pendentes (objetivos de curto prazo) e Tentativas (histórico de ações falhas).</span> <span class="s" data-s="b8-p1-s1">O solver, ao decidir a próxima ação, seleciona apenas o contexto relevante dessa memória, em vez de acessar todo o histórico.</span> <span class="s" data-s="b8-p1-s2">Essa abordagem seletiva permitiu um aumento de 4,2% na taxa de escape, demonstrando que a qualidade e a relevância da informação recuperada são mais importantes do que a quantidade.</span></p><p><span class="s" data-s="b8-p2-s0">A CoordMem não resolve todos os problemas, mas oferece um mecanismo para manter a coerência do plano através de longos horizontes temporais.</span> <span class="s" data-s="b8-p2-s1">Ao separar a curadoria da execução, o modelo pode focar na ação imediata enquanto mantém um rastro de evidências que pode ser consultado quando necessário.</span> <span class="s" data-s="b8-p2-s2">Isso é particularmente útil em ambientes onde o estado muda dinamicamente e onde pistas coletadas em uma sala podem ser críticas para resolver um puzzle em outra, distante.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b9-t">Limitações do Benchmark</span></h3>
+          <p><span class="s" data-s="b9-c-s0">O PuzzleMixEscape, embora abrangente, é limitado a ambientes 3D simulados.</span> <span class="s" data-s="b9-c-s1">A física e a percepção visual, embora avançadas, ainda não capturam a complexidade total do mundo real, como texturas variáveis, iluminação imprevisível ou interações físicas não modeladas.</span> <span class="s" data-s="b9-c-s2">Além disso, o benchmark avalia modelos pré-treinados sem fine-tuning específico para tarefas de robótica, o que pode subestimar o potencial de agentes adaptados.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b10-h">Conclusão: O caminho para agentes confiáveis</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O PuzzleMixEscape expõe uma realidade crítica para o desenvolvimento de agentes multimodais: a proficiência em compreensão estática não se traduz automaticamente em competência de ação.</span> <span class="s" data-s="b10-p0-s1">O abismo entre saber e fazer é profundo, especialmente quando a exploração e a complexidade do puzzle se combinam.</span> <span class="s" data-s="b10-p0-s2">Os modelos atuais são bons em raciocinar sobre dados fornecidos, mas falham em adquirir dados e agir sobre eles de forma confiável em ambientes dinâmicos.</span></p><p><span class="s" data-s="b10-p1-s0">A proposta da CoordMem mostra que melhorias na gestão de memória podem ajudar, mas não são uma solução completa.</span> <span class="s" data-s="b10-p1-s1">O futuro dos agentes encarnados depende de avanços na percepção física, na integração de feedback visual em tempo real e na capacidade de sustentar planos de longo prazo apesar de falhas parciais.</span> <span class="s" data-s="b10-p1-s2">O benchmark serve como uma bússola prática, indicando que a próxima fronteira não é apenas a inteligência do modelo, mas sua robustez na interação com o mundo físico.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">MLLMs resolvem puzzles estáticos com até 81,8% de acerto, mas caem para 9,1% em exploração complexa.</span></li><li><span class="s" data-s="k1">O benchmark PuzzleMixEscape separa falhas de percepção, raciocínio e execução física.</span></li><li><span class="s" data-s="k2">A arquitetura CoordMem melhora resultados ao gerenciar memória seletiva, não apenas acumulando dados.</span></li><li><span class="s" data-s="k3">Modelos falham em perceber consequências visuais de ações físicas e manter planos multiestágio.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.00725" rel="noopener">PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.00725" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

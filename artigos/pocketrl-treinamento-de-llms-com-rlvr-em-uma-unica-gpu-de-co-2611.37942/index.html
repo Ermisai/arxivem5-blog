@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketRL: Treinamento de LLMs com RLVR em uma única GPU de consumo — arXiv em 5</title>
+<meta name="description" content="O paper apresenta uma técnica de compressão de gradiente e precisão mista que reduz o uso de memória em 84%, permitindo treinar modelos de 7B e 27B parâmetros com Reinforcement Learning em hardware acessível, sem offloading para CPU.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PocketRL: Treinamento de LLMs com RLVR em uma única GPU de consumo">
+<meta property="og:description" content="O paper apresenta uma técnica de compressão de gradiente e precisão mista que reduz o uso de memória em 84%, permitindo treinar modelos de 7B e 27B parâmetros com Reinforcement Learning em hardware acessível, sem offloading para CPU.">
+<meta property="og:image" content="../../assets/papers/2611.37942/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Aprendizado por reforço</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2611.37942" rel="noopener">arXiv:2611.37942</a>
+    </div>
+    <h1><span class="s" data-s="t">PocketRL: Treinamento de LLMs com RLVR em uma única GPU de consumo</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper apresenta uma técnica de compressão de gradiente e precisão mista que reduz o uso de memória em 84%, permitindo treinar modelos de 7B e 27B parâmetros com Reinforcement Learning em hardware acessível, sem offloading para CPU.</span></p>
+    <p class="byline">
+      <span>Chung et al.</span>
+      <span>8 min de leitura</span>
+<span>27/11/2026</span>    </p>
+    <div class="listen" data-article="2611.37942" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=3Uctjjlr-qk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O custo proibitivo do RLVR</span></h2>
+<p><span class="s" data-s="b0-p0-s0">O pós-treinamento de modelos de linguagem grandes (LLMs) utilizando Reinforcement Learning with Verifiable Rewards (RLVR) tornou-se um padrão na indústria.</span> <span class="s" data-s="b0-p0-s1">A ideia é simples: o modelo gera respostas, um programa externo verifica a correção (como em problemas de matemática) e o modelo recebe uma recompensa.</span> <span class="s" data-s="b0-p0-s2">No entanto, essa etapa é extremamente intensiva em memória.</span> <span class="s" data-s="b0-p0-s3">Os principais gargalos são o estado do otimizador (que, no Adam, pode ser várias vezes maior que os pesos do modelo) e a necessidade de manter os pesos em alta precisão (32 bits) para não perder pequenos updates durante o treinamento.</span></p><p><span class="s" data-s="b0-p1-s0">Implementações públicas atuais, como Oat-Zero e SimpleRL-Zoo, exigem múltiplas GPUs de alta performance (A100s ou H100s) para treinar modelos de 7B parâmetros.</span> <span class="s" data-s="b0-p1-s1">Um modelo de 27B pode exigir oito H100s.</span> <span class="s" data-s="b0-p1-s2">Esse custo de hardware é uma barreira significativa para pesquisa e para a democratização do desenvolvimento de modelos de ponta.</span> <span class="s" data-s="b0-p1-s3">A pergunta central que os autores do PocketRL se propuseram a responder é: é possível reduzir drasticamente esses custos de memória sem sacrificar a qualidade do modelo ou a velocidade de treinamento?</span></p><p><span class="s" data-s="b0-p2-s0">A resposta é afirmativa.</span> <span class="s" data-s="b0-p2-s1">O PocketRL é uma base de código de baixo custo e eficiente em memória que permite treinar um modelo de 7B em uma única RTX 5090 e um modelo de 27B em apenas quatro GPUs, sem a necessidade de CPU offloading (transferência de dados para a memória da CPU).</span> <span class="s" data-s="b0-p2-s2">A técnica combina duas inovações principais: uma nova forma de compressão de gradiente chamada ActGRA e um mecanismo de armazenamento de erros de arredondamento em pesos de 16 bits.</span></p><p><span class="s" data-s="b0-p3-s0">Antes de mergulhar na mecânica, é importante contextualizar o que já existia.</span> <span class="s" data-s="b0-p3-s1">Métodos como LoRA (Low-Rank Adaptation) reduzem a memória treinando apenas adaptadores de baixo posto, mas isso limita a atualização dos pesos a uma subespaço fixo.</span> <span class="s" data-s="b0-p3-s2">Outras abordagens, como o LoGRA, usam projeções aleatórias para comprimir gradientes.</span> <span class="s" data-s="b0-p3-s3">Embora eficientes em memória, projeções aleatórias retêm apenas uma pequena fração da informação do gradiente, o que pode prejudicar a convergência.</span> <span class="s" data-s="b0-p3-s4">O PocketRL busca o equilíbrio entre eficiência e retenção de informação.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.37942/figure3.webp" alt="Diagrama do fluxo de dados no PocketRL. À esquerda, o ActGRA projeta o gradiente em uma base Q derivada das ativações. À direita, pesos de 16 bits são compartilhados entre inferência e treinamento, com um resíduo de arredondamento para precisão." loading="lazy">
+          <figcaption>
+            Diagrama do fluxo de dados no PocketRL. À esquerda, o ActGRA projeta o gradiente em uma base Q derivada das ativações. À direita, pesos de 16 bits são compartilhados entre inferência e treinamento, com um resíduo de arredondamento para precisão.
+            <span class="source">Figura 3 do paper · Chung et al., arXiv:2611.37942</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">ActGRA: Projeção adaptada às ativações</span></h2>
+<p><span class="s" data-s="b2-p0-s0">A primeira inovação do PocketRL é o ActGRA (Activation-Guided Gradient Projection).</span> <span class="s" data-s="b2-p0-s1">Em vez de usar projeções aleatórias ou os vetores singulares do gradiente (que são caros de calcular), o ActGRA constrói uma base de projeção baseada nas ativações de entrada de cada camada.</span> <span class="s" data-s="b2-p0-s2">A premissa é que o gradiente de uma camada é uma soma ponderada de suas ativações.</span> <span class="s" data-s="b2-p0-s3">Como as ativações tendem a se concentrar em algumas direções principais no espaço de características, o gradiente também tende a se concentrar nessas mesmas direções.</span></p><p><span class="s" data-s="b2-p1-s0">Para capturar essas direções, os autores utilizam uma fatoração QR (QR factorization) aplicada a combinações lineares aleatórias das ativações de entrada.</span> <span class="s" data-s="b2-p1-s1">Isso gera uma matriz Q de rank baixo (por exemplo, 128) que serve como uma base ortogonal para projetar o gradiente.</span> <span class="s" data-s="b2-p1-s2">Ao projetar o gradiente nessa base, o otimizador opera em um espaço de dimensão reduzida.</span> <span class="s" data-s="b2-p1-s3">O update é calculado nesse espaço baixo e depois &#34;levantado&#34; (lifted) de volta para a matriz de pesos completa multiplicando pelo transpose de Q.</span></p><p><span class="s" data-s="b2-p2-s0">Por que isso é melhor que projeções aleatórias?</span> <span class="s" data-s="b2-p2-s1">Em testes com rank 128, o ActGRA retém cerca de 45% da informação do gradiente, enquanto projeções aleatórias retêm apenas 7%.</span> <span class="s" data-s="b2-p2-s2">Isso ocorre porque a base do ActGRA é &#34;fitted&#34; (ajustada) aos dados reais da camada, capturando a estrutura intrínseca do problema.</span> <span class="s" data-s="b2-p2-s3">A fatoração QR é usada porque é computacionalmente mais barata que a decomposição em valores singulares (SVD) e não requer acesso ao gradiente completo para construir a base, apenas às ativações.</span></p>        <h2><span class="s" data-s="b3-h">Pesos de 16 bits e o erro de arredondamento</span></h2>
+<p><span class="s" data-s="b3-p0-s0">O segundo gargalo de memória é o tamanho dos pesos.</span> <span class="s" data-s="b3-p0-s1">Treinamento tradicionalmente exige pesos em 32 bits (FP32) para garantir que updates pequenos não sejam perdidos devido à quantização.</span> <span class="s" data-s="b3-p0-s2">Inference (inferência), por outro lado, geralmente usa 16 bits (BF16 ou FP16).</span> <span class="s" data-s="b3-p0-s3">Manter duas cópias dos pesos (uma para treino, outra para inferência) dobra o uso de memória.</span> <span class="s" data-s="b3-p0-s4">O PocketRL resolve isso mantendo os pesos em 16 bits durante todo o treinamento.</span></p><p><span class="s" data-s="b3-p1-s0">O risco de usar 16 bits é que updates muito pequenos podem ser arredondados para zero, impedindo o aprendizado fino.</span> <span class="s" data-s="b3-p1-s1">Para contornar isso, os autores propõem armazenar o erro de arredondamento (rounding remainder) para cada peso.</span> <span class="s" data-s="b3-p1-s2">Cada peso tem meia byte extra associada a ele, que acumula o erro de quantização.</span> <span class="s" data-s="b3-p1-s3">Quando o acúmulo desse erro atinge um limiar, ele é convertido em um update real no peso de 16 bits.</span> <span class="s" data-s="b3-p1-s4">Isso garante que pequenas mudanças não se percam, mesmo operando em precisão reduzida.</span></p><p><span class="s" data-s="b3-p2-s0">Essa abordagem permite que os mesmos pesos de 16 bits usados no treinamento sejam usados diretamente na inferência, eliminando a necessidade de uma cópia separada.</span> <span class="s" data-s="b3-p2-s1">Combinado com o ActGRA, que reduz o estado do otimizador, essa técnica resulta em uma redução de 84% no uso de memória persistente para um modelo de 7B em comparação com o treinamento denso padrão.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.37942/figure5.webp" alt="Análise de ablação do ActGRA. O gráfico mostra que a retenção de gradiente do ActGRA é significativamente maior que a de projeções aleatórias, correlacionando-se com melhor precisão final nos benchmarks de matemática." loading="lazy">
+          <figcaption>
+            Análise de ablação do ActGRA. O gráfico mostra que a retenção de gradiente do ActGRA é significativamente maior que a de projeções aleatórias, correlacionando-se com melhor precisão final nos benchmarks de matemática.
+            <span class="source">Figura 5 do paper · Chung et al., arXiv:2611.37942</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b5-h">Resultados de desempenho e custo</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Os autores avaliaram o PocketRL treinando modelos Qwen2.5-Math de 1.5B, 7B e Qwen3.8-27B em tarefas de matemática (MATH-500, AIME, AMC, etc.).</span> <span class="s" data-s="b5-p0-s1">O algoritmo base utilizado foi o Dr. GRPO.</span> <span class="s" data-s="b5-p0-s2">Os resultados mostram que o PocketRL é não apenas mais barato, mas também competitivo em precisão.</span></p><p><span class="s" data-s="b5-p1-s0">Para o modelo de 7B, o PocketRL treinou em uma única RTX 5090.</span> <span class="s" data-s="b5-p1-s1">O custo estimado para 100 steps de RL foi de US$ 1,40 na RTX 5090 e US$ 4,99 na H100.</span> <span class="s" data-s="b5-p1-s2">Em comparação, o método mais barato anterior (Oat) custou US$ 6,42 na RTX 5090 e US$ 13,87 na H100.</span> <span class="s" data-s="b5-p1-s3">O PocketRL-7B alcançou uma precisão de 79,9% no MATH-500, superando o LoGRA (77,6%) e se aproximando de modelos liberados publicamente que custaram centenas de dólares para treinar.</span> <span class="s" data-s="b5-p1-s4">O custo total para treinar o modelo competitivo foi de apenas US$ 4,71.</span></p><p><span class="s" data-s="b5-p2-s0">Para o modelo de 27B, o PocketRL utilizou quatro GPUs.</span> <span class="s" data-s="b5-p2-s1">O custo por 100 steps foi de US$ 23,59 na RTX 5090, enquanto o LoGRA (que usou oito H100s) custou US$ 102,82.</span> <span class="s" data-s="b5-p2-s2">Isso representa uma redução de custo de mais de 77% para o passo de treinamento.</span> <span class="s" data-s="b5-p2-s3">A velocidade também foi competitiva: 4,3 horas para 100 steps no 27B, comparável aos métodos densos em clusters maiores.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.37942/figure1.webp" alt="Gráfico de dispersão comparando custo e precisão. O PocketRL-7B (ponto inferior esquerdo) oferece a melhor relação custo-benefício, alcançando alta precisão com uma fração mínima do custo dos modelos concorrentes." loading="lazy">
+          <figcaption>
+            Gráfico de dispersão comparando custo e precisão. O PocketRL-7B (ponto inferior esquerdo) oferece a melhor relação custo-benefício, alcançando alta precisão com uma fração mínima do custo dos modelos concorrentes.
+            <span class="source">Figura 1 do paper · Chung et al., arXiv:2611.37942</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">Análise crítica: O que funciona e por quê</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Um achado interessante foi que o método denso (sem compressão) performou pior que o ActGRA em alguns benchmarks, apesar de usar mais memória.</span> <span class="s" data-s="b7-p0-s1">Os autores hipotetizam que restringir cada update a um subespaço de baixo posto (low-rank subspace) atua como um regularizador, reduzindo o overfitting ao ruído nas recompensas amostradas.</span> <span class="s" data-s="b7-p0-s2">Isso sugere que a compressão de gradiente não é apenas uma otimização de memória, mas pode ter efeitos benéficos na generalização.</span></p><p><span class="s" data-s="b7-p1-s0">A escolha da fatoração QR para o ActGRA é crucial.</span> <span class="s" data-s="b7-p1-s1">Projeções aleatórias são simples, mas ignoram a estrutura dos dados.</span> <span class="s" data-s="b7-p1-s2">A SVD seria ideal, mas é proibitivamente cara em termos de computação e memória para ser feita a cada step de treinamento.</span> <span class="s" data-s="b7-p1-s3">A QR nas ativações é um meio-termo elegante: captura a direção principal dos dados com custo computacional baixo.</span> <span class="s" data-s="b7-p1-s4">O uso de meia byte para o erro de arredondamento também é engenhoso, pois evita a sobrecarga de manter floats de 32 bits sem sacrificar a estabilidade numérica.</span></p><p><span class="s" data-s="b7-p2-s0">É importante notar que o PocketRL depende do algoritmo Dr. GRPO.</span> <span class="s" data-s="b7-p2-s1">Embora o GRPO seja robusto, a eficácia do ActGRA e do arredondamento residual pode variar dependendo da estabilidade do algoritmo de RL subjacente.</span> <span class="s" data-s="b7-p2-s2">O paper foca em RLVR com verificações programáticas (matemática), onde as recompensas são esparsas e binárias.</span> <span class="s" data-s="b7-p2-s3">O comportamento em tarefas com recompensas densas ou subjetivas não é abordado.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.37942/figure4.webp" alt="Curvas de aprendizado. O ActGRA mostra uma convergência estável e superior ao LoGRA e ao método denso em modelos de 1.5B e 7B, indicando que a compressão não prejudica a taxa de aprendizado." loading="lazy">
+          <figcaption>
+            Curvas de aprendizado. O ActGRA mostra uma convergência estável e superior ao LoGRA e ao método denso em modelos de 1.5B e 7B, indicando que a compressão não prejudica a taxa de aprendizado.
+            <span class="source">Figura 4 do paper · Chung et al., arXiv:2611.37942</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b9-h">Limitações e escopo</span></h2>
+<p><span class="s" data-s="b9-p0-s0">Apesar dos resultados impressionantes, há limitações a considerar.</span> <span class="s" data-s="b9-p0-s1">O estudo foi realizado principalmente em tarefas de matemática.</span> <span class="s" data-s="b9-p0-s2">A generalização para outras áreas, como raciocínio lógico complexo ou geração de texto criativo, requer validação adicional.</span> <span class="s" data-s="b9-p0-s3">Além disso, o uso de RTX 5090 (hardware de consumo) pode ter implicações de durabilidade e estabilidade em longos treinos contínuos, embora o paper não aborde isso.</span></p><p><span class="s" data-s="b9-p1-s0">O método ActGRA requer a manutenção das ativações para a fatoração QR.</span> <span class="s" data-s="b9-p1-s1">Em modelos muito profundos ou com sequências extremamente longas, o custo de armazenar e processar essas ativações para construir a base Q pode variar.</span> <span class="s" data-s="b9-p1-s2">Os autores mencionam que a fatoração é feita em combinações lineares aleatórias das ativações, o que ajuda, mas o overhead computacional adicional por step deve ser monitorado em escalas maiores.</span></p><p><span class="s" data-s="b9-p2-s0">Outro ponto é a dependência do otimizador.</span> <span class="s" data-s="b9-p2-s1">O paper usa uma variação do Adam adaptada para o espaço projetado.</span> <span class="s" data-s="b9-p2-s2">A compatibilidade com outros otimizadores (como Lion ou SGD) não foi explorada em profundidade.</span> <span class="s" data-s="b9-p2-s3">A eficácia do arredondamento residual também pode depender do scheduler de learning rate e da magnitude dos updates esperados.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b10-t">IA Autônoma na Pesquisa</span></h3>
+          <p><span class="s" data-s="b10-c-s0">Uma nota curiosa sobre a autoria: parte deste trabalho foi descoberto por um agente autônomo rodando na plataforma rStation.</span> <span class="s" data-s="b10-c-s1">O agente foi dado o objetivo de treinar um modelo de 7B em uma RTX 5090 e encontrou as técnicas de ActGRA e arredondamento residual.</span> <span class="s" data-s="b10-c-s2">Os autores humanos reproduziram e estenderam os experimentos, validando a descoberta.</span> <span class="s" data-s="b10-c-s3">Isso marca um momento significativo onde agentes de IA começam a propor inovações técnicas reais em ML.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b11-h">Conclusão</span></h2>
+<p><span class="s" data-s="b11-p0-s0">O PocketRL demonstra que o treinamento de LLMs com RLVR não precisa ser um privilégio de laboratórios com milhares de GPUs.</span> <span class="s" data-s="b11-p0-s1">Ao combinar projeção de gradiente adaptada às ativações (ActGRA) com gestão inteligente de precisão de pesos, os autores reduziram o custo em mais de 90% em comparação com métodos padrão, mantendo a qualidade do modelo.</span></p><p><span class="s" data-s="b11-p1-s0">Para pesquisadores e desenvolvedores com recursos limitados, o PocketRL abre portas para iterações mais rápidas e experimentação em escala.</span> <span class="s" data-s="b11-p1-s1">O código aberto facilita a adoção e a extensão da técnica.</span> <span class="s" data-s="b11-p1-s2">Enquanto o campo avança para modelos cada vez maiores, otimizações como esta são essenciais para tornar a pesquisa em LLMs mais acessível e sustentável.</span></p><p><span class="s" data-s="b11-p2-s0">O paper não é uma revolução teórica profunda, mas uma engenhosa aplicação de técnicas conhecidas (QR, quantização, compressão) a um problema prático específico (RLVR).</span> <span class="s" data-s="b11-p2-s1">Sua contribuição principal é a prova de conceito de que a eficiência extrema é possível sem sacrificar a performance, desafiando a noção de que &#39;mais memória é sempre melhor&#39;.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">O PocketRL reduz o consumo de memória em 84% ao projetar gradientes em uma base adaptada às ativações (ActGRA) e usar pesos de 16 bits com erro de arredondamento.</span></li><li><span class="s" data-s="k1">É possível treinar um modelo de 7B parâmetros em menos de 8 horas em uma única RTX 5090 por cerca de US$ 4,71, um custo inferior a 9% de métodos convencionais.</span></li><li><span class="s" data-s="k2">A abordagem mantém a precisão competitiva em tarefas de matemática, superando projeções aleatórias e aproximando-se de métodos densos, mas com fração da memória.</span></li><li><span class="s" data-s="k3">O trabalho foi parcialmente desenvolvido por um agente autônomo, demonstrando o potencial de IA na descoberta de métodos eficientes de treinamento.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2611.37942" rel="noopener">PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2611.37942" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

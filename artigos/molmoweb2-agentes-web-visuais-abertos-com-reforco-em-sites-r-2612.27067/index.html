@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MolmoWeb2: Agentes Web Visuais Abertos com Reforço em Sites Reais — arXiv em 5</title>
+<meta name="description" content="O paper apresenta MolmoWeb2, uma família de agentes web de código aberto que usa RL assíncrono em sites vivos para corrigir loops de repetição e melhorar a navegação, competindo com modelos proprietários.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MolmoWeb2: Agentes Web Visuais Abertos com Reforço em Sites Reais">
+<meta property="og:description" content="O paper apresenta MolmoWeb2, uma família de agentes web de código aberto que usa RL assíncrono em sites vivos para corrigir loops de repetição e melhorar a navegação, competindo com modelos proprietários.">
+<meta property="og:image" content="../../assets/papers/2612.27067/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Agentes</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.27067" rel="noopener">arXiv:2612.27067</a>
+    </div>
+    <h1><span class="s" data-s="t">MolmoWeb2: Agentes Web Visuais Abertos com Reforço em Sites Reais</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper apresenta MolmoWeb2, uma família de agentes web de código aberto que usa RL assíncrono em sites vivos para corrigir loops de repetição e melhorar a navegação, competindo com modelos proprietários.</span></p>
+    <p class="byline">
+      <span>Sushko et al.</span>
+      <span>8 min de leitura</span>
+<span>16/12/2026</span>    </p>
+    <div class="listen" data-article="2612.27067" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=xRQ8rPO2c3Y" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da caixa preta em agentes web</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A automação de tarefas na web através de agentes de IA está se tornando essencial.</span> <span class="s" data-s="b0-p0-s1">Modelos baseados em linguagem, quando acoplados a interfaces gráficas, podem operar navegadores como humanos fazem: percebem a tela e emitem comandos de teclado e mouse.</span> <span class="s" data-s="b0-p0-s2">No entanto, os agentes mais capazes hoje são construídos sobre modelos proprietários acessíveis apenas via APIs fechadas.</span> <span class="s" data-s="b0-p0-s3">Alternativas de código aberto existentes, como Fara e GUI-Owl, publicam relatórios técnicos, mas não revelam os dados de treinamento ou checkpoints intermediários, impedindo a reprodução e o entendimento profundo do que impulsiona seu desempenho.</span></p><p><span class="s" data-s="b0-p1-s0">Esforços totalmente abertos anteriores cobriam apenas uma etapa do treinamento.</span> <span class="s" data-s="b0-p1-s1">MolmoWeb, por exemplo, usava apenas ajuste fino supervisionado (SFT), enquanto OpenWebRL aplicava aprendizado por reforço (RL) sem uma fase de SFT prévia.</span> <span class="s" data-s="b0-p1-s2">Isso deixou um vácuo na comunidade: não havia uma receita completa e reproduzível que combinasse essas etapas, nem uma visão clara de quais componentes contribuíam mais para o sucesso do agente.</span></p><p><span class="s" data-s="b0-p2-s0">Para fechar essa lacuna, os pesquisadores do Allen Institute for AI, University of Washington e Carnegie Mellon University apresentam o MolmoWeb2.</span> <span class="s" data-s="b0-p2-s1">É uma família de agentes web visuais totalmente abertos nos tamanhos de 2B, 4B, 9B e 27B parâmetros.</span> <span class="s" data-s="b0-p2-s2">O objetivo não é apenas liberar modelos, mas documentar detalhadamente todo o pipeline: curadoria de dados, SFT, RL em sites reais e treinamento de segurança.</span> <span class="s" data-s="b0-p2-s3">O trabalho demonstra que o RL em ambientes reais traz os maiores ganhos de desempenho, superando falhas comuns de modelos treinados apenas com SFT.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.27067/figure3.webp" alt="Diagrama do pipeline MolmoWeb2. Começa com Qwen3.5, passa por SFT em dados filtrados e depois RL assíncrono em 20 mil sites reais para correção de erros e navegação complexa." loading="lazy">
+          <figcaption>
+            Diagrama do pipeline MolmoWeb2. Começa com Qwen3.5, passa por SFT em dados filtrados e depois RL assíncrono em 20 mil sites reais para correção de erros e navegação complexa.
+            <span class="source">Figura 3 do paper · Sushko et al., arXiv:2612.27067</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">A receita de treinamento: SFT seguido de RL assíncrono</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O cerne do MolmoWeb2 é sua receita de treinamento em duas fases principais, construída sobre o modelo base Qwen3.5.</span> <span class="s" data-s="b2-p0-s1">A primeira fase é o SFT (Supervised Fine-Tuning).</span> <span class="s" data-s="b2-p0-s2">Os autores coletam novas trajetórias de navegação e as filtram, criando o conjunto MolmoWebMix2.</span> <span class="s" data-s="b2-p0-s3">Isso inclui tarefas de longa duração, multi-site e dados de recusa segura.</span> <span class="s" data-s="b2-p0-s4">O SFT é feito em dois estágios: o primeiro usa dados filtrados e tarefas reattempts por um professor mais forte (GLM-5.3), e o segundo foca em tarefas mais difíceis.</span> <span class="s" data-s="b2-p0-s5">A filtragem é crucial: um juiz baseado em GPT-6 Luna valida o sucesso das trajetórias, garantindo que o modelo aprenda com exemplos corretos.</span></p><p><span class="s" data-s="b2-p1-s0">A segunda fase, e a mais crítica para o desempenho final, é o RL (Reinforcement Learning) em sites reais.</span> <span class="s" data-s="b2-p1-s1">Diferente de ambientes simulados, o RL aqui ocorre navegando em websites vivos.</span> <span class="s" data-s="b2-p1-s2">Isso expõe o agente a falhas de rede, mudanças de layout e comportamentos imprevisíveis do DOM.</span> <span class="s" data-s="b2-p1-s3">O loop de treinamento é assíncrono, o que significa que o modelo não espera a avaliação de cada passo para gerar o próximo, aumentando a eficiência.</span> <span class="s" data-s="b2-p1-s4">O reward (recompensa) é dado por um juiz LLM único (GPT-6 Luna) que avalia o resultado final da tarefa, em vez de múltiplas chamadas para verificar cada ação.</span></p><p><span class="s" data-s="b2-p2-s0">Por que RL em sites reais?</span> <span class="s" data-s="b2-p2-s1">O SFT tende a fazer o modelo memorizar trajetórias, o que leva a loops de repetição quando o ambiente muda.</span> <span class="s" data-s="b2-p2-s2">O RL força o modelo a generalizar.</span> <span class="s" data-s="b2-p2-s3">Ao receber recompensa apenas pelo sucesso da tarefa, o agente aprende a se recuperar de erros, como clicar em um botão que não navega ou enfrentar limites de taxa de busca.</span> <span class="s" data-s="b2-p2-s4">O trabalho mostra que essa fase remove os principais modos de falha do modelo SFT, reduzindo loops repetitivos em até 3.7 vezes.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b3-t">Eficiência do Juiz Único</span></h3>
+          <p><span class="s" data-s="b3-c-s0">O uso de um único juiz GPT-6 Luna por trajetória para dar recompensa no RL torna cada passo de treinamento cerca de 3x mais rápido que loops síncronos tradicionais.</span> <span class="s" data-s="b3-c-s1">Isso reduz o custo computacional do RL, que geralmente é proibitivo, e minimiza o &#39;reward hacking&#39;, onde o modelo tenta enganar o juiz em vez de completar a tarefa.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b4-h">Resultados e Fronteira de Pareto</span></h2>
+<p><span class="s" data-s="b4-p0-s0">Os resultados do MolmoWeb2 são robustos e posicionam os modelos abertos competitivamente.</span> <span class="s" data-s="b4-p0-s1">O MolmoWeb2-27B atinge 75.3% no benchmark Online-Mind2Web e resolve perfeitamente 46.0% das tarefas no benchmark de longo prazo Odysseys.</span> <span class="s" data-s="b4-p0-s2">Esses números colocam o modelo 27B na fronteira de Pareto entre modelos de tamanho conhecido, rivalizando com GPT-6.2 Astra e Fable 5.2, que são proprietários ou têm tamanhos significativamente maiores (como o GLM-5.3-Flash de 320B, que serve como professor).</span></p><p><span class="s" data-s="b4-p1-s0">A escalabilidade é um ponto forte.</span> <span class="s" data-s="b4-p1-s1">O MolmoWeb2-2B, o menor agente web aberto lançado até hoje, requer apenas 8GB de memória GPU, rodando em hardware de consumidor.</span> <span class="s" data-s="b4-p1-s2">Apesar de seu tamanho reduzido, ele mostra melhorias significativas após o RL, saindo de 32.7% para 41.6% no WebTailBench2.</span> <span class="s" data-s="b4-p1-s3">Isso demonstra que a receita de treinamento é eficaz independentemente do tamanho do modelo, desde que o RL seja aplicado corretamente.</span></p><p><span class="s" data-s="b4-p2-s0">A análise detalhada por etapa de treinamento revela que o RL traz comportamentos que o SFT não consegue gerar.</span> <span class="s" data-s="b4-p2-s1">Por exemplo, o agente começa a fazer backtracking (voltar atrás) para se recuperar de erros e raciocina 3 a 4 vezes mais por passo.</span> <span class="s" data-s="b4-p2-s2">No DeepShop, a taxa de conclusão com resposta aumenta de 64.7% para 84.2% após o RL, enquanto o número de passos necessários diminui.</span> <span class="s" data-s="b4-p2-s3">Isso indica que o modelo não apenas acerta mais, mas também fica mais eficiente na navegação.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.27067/figure1.webp" alt="Gráfico de dispersão mostrando o MolmoWeb2 na fronteira de Pareto. O modelo 27B iguala o desempenho de Fable 5.2 e GPT-6.2 Astra, apesar de ser menor ou ter receita totalmente aberta." loading="lazy">
+          <figcaption>
+            Gráfico de dispersão mostrando o MolmoWeb2 na fronteira de Pareto. O modelo 27B iguala o desempenho de Fable 5.2 e GPT-6.2 Astra, apesar de ser menor ou ter receita totalmente aberta.
+            <span class="source">Figura 1 do paper · Sushko et al., arXiv:2612.27067</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b6-h">Segurança e Recusa</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Um aspecto frequentemente negligenciado em agentes web é a segurança.</span> <span class="s" data-s="b6-p0-s1">O MolmoWeb2 aborda isso de forma leve e eficaz.</span> <span class="s" data-s="b6-p0-s2">Os autores adicionam uma pequena quantidade de dados de recusa (safe refusals) durante o SFT.</span> <span class="s" data-s="b6-p0-s3">Isso é suficiente para ensinar o modelo a recusar tarefas prejudiciais.</span> <span class="s" data-s="b6-p0-s4">No benchmark WebTailBench-Refusals, o modelo MolmoWeb2-27B aumenta sua taxa de recusa de 61.9% para 95.5% apenas com esses dados sintéticos.</span></p><p><span class="s" data-s="b6-p1-s0">O interessante é que a segurança é robusta ao RL.</span> <span class="s" data-s="b6-p1-s1">Como o RL recompensa apenas o sucesso da tarefa, há um risco teórico de o modelo aprender a ignorar restrições de segurança para obter recompensa.</span> <span class="s" data-s="b6-p1-s2">No entanto, os resultados mostram que a taxa de recusa cai apenas ligeiramente após o RL.</span> <span class="s" data-s="b6-p1-s3">Isso sugere que o SFT com dados de segurança cria uma base sólida que o RL não destrói, desde que o reward model não penalize explicitamente a recusa.</span></p><p><span class="s" data-s="b6-p2-s0">Essa abordagem é economicamente viável.</span> <span class="s" data-s="b6-p2-s1">Não é necessário treinar um modelo de segurança separado ou usar RL específico para segurança.</span> <span class="s" data-s="b6-p2-s2">A inclusão de dados de recusa no conjunto de treinamento do SFT é suficiente para garantir um comportamento seguro básico, o que é um achado importante para a implementação prática de agentes web abertos.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.27067/figure8.webp" alt="Exemplo de autocorreção do modelo RL. O agente se recupera de um limite de busca e de um clique ineficaz, demonstrando a capacidade de backtracking aprendida durante o treinamento." loading="lazy">
+          <figcaption>
+            Exemplo de autocorreção do modelo RL. O agente se recupera de um limite de busca e de um clique ineficaz, demonstrando a capacidade de backtracking aprendida durante o treinamento.
+            <span class="source">Figura 8 do paper · Sushko et al., arXiv:2612.27067</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Análise de Ablação e Limitações</span></h2>
+<p><span class="s" data-s="b8-p0-s0">A tabela de ablação do paper mostra o ganho incremental em cada etapa.</span> <span class="s" data-s="b8-p0-s1">Partindo do Qwen3.5 não treinado, o SFT 1 traz melhorias básicas.</span> <span class="s" data-s="b8-p0-s2">O SFT 2, com tarefas mais difíceis, consolida o aprendizado.</span> <span class="s" data-s="b8-p0-s3">No entanto, é o RL que causa o salto mais significativo, especialmente em métricas de processo e conclusão de tarefas.</span> <span class="s" data-s="b8-p0-s4">Isso confirma que a generalização vem da interação com o ambiente, não apenas da exposição a dados estáticos.</span></p><p><span class="s" data-s="b8-p1-s0">Apesar dos avanços, o paper não esgota todas as possibilidades.</span> <span class="s" data-s="b8-p1-s1">A avaliação de agentes web é inerentemente volátil.</span> <span class="s" data-s="b8-p1-s2">O mesmo URL pode exibir páginas diferentes dependendo do tempo, IP ou metadados do dispositivo.</span> <span class="s" data-s="b8-p1-s3">Os autores mitigam isso reescrevendo tarefas sensíveis a datas, mas a variabilidade do mundo real permanece um desafio.</span> <span class="s" data-s="b8-p1-s4">Além disso, o desempenho é altamente dependente do juiz LLM usado para avaliação.</span> <span class="s" data-s="b8-p1-s5">O uso de GPT-6 Luna no WebJudge influencia os números reportados, e mudanças no juiz podem alterar a classificação relativa dos modelos.</span></p><p><span class="s" data-s="b8-p2-s0">Outra limitação é a dependência de professores fortes.</span> <span class="s" data-s="b8-p2-s1">O MolmoWeb2 é treinado com dados gerados ou filtrados por modelos como GLM-5.3-Flash e GPT-6 Luna.</span> <span class="s" data-s="b8-p2-s2">Isso levanta a questão de se o modelo estudante (27B) está limitado pela capacidade do professor.</span> <span class="s" data-s="b8-p2-s3">O paper sugere que o estudante ainda não é limitado pelo tamanho, mas pode se beneficiar de professores mais fortes, indicando que a receita pode escalar com melhores geradores de dados.</span></p><p><span class="s" data-s="b8-p3-s0">Finalmente, o RL em sites reais, embora eficaz, é caro e lento comparado a ambientes simulados.</span> <span class="s" data-s="b8-p3-s1">Embora o loop assíncrono e o juiz único tenham otimizado o processo, a necessidade de navegar em 20 mil sites vivos para treinar o RL impõe um custo operacional significativo.</span> <span class="s" data-s="b8-p3-s2">Isso pode ser uma barreira para pesquisadores com menos recursos, mesmo que o código e os dados sejam abertos.</span> <span class="s" data-s="b8-p3-s3">O paper abre caminho, mas a acessibilidade total do treinamento ainda depende da infraestrutura disponível.</span></p>        <h2><span class="s" data-s="b9-h">Conclusão e Impacto</span></h2>
+<p><span class="s" data-s="b9-p0-s0">O MolmoWeb2 representa um passo significativo para a democratização de agentes web capazes.</span> <span class="s" data-s="b9-p0-s1">Ao liberar a receita completa, dados e código, os autores permitem que a comunidade inspecione, adapte e melhore esses sistemas.</span> <span class="s" data-s="b9-p0-s2">A demonstração de que o RL em sites reais é o componente chave para superar as limitações do SFT fornece um novo paradigma para o treinamento de agentes de uso de computador.</span></p><p><span class="s" data-s="b9-p1-s0">Os modelos MolmoWeb2, especialmente o de 27B, provam que sistemas abertos podem competir com os proprietários mais avançados.</span> <span class="s" data-s="b9-p1-s1">A combinação de SFT rigoroso e RL assíncrono eficiente, aliada a uma abordagem simples de segurança, cria uma base sólida para o futuro da automação web.</span> <span class="s" data-s="b9-p1-s2">A disponibilidade de uma extensão Chrome para rodar o agente diretamente no navegador facilita a experimentação prática, aproximando a pesquisa da aplicação real.</span></p><p><span class="s" data-s="b9-p2-s0">Para desenvolvedores e cientistas de dados, o takeaway é claro: se você está construindo agentes web, considere investir em RL com feedback real do ambiente.</span> <span class="s" data-s="b9-p2-s1">A melhoria na robustez e na capacidade de recuperação de erros justifica o custo adicional de treinamento.</span> <span class="s" data-s="b9-p2-s2">O MolmoWeb2 não é uma revolução mágica, mas uma engenharia robusta que resolve problemas práticos de navegação e falha, estabelecendo um novo padrão para a reprodutibilidade na área.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">MolmoWeb2 é uma família de agentes web abertos (2B a 27B) que atinge a fronteira de Pareto, rivalizando com modelos proprietários maiores.</span></li><li><span class="s" data-s="k1">O RL assíncrono em sites reais é o estágio de treinamento que mais melhora o desempenho, reduzindo loops de repetição e permitindo autocorreção.</span></li><li><span class="s" data-s="k2">A segurança é eficazmente integrada via SFT com dados de recusa, mantendo alta taxa de recusa mesmo após o RL focado em sucesso.</span></li><li><span class="s" data-s="k3">O pipeline é totalmente reproduzível, incluindo dados, checkpoints e código, com um modelo de 2B que roda em hardware de consumidor.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.27067" rel="noopener">MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.27067" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>
