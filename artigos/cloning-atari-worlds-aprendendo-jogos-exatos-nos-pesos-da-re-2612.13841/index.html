@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloning Atari Worlds: Aprendendo Jogos Exatos nos Pesos da Rede Neural — arXiv em 5</title>
+<meta name="description" content="O paper Claws apresenta um modelo de mundo aprendido que replica a física e as regras do Atari com precisão byte-a-byte, eliminando o erro acumulado típico de simuladores neurais e permitindo o treinamento de agentes diretamente nos pesos.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cloning Atari Worlds: Aprendendo Jogos Exatos nos Pesos da Rede Neural">
+<meta property="og:description" content="O paper Claws apresenta um modelo de mundo aprendido que replica a física e as regras do Atari com precisão byte-a-byte, eliminando o erro acumulado típico de simuladores neurais e permitindo o treinamento de agentes diretamente nos pesos.">
+<meta property="og:image" content="../../assets/papers/2612.13841/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Aprendizado por reforço</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.13841" rel="noopener">arXiv:2612.13841</a>
+    </div>
+    <h1><span class="s" data-s="t">Cloning Atari Worlds: Aprendendo Jogos Exatos nos Pesos da Rede Neural</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper Claws apresenta um modelo de mundo aprendido que replica a física e as regras do Atari com precisão byte-a-byte, eliminando o erro acumulado típico de simuladores neurais e permitindo o treinamento de agentes diretamente nos pesos.</span></p>
+    <p class="byline">
+      <span>Xia et al.</span>
+      <span>7 min de leitura</span>
+<span>08/12/2026</span>    </p>
+    <div class="listen" data-article="2612.13841" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=0xpaSQINy0s" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Dilema da Aproximação em Modelos de Mundo</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Os modelos de mundo (world models) são ferramentas essenciais para o aprendizado por reforço, permitindo que agentes pratiquem em ambientes simulados antes de interagir com o mundo real.</span> <span class="s" data-s="b0-p0-s1">No entanto, a literatura divide-se em dois campos distintos: os modelos aprendidos e os modelos exatos.</span> <span class="s" data-s="b0-p0-s2">Os primeiros, treinados a partir de dados, produzem futuros convincentes, mas são aproximações.</span> <span class="s" data-s="b0-p0-s3">Pequenos erros de previsão se acumulam, fazendo com que, após algumas centenas de passos, a simulação deixe de refletir a realidade do ambiente.</span> <span class="s" data-s="b0-p0-s4">Já os modelos exatos existem, mas sua precisão é &#39;escrita&#39;, não aprendida; isso significa que o código do jogo é compilado diretamente nos pesos da rede ou gerado por modelos de linguagem, exigindo conhecimento prévio das regras.</span></p><p><span class="s" data-s="b0-p1-s0">Os autores deste paper, da University of California, Davis, propõem uma terceira via: Cloning Atari Worlds (Claws).</span> <span class="s" data-s="b0-p1-s1">Eles demonstram que é possível aprender um simulador exato a partir de dados de interação, sem acesso ao código-fonte do jogo.</span> <span class="s" data-s="b0-p1-s2">O foco são os jogos do Atari 2600, ambientes complexos com regras diversas, temporizadores ocultos e dependências de longo prazo.</span> <span class="s" data-s="b0-p1-s3">A premissa é ambiciosa: se um modelo pode prever o próximo estado com exatidão digital, ele pode substituir o emulador original, servindo como um ambiente reutilizável para aprendizado de políticas sustentadas.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.13841/figure1.webp" alt="Visão geral do método Claws. O modelo prevê o próximo estado a partir do anterior e das ações, renderizando a tela. A comparação visual mostra fidelidade de 100% em jogos como Seaquest e Frostbite, comparado ao emulador original." loading="lazy">
+          <figcaption>
+            Visão geral do método Claws. O modelo prevê o próximo estado a partir do anterior e das ações, renderizando a tela. A comparação visual mostra fidelidade de 100% em jogos como Seaquest e Frostbite, comparado ao emulador original.
+            <span class="source">Figura 1 do paper · Xia et al., arXiv:2612.13841</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">A Arquitetura Digital: Eliminando o Erro de Arredondamento</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O cerne da contribuição do Claws não está apenas na arquitetura do Transformer utilizado, mas na representação do estado.</span> <span class="s" data-s="b2-p0-s1">Em modelos contínuos, cada passo de previsão introduz um pequeno erro numérico (resíduo de aproximação).</span> <span class="s" data-s="b2-p0-s2">Quando esses erros são propagados, o estado &#39;deriva&#39; da realidade.</span> <span class="s" data-s="b2-p0-s3">O Claws evita isso tratando o estado do jogo como uma entidade digital discreta.</span> <span class="s" data-s="b2-p0-s4">Especificamente, o estado é representado como uma linha de bytes, onde cada byte assume valores inteiros entre 0 e 255.</span></p><p><span class="s" data-s="b2-p1-s0">Essa representação digital é crucial porque o estado contém todas as quantidades que determinam o próximo passo, incluindo variáveis visíveis na tela (posição x, y, ar, pontuação) e variáveis ocultas (temporizadores internos do jogo).</span> <span class="s" data-s="b2-p1-s1">Ao comprometer-se com valores discretos a cada passo, o modelo garante que o passo 10.000 não herde resíduos numéricos dos 9.999 passos anteriores.</span> <span class="s" data-s="b2-p1-s2">Ou seja, se a previsão estiver correta, ela é exata; se estiver errada, o erro é identificável e não se acumula sutilmente.</span> <span class="s" data-s="b2-p1-s3">Isso transforma o problema de &#39;drift&#39; contínuo em falhas de transição únicas e localizáveis.</span></p>        <h2><span class="s" data-s="b3-h">Mecanismo de Treinamento e Renderização</span></h2>
+<p><span class="s" data-s="b3-p0-s0">O pipeline do Claws é dividido em duas partes principais: o simulador de estado e o renderizador.</span> <span class="s" data-s="b3-p0-s1">O simulador é um Transformer treinado para prever o próximo estado discreto dado o estado atual e a ação do jogador.</span> <span class="s" data-s="b3-p0-s2">Ele é alimentado apenas com transições de dados, sem nenhuma informação sobre as regras do jogo.</span> <span class="s" data-s="b3-p0-s3">O renderizador, por sua vez, é um módulo separado que converte esses estados discretos em frames visuais, permitindo que humanos e agentes vejam o que o modelo está &#39;pensando&#39;.</span></p><p><span class="s" data-s="b3-p1-s0">O treinamento é supervisionado por single-step transitions, ou seja, o modelo aprende a prever apenas um passo à frente.</span> <span class="s" data-s="b3-p1-s1">Não há necessidade de treinamento de longo horizonte (rollouts) durante a fase de aprendizado.</span> <span class="s" data-s="b3-p1-s2">A chave para o sucesso reside na cobertura de transições.</span> <span class="s" data-s="b3-p1-s3">Como o erro é discreto, o modelo falha quando encontra uma combinação de causas (estado + ação) que não foi vista durante o treinamento.</span> <span class="s" data-s="b3-p1-s4">Os autores observaram que previsões em combinações novas têm cerca de 400 vezes mais probabilidade de falhar do que aquelas em combinações cobertas pelos dados de treino.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b4-t">Precisão Estatística vs. Exatidão Episdica</span></h3>
+          <p><span class="s" data-s="b4-c-s0">A precisão de previsão do próximo estado é de 99,999% em 119 milhões de frames.</span> <span class="s" data-s="b4-c-s1">No entanto, a métrica mais relevante é a &#39;whole-episode exactness&#39;: 93,4% dos episódios completos são reproduzidos sem um único estado incorreto, do primeiro ao último frame, mesmo em episódios de até 20.000 frames.</span> <span class="s" data-s="b4-c-s2">Um modelo com 99,9% de acerto por passo falharia na maioria dos episódios devido à probabilidade acumulada de erro.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b5-h">Resultados: Clonagem Fidelíssima</span></h2>
+<p><span class="s" data-s="b5-p0-s0">A avaliação do Claws foi realizada com agentes externos que não participaram do treinamento do modelo de mundo, testando a generalização do simulador.</span> <span class="s" data-s="b5-p0-s1">Foram analisados 17.290 episódios completos em 26 jogos do Atari.</span> <span class="s" data-s="b5-p0-s2">Os resultados mostram que o modelo aprendido mantém a exatidão do estado por episódios inteiros.</span> <span class="s" data-s="b5-p0-s3">Em comparação com modelos anteriores como DIAMOND e IRIS, que mostram degradação rápida na fidelidade do estado, o Claws permanece idêntico ao emulador original por milhares de passos.</span></p><p><span class="s" data-s="b5-p1-s0">Em jogos específicos, como Seaquest, o modelo gerou 108.000 frames idênticos ao emulador.</span> <span class="s" data-s="b5-p1-s1">Em Frostbite, foram 9.377 frames, e em Asterix, 18.915 frames.</span> <span class="s" data-s="b5-p1-s2">Essa capacidade de sustentar rollouts exatos por longos períodos é o que diferencia o Claws dos modelos aproximados.</span> <span class="s" data-s="b5-p1-s3">O modelo não &#39;alucina&#39; a física do jogo; ele a replica byte a byte, desde que a interação esteja dentro do espaço de dados coberto pelo treinamento.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.13841/figure3.webp" alt="Gráficos comparativos mostrando que o modelo Claws mantém a exatidão do estado por episódios inteiros, enquanto modelos anteriores (DIAMOND, IRIS) perdem fidelidade rapidamente. Também ilustra o desempenho de agentes treinados no modelo aprendido versus no emulador real." loading="lazy">
+          <figcaption>
+            Gráficos comparativos mostrando que o modelo Claws mantém a exatidão do estado por episódios inteiros, enquanto modelos anteriores (DIAMOND, IRIS) perdem fidelidade rapidamente. Também ilustra o desempenho de agentes treinados no modelo aprendido versus no emulador real.
+            <span class="source">Figura 3 do paper · Xia et al., arXiv:2612.13841</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">Transferência de Política: Treinar no Clone, Jogar no Original</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Uma das aplicações mais práticas de um simulador exato é o treinamento de agentes de aprendizado por reforço.</span> <span class="s" data-s="b7-p0-s1">Se o simulador é fiel, a política aprendida nele deve funcionar no ambiente real.</span> <span class="s" data-s="b7-p0-s2">Os autores testaram isso treinando agentes PPO (Proximal Policy Optimization) inteiramente dentro do mundo aprendido pelo Claws.</span> <span class="s" data-s="b7-p0-s3">Esses agentes nunca viram o emulador original do Atari.</span></p><p><span class="s" data-s="b7-p1-s0">Os resultados foram surpreendentes: os agentes treinados no clone transferiram-se diretamente para os jogos originais, alcançando desempenho equivalente ao de agentes treinados no emulador real.</span> <span class="s" data-s="b7-p1-s1">Isso valida a hipótese de que, se o modelo de mundo é exato, ele pode servir como um substituto válido para o simulador, eliminando a necessidade de acesso direto ao ambiente original durante a fase de treino.</span> <span class="s" data-s="b7-p1-s2">Isso abre possibilidades para o uso de dados históricos de interação para reconstruir ambientes de treino quando o emulador original não está disponível ou é proibitivo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.13841/figure2.webp" alt="Explicação técnica da representação digital. O estado é uma linha de bytes discretos que contém todas as variáveis do jogo. A escolha da ação leva a uma nova previsão de estado, que é re-comprometida como discreto, evitando erros de arredondamento acumulativos." loading="lazy">
+          <figcaption>
+            Explicação técnica da representação digital. O estado é uma linha de bytes discretos que contém todas as variáveis do jogo. A escolha da ação leva a uma nova previsão de estado, que é re-comprometida como discreto, evitando erros de arredondamento acumulativos.
+            <span class="source">Figura 2 do paper · Xia et al., arXiv:2612.13841</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b9-h">Análise de Falhas e Limitações</span></h2>
+<p><span class="s" data-s="b9-p0-s0">Apesar dos resultados impressionantes, o paper não esconde as limitações.</span> <span class="s" data-s="b9-p0-s1">O sucesso do Claws depende criticamente da cobertura de dados.</span> <span class="s" data-s="b9-p0-s2">Como as falhas são transições únicas, o modelo só é preciso para interações que foram observadas durante o treinamento.</span> <span class="s" data-s="b9-p0-s3">Se um agente explora uma região do espaço de estados não coberta, o modelo falhará.</span> <span class="s" data-s="b9-p0-s4">Isso significa que a robustez do clone é limitada pela diversidade e quantidade dos dados de interação usados no treinamento.</span></p><p><span class="s" data-s="b9-p1-s0">Além disso, o método foi aplicado especificamente ao Atari 2600.</span> <span class="s" data-s="b9-p1-s1">Embora os princípios de estado discreto possam ser estendidos, a complexidade de outros ambientes (como jogos 3D ou físicos contínuos) pode exigir adaptações.</span> <span class="s" data-s="b9-p1-s2">O paper foca em demonstrar a viabilidade do &#39;world cloning&#39; aprendido, mas a escalabilidade para ambientes com estados de alta dimensionalidade ou contínuos permanece uma questão em aberto.</span> <span class="s" data-s="b9-p1-s3">A necessidade de um renderizador separado também adiciona complexidade ao pipeline, embora seja necessário para a visualização e para agentes baseados em pixels.</span></p>        <h2><span class="s" data-s="b10-h">Conclusão: O Fim da Distinção entre Aprendido e Exato?</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O Claws desafia a noção tradicional de que modelos aprendidos são inerentemente aproximados.</span> <span class="s" data-s="b10-p0-s1">Ao forçar a representação discreta do estado e garantir a cobertura de transições, os autores conseguem criar um simulador que é tão exato quanto o programa original, mas que foi adquirido puramente por aprendizado de dados.</span> <span class="s" data-s="b10-p0-s2">Isso tem implicações profundas para a robótica e para o aprendizado por reforço, onde a escassez de dados de interação real pode ser superada pela reconstrução de ambientes a partir de registros históricos.</span></p><p><span class="s" data-s="b10-p1-s0">O paper não vende o método como uma solução mágica para todos os problemas de simulação, mas demonstra um mecanismo robusto para eliminar o erro acumulado.</span> <span class="s" data-s="b10-p1-s1">A mensagem central é clara: se você pode garantir que o estado é digital e re-comprometido a cada passo, a exatidão a longo prazo é alcançável.</span> <span class="s" data-s="b10-p1-s2">O Claws é um passo significativo em direção a modelos de mundo que não apenas preveem o futuro, mas o replicam com fidelidade total, servindo como simuladores autônomos e confiáveis.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">O Claws replica jogos do Atari com precisão byte-a-byte, eliminando o erro acumulado típico de simuladores neurais contínuos.</span></li><li><span class="s" data-s="k1">A chave é a representação digital discreta do estado, que impede a deriva numérica e permite rollouts exatos de milhares de passos.</span></li><li><span class="s" data-s="k2">Agentes treinados inteiramente no modelo aprendido transferem-se perfeitamente para o emulador original, igualando o desempenho.</span></li><li><span class="s" data-s="k3">A precisão depende da cobertura de dados: falhas ocorrem apenas em transições não vistas durante o treinamento, não por acúmulo de erro.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.13841" rel="noopener">Cloning Atari Worlds: Learning Games in the Weights</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.13841" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

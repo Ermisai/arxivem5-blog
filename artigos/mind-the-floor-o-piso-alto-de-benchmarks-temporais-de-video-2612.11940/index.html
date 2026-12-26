@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind the Floor: O piso alto de benchmarks temporais de vídeo sem análise visual — arXiv em 5</title>
+<meta name="description" content="Um paper revela que a maior parte da pontuação em benchmarks de compreensão temporal de vídeo vem de estatísticas das anotações (duração e espaçamento), não da análise visual. Modelos que ignoram os frames alcançam resultados surpreendentemente altos.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mind the Floor: O piso alto de benchmarks temporais de vídeo sem análise visual">
+<meta property="og:description" content="Um paper revela que a maior parte da pontuação em benchmarks de compreensão temporal de vídeo vem de estatísticas das anotações (duração e espaçamento), não da análise visual. Modelos que ignoram os frames alcançam resultados surpreendentemente altos.">
+<meta property="og:image" content="../../assets/papers/2612.11940/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Vídeo</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.11940" rel="noopener">arXiv:2612.11940</a>
+    </div>
+    <h1><span class="s" data-s="t">Mind the Floor: O piso alto de benchmarks temporais de vídeo sem análise visual</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um paper revela que a maior parte da pontuação em benchmarks de compreensão temporal de vídeo vem de estatísticas das anotações (duração e espaçamento), não da análise visual.</span> <span class="s" data-s="d-s1">Modelos que ignoram os frames alcançam resultados surpreendentemente altos.</span></p>
+    <p class="byline">
+      <span>Raj</span>
+      <span>4 min de leitura</span>
+<span>07/12/2026</span>    </p>
+    <div class="listen" data-article="2612.11940" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=kciDWunminc" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da métrica cega</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Na área de visão computacional, o progresso em compreensão temporal de vídeo é frequentemente resumido por um único número: a média de IoU (Intersection over Union) para grounding temporal ou o F1 para detecção de limites de eventos.</span> <span class="s" data-s="b0-p0-s1">Essas métricas são lidas como indicadores diretos de quão bem um modelo &#39;assistiu&#39; ao vídeo.</span> <span class="s" data-s="b0-p0-s2">No entanto, uma questão fundamental permanece pouco explorada: quanta dessa pontuação um modelo pode acumular sem nunca processar um frame?</span></p>        <h2><span class="s" data-s="b1-h">A hipótese do &#39;piso&#39; sem vídeo</span></h2>
+<p><span class="s" data-s="b1-p0-s0">Os autores deste paper investigam se as métricas de benchmark recompensam a análise visual ou apenas estatísticas das anotações.</span> <span class="s" data-s="b1-p0-s1">Eles hipotetizam que duas características das anotações humanas carregam uma parcela surpreendente do sucesso: a duração dos momentos anotados e o espaçamento uniforme das fronteiras de eventos.</span> <span class="s" data-s="b1-p0-s2">Para testar isso, eles criam um &#39;piso&#39; (floor) de desempenho: um preditor que nunca lê o vídeo.</span> <span class="s" data-s="b1-p0-s3">Em vez de analisar conteúdo, esse preditor retorna o vídeo inteiro, uma janela fixa ou uma grade regular de limites temporais.</span></p>        <h2><span class="s" data-s="b2-h">Metodologia: Como medir o &#39;não-ver&#39;</span></h2>
+<p><span class="s" data-s="b2-p0-s0">A abordagem é simples, mas poderosa.</span> <span class="s" data-s="b2-p0-s1">Para benchmarks de grounding temporal, o preditor &#39;sem vídeo&#39; simplesmente sugere o vídeo inteiro como a resposta para todas as consultas.</span> <span class="s" data-s="b2-p0-s2">Como o IoU mede a sobreposição entre a previsão e o ground truth, prever o vídeo inteiro resulta em um IoU exatamente igual à fração do vídeo coberta pelo momento anotado.</span> <span class="s" data-s="b2-p0-s3">Em benchmarks de detecção de limites de eventos (GEBD), o preditor insere nove limites igualmente espaçados ao longo do clipe.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.11940/figure1.webp" alt="A figura mostra que prever o vídeo inteiro sem analisar o conteúdo supera a maioria dos modelos publicados. Em ActivityNet Captions, apenas um modelo fine-tuned específico supera esse &#39;piso&#39;." loading="lazy">
+          <figcaption>
+            A figura mostra que prever o vídeo inteiro sem analisar o conteúdo supera a maioria dos modelos publicados. Em ActivityNet Captions, apenas um modelo fine-tuned específico supera esse &#39;piso&#39;.
+            <span class="source">Figura 1 do paper · Raj, arXiv:2612.11940</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b4-h">Resultados: O piso é surpreendentemente alto</span></h2>
+<p><span class="s" data-s="b4-p0-s0">Os resultados atravessam 23 benchmarks e duas famílias de tarefas.</span> <span class="s" data-s="b4-p0-s1">Na mediana de nove benchmarks principais de grounding, um preditor que nunca lê um frame ganha 79% da melhor pontuação publicada.</span> <span class="s" data-s="b4-p0-s2">Em 47% dos benchmarks com comparação publicada, o ganho é de 47%.</span> <span class="s" data-s="b4-p0-s3">No benchmark ActivityNet Captions, prever o vídeo inteiro gera 34.6 mIoU, superando 11 dos 12 LLMs de vídeo publicados em uma tabela de comparação padrão.</span> <span class="s" data-s="b4-p0-s4">Apenas um modelo, fine-tuned especificamente no ActivityNet, supera essa marca.</span></p>        <h2><span class="s" data-s="b5-h">Detecção de limites: A regularidade vence o conteúdo</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Na tarefa de detecção genérica de limites de eventos (GEBD), a regularidade vence o conteúdo.</span> <span class="s" data-s="b5-p0-s1">Inserir nove limites igualmente espaçados por clipe resulta em 0.737 F1 no Kinetics-GEBD, sem ler uma única imagem.</span> <span class="s" data-s="b5-p0-s2">Esse valor está a apenas 0.008 do método não supervisionado mais recente.</span> <span class="s" data-s="b5-p0-s3">Além disso, colocar um limite a cada 1.5 segundos (ajustado para maximizar a métrica Avg F1) empata com o modelo DDM-Net em Avg F1 (0.873).</span> <span class="s" data-s="b5-p0-s4">Isso sugere que o que importa não é onde os humanos colocam os limites, mas como eles os espaçam uniformemente.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.11940/figure2.webp" alt="Gráfico resumindo o &#39;piso&#39; sem vídeo em diversos benchmarks. Em nove benchmarks principais, um preditor sem vídeo alcança 79% da melhor pontuação publicada." loading="lazy">
+          <figcaption>
+            Gráfico resumindo o &#39;piso&#39; sem vídeo em diversos benchmarks. Em nove benchmarks principais, um preditor sem vídeo alcança 79% da melhor pontuação publicada.
+            <span class="source">Figura 2 do paper · Raj, arXiv:2612.11940</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">Os modelos usam o vídeo? Sim, mas...</span></h2>
+<p><span class="s" data-s="b7-p0-s0">É crucial notar que isso não significa que os LLMs de vídeo não usam o vídeo.</span> <span class="s" data-s="b7-p0-s1">Em controles exploratórios, embaralhar a ordem temporal dos frames custou aos modelos fortes entre 27 e 38 pontos de performance no Charades-STA.</span> <span class="s" data-s="b7-p0-s2">No entanto, no ActivityNet Captions, a maioria da pontuação sobrevive ao embaralhamento (61% a 82% para modelos abertos).</span> <span class="s" data-s="b7-p0-s3">Dois modelos frontier (Qwen3-VL-235B e Kimi K3.1) ficaram apenas 3 a 4 pontos acima do &#39;piso&#39; de prever o vídeo inteiro, sugerindo que eles aprenderam a convenção de anotação mais do que a dinâmica temporal real.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.11940/figure3.webp" alt="Comparação de desempenho com frames reais versus embaralhados. Embora os modelos percam performance com o embaralhamento, no ActivityNet eles mal superam o &#39;piso&#39; de prever o vídeo todo." loading="lazy">
+          <figcaption>
+            Comparação de desempenho com frames reais versus embaralhados. Embora os modelos percam performance com o embaralhamento, no ActivityNet eles mal superam o &#39;piso&#39; de prever o vídeo todo.
+            <span class="source">Figura 3 do paper · Raj, arXiv:2612.11940</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b9-h">O viés das anotações: Duração e convenções</span></h2>
+<p><span class="s" data-s="b9-p0-s0">O paper identifica que as anotações seguem convenções implícitas sobre a duração dos eventos.</span> <span class="s" data-s="b9-p0-s1">No Charades-STA, a re-anotação feita pelo projeto TimeLens encurtou significativamente a duração média dos momentos.</span> <span class="s" data-s="b9-p0-s2">Quando os rankings dos modelos são recalculados com base apenas na precisão do centro do evento (ignorando a duração), a concordância entre as duas versões das anotações aumenta drasticamente (Kendall’s τ_b de 0.16 para 0.82).</span> <span class="s" data-s="b9-p0-s3">Isso indica que a mudança de ranking foi impulsionada pelo comprimento, não pela capacidade do modelo.</span></p>        <h2><span class="s" data-s="b10-h">Limitações e nuances: ActivityNet vs. Charades</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O efeito não é uniforme.</span> <span class="s" data-s="b10-p0-s1">No ActivityNet Captions, a re-annotation mudou não apenas a duração, mas também a localização dos momentos.</span> <span class="s" data-s="b10-p0-s2">Aqui, remover o viés de comprimento não restaurou totalmente a concordância dos rankings, sugerindo que a re-annotation corrigiu erros reais de timing.</span> <span class="s" data-s="b10-p0-s3">No QVHighlights, onde as anotações originais e re-annotadas são muito semelhantes, o viés de comprimento foi mínimo.</span> <span class="s" data-s="b10-p0-s4">O paper conclui que o &#39;piso&#39; é alto onde os momentos são longos e as fronteiras espaçadas, e cai perto de zero onde os momentos são curtos ou as fronteiras esparsas.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.11940/figure6.webp" alt="Exemplos visuais de falhas. Os modelos tendem a prever o vídeo inteiro ou janelas amplas, falhando em isolar o momento exato marcado pela caixa laranja." loading="lazy">
+          <figcaption>
+            Exemplos visuais de falhas. Os modelos tendem a prever o vídeo inteiro ou janelas amplas, falhando em isolar o momento exato marcado pela caixa laranja.
+            <span class="source">Figura 6 do paper · Raj, arXiv:2612.11940</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b12-h">Conclusão e recomendações</span></h2>
+<p><span class="s" data-s="b12-p0-s0">A mensagem central é que uma pontuação de benchmark temporal mistura o que o modelo vê com o que ele aprendeu sobre como as anotações definem os momentos.</span> <span class="s" data-s="b12-p0-s1">Os autores recomendam que todas as pontuações de grounding sejam reportadas junto ao seu &#39;piso&#39; livre de conteúdo.</span> <span class="s" data-s="b12-p0-s2">Eles lançam o &#39;floorcheck&#39;, uma ferramenta que calcula automaticamente esse piso e as pontuações calibradas por comprimento, permitindo uma avaliação mais honesta do ganho real de informação visual nos modelos atuais.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Prever o vídeo inteiro para cada consulta gera 79% da melhor pontuação publicada na mediana de nove benchmarks principais, sem ler um único frame.</span></li><li><span class="s" data-s="k1">A alta pontuação é impulsionada pela duração dos momentos anotados e pelo espaçamento regular das fronteiras de eventos, não apenas pelo conteúdo visual.</span></li><li><span class="s" data-s="k2">Embora os modelos usem o vídeo (perderiam performance se os frames fossem embaralhados), eles aprendem convenções de anotação que podem mascarar a real capacidade temporal.</span></li><li><span class="s" data-s="k3">Os autores propõem o &#39;floorcheck&#39;, uma ferramenta para calibrar pontuações removendo o viés de comprimento e relatar o ganho real de informação.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.11940" rel="noopener">Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.11940" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clicking the Past: Por que a história da tela engana agentes de IA — arXiv em 5</title>
+<meta name="description" content="Agentes de uso de computador que recebem fluxos de vídeo da tela cometem erros sistemáticos ao clicar em alvos que mudaram de lugar. Este paper revela o mecanismo desse viés espacial e propõe uma solução sem treinamento.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Clicking the Past: Por que a história da tela engana agentes de IA">
+<meta property="og:description" content="Agentes de uso de computador que recebem fluxos de vídeo da tela cometem erros sistemáticos ao clicar em alvos que mudaram de lugar. Este paper revela o mecanismo desse viés espacial e propõe uma solução sem treinamento.">
+<meta property="og:image" content="../../assets/papers/2612.33907/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Agentes</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.33907" rel="noopener">arXiv:2612.33907</a>
+    </div>
+    <h1><span class="s" data-s="t">Clicking the Past: Por que a história da tela engana agentes de IA</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Agentes de uso de computador que recebem fluxos de vídeo da tela cometem erros sistemáticos ao clicar em alvos que mudaram de lugar.</span> <span class="s" data-s="d-s1">Este paper revela o mecanismo desse viés espacial e propõe uma solução sem treinamento.</span></p>
+    <p class="byline">
+      <span>Ding et al.</span>
+      <span>7 min de leitura</span>
+<span>21/12/2026</span>    </p>
+    <div class="listen" data-article="2612.33907" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da memória visual em agentes de desktop</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Os agentes de uso de computador (CUAs, na sigla em inglês) estão passando de um modelo baseado em capturas de tela estáticas para fluxos contínuos de vídeo da área de trabalho.</span> <span class="s" data-s="b0-p0-s1">Sistemas como o Skydive da OpenAI demonstram que essa mudança pode acelerar a resposta de ações em até 26 vezes e tarefas multi-etapas em mais de 5 vezes, oferecendo ao agente uma consciência contínua dos eventos na tela.</span> <span class="s" data-s="b0-p0-s2">No entanto, softwares interativos raramente permanecem parados.</span> <span class="s" data-s="b0-p0-s3">Mensagens recebidas empurram linhas para baixo, dashboards reordenam tabelas e alertas transitórios aparecem e desaparecem antes que uma ação seja emitida.</span></p><p><span class="s" data-s="b0-p1-s0">Ao alimentar o histórico da tela diretamente em um agente multimodal, expõe-se uma tensão fundamental no controle de interfaces gráficas (GUI): decidir o que clicar frequentemente requer o contexto do passado, mas decidir onde clicar deve confiar apenas na tela atual.</span> <span class="s" data-s="b0-p1-s1">Os autores deste paper descobrem uma falha espacial sistemática em agentes GUI multi-frame e modelos de vídeo em streaming que chamam de &#34;clique no passado&#34; (clicking the past).</span></p><p><span class="s" data-s="b0-p2-s0">Apresentar screenshots anteriores junto com o frame atual puxa os cliques para onde um alvo em movimento estava anteriormente, mesmo em telas que já se estabilizaram.</span> <span class="s" data-s="b0-p2-s1">Em um cenário real no Gitea, dois novos issues deslocam o alvo #11 duas linhas para baixo.</span> <span class="s" data-s="b0-p2-s2">Após 1,5 segundos de estabilização, o modelo Qwen3-VL-8B, ao receber oito frames de histórico, clica na linha expirada e abre o issue #13, onde um passo de fechamento automático encerra o item errado.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.33907/figure1.webp" alt="Ilustração do problema &#39;clique no passado&#39; e da solução Decoupled Grounding. Em telas dinâmicas, o modelo clica na posição antiga do alvo devido à influência do histórico visual, enquanto a solução separa a identificação do posicionamento." loading="lazy">
+          <figcaption>
+            Ilustração do problema &#39;clique no passado&#39; e da solução Decoupled Grounding. Em telas dinâmicas, o modelo clica na posição antiga do alvo devido à influência do histórico visual, enquanto a solução separa a identificação do posicionamento.
+            <span class="source">Figura 1 do paper · Ding et al., arXiv:2612.33907</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Descartar o histórico não é a solução</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Uma solução ingênua seria descartar o histórico e usar apenas a tela atual.</span> <span class="s" data-s="b2-p0-s1">No entanto, isso não é uma correção geral, pois &#34;grounders&#34; (localizadores) de único frame perdem qualquer alvo marcado por um destaque transitório ou alerta que já desapareceu.</span> <span class="s" data-s="b2-p0-s2">Mesmo quando o prompt nomeia explicitamente o alvo, de modo que a tela final sozinha seria suficiente, a inclusão de sete frames anteriores reduz a precisão em 43,5 a 97,5 pontos percentuais em oito modelos de código aberto.</span></p><p><span class="s" data-s="b2-p1-s0">Curiosamente, alimentar oito cópias do mesmo frame final mantém uma precisão muito maior, indicando que a carga de tokens visuais por si só não explica o colapso.</span> <span class="s" data-s="b2-p1-s1">O problema é a contaminação semântica e espacial causada pela presença de frames antigos.</span> <span class="s" data-s="b2-p1-s2">Mesmo quando o modelo nomeia corretamente o alvo exato em 100% dos casos de pistas que desapareceram, ele clica no alvo atual apenas 2% das vezes.</span></p><p><span class="s" data-s="b2-p2-s0">Esse viés persiste mesmo ao escalar modelos abertos para 235B ou 397B parâmetros.</span> <span class="s" data-s="b2-p2-s1">A falha não é de capacidade computacional, mas de arquitetura de processamento de contexto visual.</span> <span class="s" data-s="b2-p2-s2">A inclusão de histórico, embora benéfica para identificar o que procurar, corrompe a localização onde clicar.</span></p>        <h2><span class="s" data-s="b3-h">Diagnóstico: A contaminação no Prefill</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Para entender por que o histórico corrompe o grounding em uma tela estática, os autores realizaram intervenções causais direcionadas e mascaramento de atenção (attention masking) em duas gerações de modelos (Qwen3-VL e UI-TARS-1.5-7B).</span> <span class="s" data-s="b3-p0-s1">Eles localizaram a interferência principalmente na fase de prefill, e não na decodificação de coordenadas.</span></p><p><span class="s" data-s="b3-p1-s0">O processo de prefill é onde o modelo processa o contexto inicial para preparar os estados internos antes de gerar a resposta.</span> <span class="s" data-s="b3-p1-s1">Chaves visuais (visual keys) de frames anteriores contaminam os estados dos tokens da tela atual e do prompt antes que a geração comece.</span> <span class="s" data-s="b3-p1-s2">Isso significa que a representação espacial do alvo antigo fica ativamente vinculada aos tokens que deveriam representar a posição atual.</span></p><p><span class="s" data-s="b3-p2-s0">No entanto, uma simples máscara de bloqueio no estágio de prefill não funciona perfeitamente quando o histórico é necessário para identificar o alvo.</span> <span class="s" data-s="b3-p2-s1">Bloquear as chaves visuais anteriores corta a pista desaparecida com coordenadas obsoletas, impedindo que o modelo saiba qual elemento está sendo procurado.</span> <span class="s" data-s="b3-p2-s2">Isso cria um dilema: precisamos do histórico para saber &#39;o quê&#39;, mas precisamos da tela atual para saber &#39;onde&#39;.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b4-t">O Princípio do Decoupled Grounding</span></h3>
+          <p><span class="s" data-s="b4-c-s0">A solução proposta é um princípio livre de treinamento (training-free): use o histórico da tela para decidir o que clicar, e a tela atual sozinha para decidir onde clicar.</span> <span class="s" data-s="b4-c-s1">Isso separa a identificação temporal do posicionamento espacial, evitando a contaminação de coordenadas.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b5-h">Decoupled Grounding: A Solução Proposta</span></h2>
+<p><span class="s" data-s="b5-p0-s0">O método Decoupled Grounding reutiliza o mesmo modelo congelado em duas chamadas distintas, eliminando a necessidade de fine-tuning.</span> <span class="s" data-s="b5-p0-s1">A primeira passagem (Pass 1) lê o histórico da tela apenas para identificar o elemento solicitado.</span> <span class="s" data-s="b5-p0-s2">O modelo processa os frames antigos para encontrar o alvo correto, ignorando a posição atual.</span></p><p><span class="s" data-s="b5-p1-s0">A segunda passagem (Pass 2) realiza o grounding do clique na captura de tela atual, mantendo o prompt original do usuário.</span> <span class="s" data-s="b5-p1-s1">Crucialmente, o modelo não recebe os frames históricos nesta etapa, apenas a imagem atual e o texto do prompt.</span> <span class="s" data-s="b5-p1-s2">Isso garante que as coordenadas geradas sejam baseadas exclusivamente na geometria presente no momento da ação.</span></p><p><span class="s" data-s="b5-p2-s0">Os autores testaram essa abordagem em sete modelos abertos principais em cenários de pistas que desapareceram.</span> <span class="s" data-s="b5-p2-s1">O Decoupled Grounding elevou a precisão de 0-16% para 90-97%, com zero erros em 700 pares de testes.</span> <span class="s" data-s="b5-p2-s2">Para os modelos maiores de 235B e 397B, a precisão saltou de 13% e 47% respectivamente para 100%.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.33907/figure3.webp" alt="Recuperação de precisão do Decoupled Grounding em oito modelos de código aberto. A técnica restaura a acurácia em alvos com pistas desaparecidas, reduzindo erros de &#39;slot antigo&#39; para quase zero." loading="lazy">
+          <figcaption>
+            Recuperação de precisão do Decoupled Grounding em oito modelos de código aberto. A técnica restaura a acurácia em alvos com pistas desaparecidas, reduzindo erros de &#39;slot antigo&#39; para quase zero.
+            <span class="source">Figura 3 do paper · Ding et al., arXiv:2612.33907</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">Resultados em Gravações Reais e Escala</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Os testes em 167 gravações reais de desktop em movimento confirmam a eficácia da abordagem.</span> <span class="s" data-s="b7-p0-s1">O histórico visual tradicional reduz a precisão do Qwen3-VL-8B de 85% para 9%, com 53% dos erros ocorrendo em &#39;slots antigos&#39; (onde o alvo já se moveu).</span> <span class="s" data-s="b7-p0-s2">O Decoupled Grounding restaura a precisão para 81% com histórico completo, eliminando erros de slot antigo.</span></p><p><span class="s" data-s="b7-p1-s0">Essa performance se aproxima de modelos proprietários de grande escala, como GPT-6.3 Astra (83%), Gemini 4 Carbon (86%) e Claude Fable 5.2 (88%), em avaliações de oito frames.</span> <span class="s" data-s="b7-p1-s1">Em aplicativos web reais não modificados, a técnica restaurou a precisão do Qwen3-VL-8B de 0/48 para 48/48 em tarefas estabilizadas.</span></p><p><span class="s" data-s="b7-p2-s0">É importante notar que o escalonamento de modelos sozinhos não previne o colapso.</span> <span class="s" data-s="b7-p2-s1">Modelos de 397B ainda sofrem do viés de &#39;clique no passado&#39; se a arquitetura de entrada não for ajustada.</span> <span class="s" data-s="b7-p2-s2">Isso demonstra que o problema é estrutural ao processamento de vídeos sequenciais, não uma limitação de inteligência geral do modelo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.33907/figure4.webp" alt="Gravações naturais de desktop confirmam o colapso de precisão com histórico direto. O Decoupled Grounding reduz drasticamente os erros de slot antigo em nove modelos diferentes." loading="lazy">
+          <figcaption>
+            Gravações naturais de desktop confirmam o colapso de precisão com histórico direto. O Decoupled Grounding reduz drasticamente os erros de slot antigo em nove modelos diferentes.
+            <span class="source">Figura 4 do paper · Ding et al., arXiv:2612.33907</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b9-h">Eficiência e Abalações</span></h2>
+<p><span class="s" data-s="b9-p0-s0">O Decoupled Grounding também oferece vantagens de eficiência.</span> <span class="s" data-s="b9-p0-s1">Ao reduzir os frames 1-7 na Pass 1 para miniaturas de meia resolução, a precisão permanece dentro de -2 a +11 acertos em nove dos dez modelos, enquanto a latência mediana cai de 18% a 65% em comparação com o single-pass de resolução total.</span> <span class="s" data-s="b9-p0-s2">Em testes de navegador estabilizado, a latência local de um modelo 4B caiu de 2.373 ms para 1.523 ms.</span></p><p><span class="s" data-s="b9-p1-s0">Os autores também exploraram o caso onde controles não possuem rótulos de texto únicos.</span> <span class="s" data-s="b9-p1-s1">Nesses cenários, um seletor baseado em diferença de pixels identifica o frame destacado, e a Pass 1 descreve apenas esse frame.</span> <span class="s" data-s="b9-p1-s2">Isso alcançou 93-95/96 de precisão em modelos 8B e 4B, mostrando que a separação de tarefas funciona mesmo sem texto discriminativo.</span></p><p><span class="s" data-s="b9-p2-s0">Uma ablação crucial foi a retenção do prompt na Pass 2.</span> <span class="s" data-s="b9-p2-s1">Remover o prompt original (apenas nome do alvo) reduziu a precisão em Track 1 para 76/200 no Kimi-VL, enquanto mantê-lo elevou para 199/200.</span> <span class="s" data-s="b9-p2-s2">Isso confirma que o contexto textual é essencial para ancorar a localização na nova imagem, mesmo que a referência espacial venha apenas do frame atual.</span></p>        <h2><span class="s" data-s="b10-h">Limitações e Escopo</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O paper estabelece um princípio claro para CUAs em streaming de vídeo, mas suas limitações devem ser consideradas.</span> <span class="s" data-s="b10-p0-s1">Os testes focam em modelos de código aberto e cenários de desktop específicos.</span> <span class="s" data-s="b10-p0-s2">A eficácia em ambientes altamente dinâmicos onde o alvo muda de forma radical (não apenas de posição) não é totalmente explorada.</span></p><p><span class="s" data-s="b10-p1-s0">Além disso, a solução requer duas passagens pelo modelo, o que dobra o custo computacional de inferência em comparação com uma única passagem, embora a otimização de resolução mitigue parte desse impacto.</span> <span class="s" data-s="b10-p1-s1">O método assume que a identificação do alvo é possível apenas com o histórico, o que pode não ser verdade em todas as interfaces complexas.</span></p><p><span class="s" data-s="b10-p2-s0">Finalmente, o paper não aborda a integração direta dessa lógica em arquiteturas de modelos nativos de vídeo, focando em uma correção de engenharia para modelos existentes.</span> <span class="s" data-s="b10-p2-s1">A pesquisa abre caminho para futuras arquiteturas que nativamente separem atenção temporal de espacial, em vez de tratar isso como um pós-processamento ou chamada dupla.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Agentes de IA que usam histórico de tela cometem erros sistemáticos ao clicar em posições antigas de alvos móveis, mesmo em telas estabilizadas.</span></li><li><span class="s" data-s="k1">A contaminação ocorre no &#39;prefill&#39; do modelo, onde chaves visuais antigas distorcem a localização atual, não na fase de geração de coordenadas.</span></li><li><span class="s" data-s="k2">A solução Decoupled Grounding separa a identificação (usa histórico) do posicionamento (usa tela atual), restaurando precisão de ~10% para ~95% sem treinamento.</span></li><li><span class="s" data-s="k3">Escalar o tamanho do modelo não resolve o viés espacial; a arquitetura de entrada do vídeo é o fator crítico para a precisão de clique.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.33907" rel="noopener">Clicking the Past: When Screen History Misdirects Computer-Use Agents</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.33907" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

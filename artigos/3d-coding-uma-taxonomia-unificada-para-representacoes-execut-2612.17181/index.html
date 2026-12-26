@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Coding: Uma Taxonomia Unificada para Representações Executáveis — arXiv em 5</title>
+<meta name="description" content="Este paper propõe um framework unificado para &#39;3D Coding&#39;, mapeando como programas geram geometria, física e interação, e introduz protocolos de avaliação contrafactual para medir a intenção de design.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3D Coding: Uma Taxonomia Unificada para Representações Executáveis">
+<meta property="og:description" content="Este paper propõe um framework unificado para &#39;3D Coding&#39;, mapeando como programas geram geometria, física e interação, e introduz protocolos de avaliação contrafactual para medir a intenção de design.">
+<meta property="og:image" content="../../assets/papers/2612.17181/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Sistemas</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.17181" rel="noopener">arXiv:2612.17181</a>
+    </div>
+    <h1><span class="s" data-s="t">3D Coding: Uma Taxonomia Unificada para Representações Executáveis</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Este paper propõe um framework unificado para &#39;3D Coding&#39;, mapeando como programas geram geometria, física e interação, e introduz protocolos de avaliação contrafactual para medir a intenção de design.</span></p>
+    <p class="byline">
+      <span>He et al.</span>
+      <span>7 min de leitura</span>
+<span>10/12/2026</span>    </p>
+    <div class="listen" data-article="2612.17181" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=kV-kl2YGp9o" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Problema da Fragmentação no 3D Generativo</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Os modelos generativos 3D modernos, como os que produzem malhas realistas, campos de radiação (NeRFs) ou Gaussian Splats, avançaram rapidamente em qualidade visual.</span> <span class="s" data-s="b0-p0-s1">No entanto, essas representações são essencialmente caixas pretas geométricas ou radiométricas.</span> <span class="s" data-s="b0-p0-s2">Elas carecem de estrutura explícita para edição semântica, simulação física ou fabricação digital.</span> <span class="s" data-s="b0-p0-s3">Alterar um NeRF para mover um objeto ou ajustar suas propriedades físicas é frequentemente inviável ou requer reconstrução completa.</span></p><p><span class="s" data-s="b0-p1-s0">O 3D Coding surge como uma resposta a essa limitação.</span> <span class="s" data-s="b0-p1-s1">Em vez de armazenar vértices ou densidades, ele representa conteúdo espacial e dinâmico como programas executáveis.</span> <span class="s" data-s="b0-p1-s2">Um software interpretador converte esse código em geometria, aparência e comportamento.</span> <span class="s" data-s="b0-p1-s3">A ideia é que, ao ter acesso à receita do objeto, possamos editá-lo, compreendê-lo e simulá-lo de forma determinística e estruturada.</span></p><p><span class="s" data-s="b0-p2-s0">Apesar do crescimento rápido, o campo está fragmentado.</span> <span class="s" data-s="b0-p2-s1">Pesquisadores de CAD paramétrico, modelagem procedural, shaders gráficos e robótica trabalham com linguagens e formulários distintos, sem uma linguagem comum ou padrão de avaliação compartilhado.</span> <span class="s" data-s="b0-p2-s2">Este paper, assinado por pesquisadores de instituições como Halley-Lab, THU, UIUC, PKU, USTC, ETH Zurich e outras, busca preencher essa lacuna.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.17181/figure3.webp" alt="Mapa mental da taxonomia do paper. Organiza o campo em Representações Executáveis, Geração/Reconstrução, Aprendizado/Otimização e Agentes de Código, evitando confundir sintaxe com runtime." loading="lazy">
+          <figcaption>
+            Mapa mental da taxonomia do paper. Organiza o campo em Representações Executáveis, Geração/Reconstrução, Aprendizado/Otimização e Agentes de Código, evitando confundir sintaxe com runtime.
+            <span class="source">Figura 3 do paper · He et al., arXiv:2612.17181</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Uma Taxonomia de Representações Executáveis</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O cerne da contribuição é uma formulação unificada que classifica as representações 3D baseadas em código em oito famílias principais.</span> <span class="s" data-s="b2-p0-s1">Essa taxonomia não se limita à sintaxe da linguagem, mas foca no que o programa representa e como ele é interpretado pelo runtime.</span> <span class="s" data-s="b2-p0-s2">A Figura 3 ilustra essa estrutura hierárquica, separando claramente a representação do problema de geração e otimização.</span></p><p><span class="s" data-s="b2-p1-s0">As primeiras famílias cobrem a geometria estática e construtiva.</span> <span class="s" data-s="b2-p1-s1">Sketch and Vector Programs lidam com desenhos 2D e curvas vetoriais, a base do CAD tradicional.</span> <span class="s" data-s="b2-p1-s2">Solid Construction and Feature Programs vão além, codificando operações booleanas, extrusão e revolução, essenciais para engenharia mecânica.</span> <span class="s" data-s="b2-p1-s3">Já Procedural Geometry and Assembly Programs geram geometria complexa através de regras recursivas ou instanciação, comum em ambientes de jogos e CGI.</span></p><p><span class="s" data-s="b2-p2-s0">Além da forma, o código deve definir aparência e comportamento.</span> <span class="s" data-s="b2-p2-s1">Appearance and Material Programs descrevem shaders e propriedades de superfície, enquanto Articulation and Physics Programs codificam juntas, graus de liberdade e leis físicas.</span> <span class="s" data-s="b2-p2-s2">As famílias mais avançadas incluem Scene Composition and Interaction Programs para lógica de interação, Animation and Camera Programs para movimento temporal, e World State and Transition Programs para mudanças de estado global, como em jogos ou simuladores.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.17181/figure4.webp" alt="Anatomia programática das oito famílias. Mostra como cada tipo de representação mapeia parâmetros e operações para gerar geometria, dependências e atualizações de estado." loading="lazy">
+          <figcaption>
+            Anatomia programática das oito famílias. Mostra como cada tipo de representação mapeia parâmetros e operações para gerar geometria, dependências e atualizações de estado.
+            <span class="source">Figura 4 do paper · He et al., arXiv:2612.17181</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b4-h">Geração, Reconstrução e Edição via Código</span></h2>
+<p><span class="s" data-s="b4-p0-s0">Com a taxonomia estabelecida, os autores analisam como os programas são criados e modificados.</span> <span class="s" data-s="b4-p0-s1">A geração pode ser Text-to-Code, Image-to-Code, 3D Shape-to-Code ou Video-to-Code.</span> <span class="s" data-s="b4-p0-s2">Cada modalidade exige diferentes capacidades de tradução semântica.</span> <span class="s" data-s="b4-p0-s3">Por exemplo, gerar código de CAD a partir de um texto requer compreensão de restrições geométricas, enquanto a reconstrução a partir de vídeo (Real2Sim) exige inferência de física e articulação.</span></p><p><span class="s" data-s="b4-p1-s0">A edição interativa é um ponto forte do 3D Coding.</span> <span class="s" data-s="b4-p1-s1">Diferente de editar uma malha, onde uma mudança pode quebrar a topologia, editar um programa significa modificar instruções lógicas.</span> <span class="s" data-s="b4-p1-s2">Os autores discutem técnicas de Program Refactoring e Library Learning, onde modelos aprendem a reutilizar blocos de código comuns, promovendo a modularidade e a consistência do projeto.</span></p><p><span class="s" data-s="b4-p2-s0">Esses processos não são apenas determinísticos; eles podem ser guiados por aprendizado.</span> <span class="s" data-s="b4-p2-s1">O paper detalha como pré-treinamento de código, ajuste fino supervisionado e aprendizado por reforço podem ser aplicados para gerar programas válidos e funcionais.</span> <span class="s" data-s="b4-p2-s2">A chave aqui é que o reward no aprendizado por reforço não é apenas visual, mas baseado na execução correta e na satisfação de restrições lógicas.</span></p>        <h2><span class="s" data-s="b5-h">Aprendizado e Otimização: Do Token ao Runtime</span></h2>
+<p><span class="s" data-s="b5-p0-s0">A seção de aprendizado explora como modelos de linguagem e redes neurais são adaptados para o domínio 3D.</span> <span class="s" data-s="b5-p0-s1">O pré-treinamento multimodal permite que o modelo entenda a relação entre descrições textuais, imagens e estruturas de código.</span> <span class="s" data-s="b5-p0-s2">O fine-tuning supervisionado ajusta o modelo a domínios específicos, como CAD industrial ou shaders gráficos.</span></p><p><span class="s" data-s="b5-p1-s0">Uma parte crítica é o uso de Execution-guided Reinforcement Learning.</span> <span class="s" data-s="b5-p1-s1">Ao invés de confiar apenas em perdas de texto ou imagem, o sistema executa o código gerado e usa o feedback do runtime (sucesso, falha, tempo de execução) para otimizar o modelo.</span> <span class="s" data-s="b5-p1-s2">Isso alinha a geração de código com a funcionalidade real, não apenas com a aparência.</span></p><p><span class="s" data-s="b5-p2-s0">Também são discutidas técnicas de otimização diferenciável e busca simbólica.</span> <span class="s" data-s="b5-p2-s1">A otimização diferenciável permite ajustar parâmetros contínuos dentro do código, enquanto a busca simbólica explora o espaço de programas discretos.</span> <span class="s" data-s="b5-p2-s2">Esses métodos são fundamentais para refinar programas gerados por LLMs, que podem ser semanticamente corretos, mas subótimos em performance ou estrutura.</span></p>        <h2><span class="s" data-s="b6-h">Agentes de Código e Modelos de Mundo</span></h2>
+<p><span class="s" data-s="b6-p0-s0">O paper avança para o conceito de Coding Agents e Code World Models.</span> <span class="s" data-s="b6-p0-s1">Em vez de um modelo estático que gera um único output, agentes autônomos planejam tarefas complexas, decompõem problemas espaciais e usam ferramentas externas para validar suas hipóteses.</span> <span class="s" data-s="b6-p0-s2">Eles operam em loops de múltiplas rodadas, gerando código, executando, observando o resultado e corrigindo.</span></p><p><span class="s" data-s="b6-p1-s0">Os Code World Models vão além: eles aprendem a dinâmica do mundo 3D através do código.</span> <span class="s" data-s="b6-p1-s1">Isso permite que o agente preveja o resultado de ações futuras no espaço de estados do programa.</span> <span class="s" data-s="b6-p1-s2">A integração com protocolos como MCP (Model Context Protocol) e o uso de feedback de execução tornam esses agentes robustos a erros de geração, permitindo correção iterativa.</span></p><p><span class="s" data-s="b6-p2-s0">Essa abordagem transforma o 3D Coding de uma técnica de representação para um paradigma de interação inteligente.</span> <span class="s" data-s="b6-p2-s1">O código não é apenas um arquivo estático, mas um ambiente vivo onde agentes podem experimentar, falhar e aprender, acelerando o desenvolvimento de aplicações em robótica, jogos e design assistido por IA.</span></p>        <h2><span class="s" data-s="b7-h">O Crítico: Avaliação e o Protocolo Contrafactual</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Os autores catalogam 50 datasets e 71 benchmarks, mas fazem uma crítica severa à métrica atual.</span> <span class="s" data-s="b7-p0-s1">Eles identificam quatro fatores que tornam as pontuações difíceis de comparar: filtragem de execução (descarte de programas inválidos pós-geração), uso de pistas de alvo extras, templates procedurais compartilhados e normalização geométrica.</span> <span class="s" data-s="b7-p0-s2">Esses fatores mascaram a verdadeira capacidade do modelo.</span></p><p><span class="s" data-s="b7-p1-s0">Para corrigir isso, propõem um protocolo contrafactual.</span> <span class="s" data-s="b7-p1-s1">Em vez de apenas medir a similaridade geométrica (como IoU) entre o gerado e o alvo, eles testam se o programa gerado mantém sua intenção de design após edições.</span> <span class="s" data-s="b7-p1-s2">Se um modelo gera um parafuso, ele deve ser capaz de ser redimensionado ou ter seus furos movidos sem perder a funcionalidade ou a estrutura lógica, mesmo que a métrica estática de sobreposição mude drasticamente.</span></p><p><span class="s" data-s="b7-p2-s0">A Figura 10 ilustra isso com um exemplo prático.</span> <span class="s" data-s="b7-p2-s1">Um teste de redimensionamento mostra que dois designs podem ter IoU perfeito em um tamanho, mas falhar catastroficamente em outro se a lógica de dependência não for preservada.</span> <span class="s" data-s="b7-p2-s2">Da mesma forma, uma pequena alteração topológica pode manter IoU alto, mas fechar um canal de fluxo ou impedir o movimento de uma junta.</span> <span class="s" data-s="b7-p2-s3">Métricas estáticas ignoram isso; o protocolo contrafactual o revela.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.17181/figure10.webp" alt="Protocolo contrafactual. Mostra como testes de edição (redimensionamento, topologia) revelam falhas de intenção de design que métricas estáticas de IoU ignoram completamente." loading="lazy">
+          <figcaption>
+            Protocolo contrafactual. Mostra como testes de edição (redimensionamento, topologia) revelam falhas de intenção de design que métricas estáticas de IoU ignoram completamente.
+            <span class="source">Figura 10 do paper · He et al., arXiv:2612.17181</span>
+          </figcaption>
+        </figure>
+        <aside class="callout">
+          <h3><span class="s" data-s="b9-t">Limitações do Estado da Arte</span></h3>
+          <p><span class="s" data-s="b9-c-s0">Apesar dos avanços, o paper admite que a escala de dados para 3D Coding é insuficiente comparada ao texto ou imagem.</span> <span class="s" data-s="b9-c-s1">A inferência rápida e deliberativa ainda é um desafio, especialmente para programas complexos com física e interação.</span> <span class="s" data-s="b9-c-s2">Além disso, a integração com geração nativa 3D (malhas/neRFs) e modelos de mundo de vídeo permanece um problema aberto, exigindo mais pesquisa em tradução entre representações.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b10-h">Aplicações e Direções Futuras</span></h2>
+<p><span class="s" data-s="b10-p0-s0">As aplicações do 3D Coding são vastas.</span> <span class="s" data-s="b10-p0-s1">Na engenharia e BIM (Building Information Modeling), ele permite a geração automática de plantas e modelos estruturais editáveis.</span> <span class="s" data-s="b10-p0-s2">Em robótica e direção autônoma, a capacidade de simular cenários físicos via código é crucial para treinamento de agentes.</span> <span class="s" data-s="b10-p0-s3">No Web 3D e jogos, ele otimiza a criação de ativos dinâmicos e interativos.</span></p><p><span class="s" data-s="b10-p1-s0">Para a mídia visual, o 3D Coding oferece controle preciso sobre animações e câmeras, superando as limitações de geração puramente visual.</span> <span class="s" data-s="b10-p1-s1">Os autores destacam que o futuro do campo depende de resolver os problemas de avaliação, escalar dados de qualidade e desenvolver modelos de linguagem que entendam profundamente a lógica espacial e física, não apenas a sintaxe.</span></p><p><span class="s" data-s="b10-p2-s0">Em resumo, este paper não vende o 3D Coding como uma solução mágica, mas como uma necessidade estrutural para a próxima geração de ferramentas 3D.</span> <span class="s" data-s="b10-p2-s1">Ao unificar a teoria, mapear o estado da arte e propor avaliações rigorosas, ele fornece um roteiro claro para pesquisadores e engenheiros que buscam ir além da geração estética em direção à criação funcional e inteligente.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">3D Coding unifica sketches, CAD, shaders e física sob uma mesma lógica de programas executáveis, diferenciando-se de malhas e campos de radiação.</span></li><li><span class="s" data-s="k1">Os autores catalogam 50 datasets e 71 benchmarks, identificando vieses sistemáticos que tornam métricas estáticas enganosas.</span></li><li><span class="s" data-s="k2">O protocolo contrafactual testa se edições no código preservam a intenção de design, revelando falhas que IoU e precisão geométrica não capturam.</span></li><li><span class="s" data-s="k3">O campo ainda carece de padrões de avaliação e escala de dados, com desafios abertos em inferência rápida e integração com agentes autônomos.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.17181" rel="noopener">3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.17181" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

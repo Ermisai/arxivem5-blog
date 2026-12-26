@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOP-Refer: Por que VLMs falham em estimar profundidade 3D a partir de uma única imagem — arXiv em 5</title>
+<meta name="description" content="O benchmark BOP-Refer expõe a lacuna crítica entre o reconhecimento 2D e a localização 3D em modelos de linguagem e visão, revelando que a estimativa de escala métrica é o principal gargalo.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BOP-Refer: Por que VLMs falham em estimar profundidade 3D a partir de uma única imagem">
+<meta property="og:description" content="O benchmark BOP-Refer expõe a lacuna crítica entre o reconhecimento 2D e a localização 3D em modelos de linguagem e visão, revelando que a estimativa de escala métrica é o principal gargalo.">
+<meta property="og:image" content="../../assets/papers/2611.34862/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Imagem</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2611.34862" rel="noopener">arXiv:2611.34862</a>
+    </div>
+    <h1><span class="s" data-s="t">BOP-Refer: Por que VLMs falham em estimar profundidade 3D a partir de uma única imagem</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O benchmark BOP-Refer expõe a lacuna crítica entre o reconhecimento 2D e a localização 3D em modelos de linguagem e visão, revelando que a estimativa de escala métrica é o principal gargalo.</span></p>
+    <p class="byline">
+      <span>Hodan et al.</span>
+      <span>6 min de leitura</span>
+<span>25/11/2026</span>    </p>
+    <div class="listen" data-article="2611.34862" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=93mj5BmvcYU" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da ancoragem 3D monocular</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A ancoragem de objetos (object grounding) é a tarefa de localizar, em uma cena visual ou 3D, os objetos referenciados por uma expressão de linguagem natural.</span> <span class="s" data-s="b0-p0-s1">Para sistemas que interagem com o mundo físico — como robôs que precisam agarrar itens, realidade aumentada que sobrepõe conteúdo virtual ou navegação autônoma —, essa capacidade é fundamental.</span> <span class="s" data-s="b0-p0-s2">Embora a ancoragem 2D tenha avançado significativamente com a chegada dos Vision-Language Models (VLMs), a versão 3D permanece subexplorada e muito menos madura.</span></p><p><span class="s" data-s="b0-p1-s0">Focamos aqui na variante monocular: prever caixas delimitadoras 3D (bounding boxes) a partir de uma única imagem, assumindo que as intrínsecas da câmera são conhecidas.</span> <span class="s" data-s="b0-p1-s1">Essa configuração é prática, pois basta uma câmera calibrada, comum em smartphones e headsets de RV/RA.</span> <span class="s" data-s="b0-p1-s2">No entanto, três fatores tornam a tarefa 3D drasticamente mais difícil que a 2D: a saída esperada é uma caixa 3D orientada, não um retângulo alinhado aos eixos; o ground truth (verdade fundamental) é difícil de obter em escala; e uma única vista monocular deixa a escala e a distância do objeto conjuntamente indeterminadas.</span></p>        <h2><span class="s" data-s="b1-h">Apresentando o BOP-Refer</span></h2>
+<p><span class="s" data-s="b1-p0-s0">Para abordar essas limitações, os autores introduzem o BOP-Refer, o primeiro benchmark dedicado à ancoragem de objetos 3D e 2D monocular.</span> <span class="s" data-s="b1-p0-s1">O benchmark é construído sobre o BOP (Benchmark Object Pose), uma suite estabelecida para estimação de pose 6DoF (seis graus de liberdade) de objetos.</span> <span class="s" data-s="b1-p0-s2">O BOP-Refer agrega dados de 9 conjuntos de dados diversos do BOP, cobrindo 225 objetos do cotidiano e industriais.</span></p><p><span class="s" data-s="b1-p1-s0">O conjunto de dados consiste em 1.400 pares de imagem-consulta para validação e 1.400 para teste.</span> <span class="s" data-s="b1-p1-s1">Cada imagem é pareada com expressões de referência geradas por VLMs e verificadas por humanos.</span> <span class="s" data-s="b1-p1-s2">A grande vantagem do BOP-Refer é a disponibilidade de ground truth de alta qualidade: as caixas delimitadoras 3D e 2D são derivadas diretamente dos modelos 3D dos objetos e das anotações de pose 6DoF, permitindo uma comparação justa e precisa entre o desempenho 2D e 3D nos mesmos dados.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.34862/figure1.webp" alt="Exemplo de ancoragem monocular 3D no BOP-Refer. A partir de uma imagem com intrínsecas conhecidas e uma consulta textual, o modelo deve prever as caixas 3D. As caixas truth estão em verde e as previsões do Gemini 4 Carbon em vermelho." loading="lazy">
+          <figcaption>
+            Exemplo de ancoragem monocular 3D no BOP-Refer. A partir de uma imagem com intrínsecas conhecidas e uma consulta textual, o modelo deve prever as caixas 3D. As caixas truth estão em verde e as previsões do Gemini 4 Carbon em vermelho.
+            <span class="source">Figura 1 do paper · Hodan et al., arXiv:2611.34862</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b3-h">Metodologia de Avaliação e Métricas</span></h2>
+<p><span class="s" data-s="b3-p0-s0">A avaliação no BOP-Refer não se limita ao IoU (Intersection over Union) tradicional.</span> <span class="s" data-s="b3-p0-s1">Os autores introduzem métricas conscientes de simetria, essenciais para objetos industriais ou domésticos que possuem eixos de simetria.</span> <span class="s" data-s="b3-p0-s2">Duas métricas principais são utilizadas: uma variante do IoU3D e a NCD (Normalized Corner Distance).</span> <span class="s" data-s="b3-p0-s3">A NCD calcula a distância média entre cantos correspondentes das caixas, normalizada pela diagonal da caixa ground truth, permitindo distinguir erros de &#39;quase acerto&#39; de erros grandes.</span></p><p><span class="s" data-s="b3-p1-s0">Os autores avaliaram 17 modelos VLM de ponta, incluindo 12 proprietários (Gemini, GPT, Claude) e 5 open-weight (Qwen, Gemma), além de quatro pipelines especializados em 3D (WildDet3D, Boxer, SAM 3D e mask back-projection).</span> <span class="s" data-s="b3-p1-s1">Nenhum modelo foi ajustado (fine-tuned) especificamente para este benchmark.</span> <span class="s" data-s="b3-p1-s2">Para os VLMs, foi utilizado um prompt padronizado que solicita a saída no formato 9-DoF (centro, tamanho e ângulos roll/pitch/yaw), fornecendo as intrínsecas da câmera e exemplos in-context para melhorar a formatação da saída.</span></p>        <h2><span class="s" data-s="b4-h">Resultados: A Lacuna 2D vs 3D</span></h2>
+<p><span class="s" data-s="b4-p0-s0">Os resultados revelam uma disparidade alarmante entre o desempenho 2D e 3D.</span> <span class="s" data-s="b4-p0-s1">O melhor modelo, Gemini 4 Carbon, atinge 72,6% de AP_IoU2D na ancoragem 2D, mas apenas 12,4% de AP_IoU3D na versão 3D, mesmo com limiares de IoU mais permissivos.</span> <span class="s" data-s="b4-p0-s2">O segundo melhor, Claude Opus 5.5, alcança 5,3% na métrica 3D.</span> <span class="s" data-s="b4-p0-s3">Isso indica que, embora os modelos modernos sejam excelentes em localizar objetos na imagem (plano 2D), eles falham drasticamente em estimar sua posição, orientação e tamanho no espaço 3D.</span></p><p><span class="s" data-s="b4-p1-s0">Entre os modelos open-weight, o Qwen3.8 Flash Next se destaca com 26,1% de APNCD, mas ainda fica atrás dos proprietários de topo.</span> <span class="s" data-s="b4-p1-s1">Curiosamente, modelos mais antigos, como GPT-5.4, tiveram desempenho ruim em 2D, enquanto os mais recentes (GPT-6, Gemini 4) melhoraram significativamente na ancoragem 2D, sugerindo que o foco recente dos desenvolvedores tem sido o reconhecimento e localização 2D, negligenciando a profundidade métrica.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.34862/table2.webp" alt="Tabela de resultados 3D (APNCD em %). Mostra que, embora modelos proprietários liderem, as pontuações absolutas são baixas, indicando que o problema 3D ainda está longe de ser resolvido." loading="lazy">
+          <figcaption>
+            Tabela de resultados 3D (APNCD em %). Mostra que, embora modelos proprietários liderem, as pontuações absolutas são baixas, indicando que o problema 3D ainda está longe de ser resolvido.
+            <span class="source">Tabela 2 do paper · Hodan et al., arXiv:2611.34862</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b6-h">Análise de Erro: Onde a Mágica Falha</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Para entender por que a ancoragem 3D falha, os autores realizaram ablações.</span> <span class="s" data-s="b6-p0-s1">A conclusão central é que os erros não surgem da falha em identificar o objeto correto na imagem, mas sim da estimativa de escala métrica (distância e tamanho absolutos).</span> <span class="s" data-s="b6-p0-s2">As caixas 3D previstas geralmente estão centradas corretamente no objeto, mas estão erradas em profundidade por mais do que o próprio tamanho do objeto.</span></p><p><span class="s" data-s="b6-p1-s0">Uma ablação crucial forneceu aos modelos a distância exata entre a câmera e o centro do objeto alvo.</span> <span class="s" data-s="b6-p1-s1">Com essa informação, o desempenho 3D aumentou drasticamente.</span> <span class="s" data-s="b6-p1-s2">Isso confirma que o gargalo principal é a incapacidade do VLM de inferir a escala métrica a partir de uma única vista.</span> <span class="s" data-s="b6-p1-s3">Como uma imagem monocular só restringe a razão entre tamanho e distância, o modelo precisa de priores fortes sobre o tamanho físico dos objetos ou a capacidade de inferir isso a partir do contexto (ex: objetos vizinhos de tamanho conhecido).</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.34862/table5.webp" alt="Análise de erro das previsões 3D. Mostra que as caixas previstas tendem a ter a direção correta, mas a razão entre tamanho previsto e ground truth é frequentemente distorcida, indicando erro de escala." loading="lazy">
+          <figcaption>
+            Análise de erro das previsões 3D. Mostra que as caixas previstas tendem a ter a direção correta, mas a razão entre tamanho previsto e ground truth é frequentemente distorcida, indicando erro de escala.
+            <span class="source">Tabela 5 do paper · Hodan et al., arXiv:2611.34862</span>
+          </figcaption>
+        </figure>
+        <aside class="callout">
+          <h3><span class="s" data-s="b8-t">O viés da simetria</span></h3>
+          <p><span class="s" data-s="b8-c-s0">A métrica NCD introduzida no paper é crucial para objetos simétricos.</span> <span class="s" data-s="b8-c-s1">Sem ela, uma caixa 3D rotacionada em 180 graus seria penalizada como erro total, mesmo estando geometricamente correta.</span> <span class="s" data-s="b8-c-s2">O BOP-Refer trata caixas relacionadas por simetria como equivalentes, refletindo melhor a realidade da percepção 3D.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b9-h">Limitações e Escopo</span></h2>
+<p><span class="s" data-s="b9-p0-s0">É importante notar que o BOP-Refer foca em objetos com modelos 3D disponíveis e poses anotadas, o que o torna mais adequado para ambientes estruturados ou industriais do que para cenas naturais caóticas.</span> <span class="s" data-s="b9-p0-s1">Além disso, a avaliação foi feita em um único prompt para todos os modelos 3D, o que pode não refletir o desempenho ótimo de cada modelo com prompts específicos, embora tenha sido escolhido para garantir comparabilidade.</span></p><p><span class="s" data-s="b9-p1-s0">Os autores também destacam que a geração de expressões de referência via VLMs, embora verificada por humanos, pode introduzir vieses linguísticos.</span> <span class="s" data-s="b9-p1-s1">O benchmark é, portanto, um ponto de partida sólido, mas não cobre todas as nuances da linguagem natural ou da complexidade de cenas não anotadas.</span> <span class="s" data-s="b9-p1-s2">O sistema de avaliação online permite que novos métodos sejam submetidos, mas os resultados atuais mostram que a ancoragem 3D monocular ainda é um problema aberto.</span></p>        <h2><span class="s" data-s="b10-h">Conclusão e Próximos Passos</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O BOP-Refer estabelece um novo padrão para avaliar a ancoragem de objetos 3D e 2D.</span> <span class="s" data-s="b10-p0-s1">A mensagem clara é que os VLMs atuais são bons localizadores 2D, mas péssimos estimadores de profundidade métrica.</span> <span class="s" data-s="b10-p0-s2">Para avançar, a comunidade precisa focar em equipar os modelos com priores de tamanho físico de objetos e mecanismos para inferir escala a partir de contextos visuais, em vez de depender apenas da geometria projetiva da imagem única.</span></p><p><span class="s" data-s="b10-p1-s0">O benchmark também abre portas para tarefas futuras, como text-to-shape, utilizando os modelos 3D disponíveis.</span> <span class="s" data-s="b10-p1-s1">Com um sistema de avaliação online e um conjunto de dados diversificado, o BOP-Refer oferece a infraestrutura necessária para medir o progresso real na capacidade dos modelos de entender o mundo em três dimensões.</span></p>        <h2><span class="s" data-s="b11-h">Takeaways para Desenvolvedores</span></h2>
+<p><span class="s" data-s="b11-p0-s0">1.</span> <span class="s" data-s="b11-p0-s1">Não assuma que bom desempenho 2D implica bom desempenho 3D.</span> <span class="s" data-s="b11-p0-s2">A lacuna é enorme e a estimativa de profundidade é o ponto fraco atual dos VLMs.</span></p><p><span class="s" data-s="b11-p1-s0">2.</span> <span class="s" data-s="b11-p1-s1">A escala métrica é o gargalo.</span> <span class="s" data-s="b11-p1-s2">Fornecer informações de profundidade ou tamanho conhecido melhora drasticamente a precisão 3D.</span></p><p><span class="s" data-s="b11-p2-s0">3.</span> <span class="s" data-s="b11-p2-s1">Use métricas conscientes de simetria.</span> <span class="s" data-s="b11-p2-s2">O IoU3D padrão pode penalizar erroneamente objetos simétricos; a NCD é uma alternativa mais robusta.</span></p><p><span class="s" data-s="b11-p3-s0">4.</span> <span class="s" data-s="b11-p3-s1">O BOP-Refer é um benchmark rigoroso.</span> <span class="s" data-s="b11-p3-s2">Se você está desenvolvendo sistemas de robótica ou AR, considere usar seus dados para validar a robustez de suas soluções de pose.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">VLMs modernos localizam objetos 2D com alta precisão (até 72% AP), mas falham em 3D (apenas 12% AP), indicando que a estimativa de profundidade métrica é o principal gargalo.</span></li><li><span class="s" data-s="k1">O BOP-Refer é o primeiro benchmark dedicado à ancoragem 3D monocular, agregando 9 datasets do BOP com 225 objetos e expressões de linguagem natural verificadas.</span></li><li><span class="s" data-s="k2">A ablação que fornece a distância real do objeto aos modelos resulta em ganhos massivos de performance, confirmando que a falta de priores de escala é a causa raiz dos erros.</span></li><li><span class="s" data-s="k3">Novas métricas, como a NCD consciente de simetria, são introduzidas para avaliar corretamente a qualidade das caixas 3D em objetos industriais e domésticos.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2611.34862" rel="noopener">BOP-Refer: Benchmark for Monocular 3D and 2D Object Grounding</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2611.34862" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

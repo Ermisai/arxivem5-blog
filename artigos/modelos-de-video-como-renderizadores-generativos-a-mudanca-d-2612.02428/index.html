@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos de Vídeo como Renderizadores Generativos: A Mudança de Paradigma — arXiv em 5</title>
+<meta name="description" content="Uma análise técnica do artigo que descreve a transição dos modelos de geração de vídeo de inventores de conteúdo para renderizadores condicionais, onde a estrutura é definida externamente e o modelo preenche os detalhes visuais.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Modelos de Vídeo como Renderizadores Generativos: A Mudança de Paradigma">
+<meta property="og:description" content="Uma análise técnica do artigo que descreve a transição dos modelos de geração de vídeo de inventores de conteúdo para renderizadores condicionais, onde a estrutura é definida externamente e o modelo preenche os detalhes visuais.">
+<meta property="og:image" content="../../assets/papers/2612.02428/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Vídeo</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.02428" rel="noopener">arXiv:2612.02428</a>
+    </div>
+    <h1><span class="s" data-s="t">Modelos de Vídeo como Renderizadores Generativos: A Mudança de Paradigma</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Uma análise técnica do artigo que descreve a transição dos modelos de geração de vídeo de inventores de conteúdo para renderizadores condicionais, onde a estrutura é definida externamente e o modelo preenche os detalhes visuais.</span></p>
+    <p class="byline">
+      <span>Li et al.</span>
+      <span>9 min de leitura</span>
+<span>01/12/2026</span>    </p>
+    <div class="listen" data-article="2612.02428" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=YMtXNAL34uw" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">Do Gerador Único ao Renderizador Condicional</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A computação gráfica tradicional mantém uma separação clara entre a construção de uma cena e a renderização dos pixels finais.</span> <span class="s" data-s="b0-p0-s1">Artistas, simuladores ou motores de jogo definem geometria, movimento e enquadramento, e um renderizador converte isso em imagem.</span> <span class="s" data-s="b0-p0-s2">Nos primeiros modelos de texto para vídeo, essa responsabilidade foi colapsada em uma única rede neural, que precisava inventar tudo: elenco, layout, coreografia e timing, enquanto sintetizava os frames.</span></p><p><span class="s" data-s="b0-p1-s0">Recentemente, o campo está revertendo essa tendência.</span> <span class="s" data-s="b0-p1-s1">As decisões sobre o que aparece na tela e como se comporta estão se movendo para cima na cadeia de produção (upstream).</span> <span class="s" data-s="b0-p1-s2">Primeiro, isso ocorreu através de prompts detalhados; depois, com imagens e clipes de referência; e agora, com proxies espaciais explícitos gerados por artistas, programas, motores de jogo e simuladores.</span> <span class="s" data-s="b0-p1-s3">O modelo de vídeo, nesse novo contexto, tem uma função mais restrita: preservar o que a especificação define e preencher os detalhes visuais restantes.</span></p><p><span class="s" data-s="b0-p2-s0">Os autores chamam esses modelos de &#39;renderizadores generativos&#39;.</span> <span class="s" data-s="b0-p2-s1">Eles argumentam que a geração de vídeo de ponta está mudando da invenção aberta de conteúdo para a renderização condicional fiel.</span> <span class="s" data-s="b0-p2-s2">Esta mudança não é apenas uma evolução incremental, mas uma redefinição fundamental de como os modelos de difusão e transformers são utilizados em pipelines de produção realistas.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.02428/figure1.webp" alt="Ilustração da evolução da especificação externa: do texto (Tier 0) que descreve conteúdo, referências (Tier 1) que ancoram aparência, condições compostas (Tier 2) que especificam fatores separados, até proxies estruturais externos (Tier 3) fornecidos por sistemas externos." loading="lazy">
+          <figcaption>
+            Ilustração da evolução da especificação externa: do texto (Tier 0) que descreve conteúdo, referências (Tier 1) que ancoram aparência, condições compostas (Tier 2) que especificam fatores separados, até proxies estruturais externos (Tier 3) fornecidos por sistemas externos.
+            <span class="source">Figura 1 do paper · Li et al., arXiv:2612.02428</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">A Escada de Especificação Externa</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Para organizar a vasta gama de sistemas existentes, os autores propõem uma &#39;escada de especificação&#39; (specification ladder) que classifica os inputs externos em quatro níveis.</span> <span class="s" data-s="b2-p0-s1">O Tier 0 consiste em prompts de texto.</span> <span class="s" data-s="b2-p0-s2">Embora sejam a forma mais antiga de especificação externa, eles são inerentemente ambíguos.</span> <span class="s" data-s="b2-p0-s3">Sistemas como DALL-E 3 demonstraram que treinar com legendas sintéticas densas melhora a adesão ao prompt, e LLMs podem &#39;expandir&#39; consultas breves em descrições detalhadas antes da amostragem.</span></p><p><span class="s" data-s="b2-p1-s0">O Tier 1 envolve referências de assunto, como imagens estáticas ou clipes curtos.</span> <span class="s" data-s="b2-p1-s1">Essas referências ancoram a aparência visual, fornecendo informações sobre textura, cor e estilo que o texto sozinho não consegue transmitir com precisão.</span> <span class="s" data-s="b2-p1-s2">O Tier 2 combina imagens, clipes, áudio e legendas temporizadas, permitindo a especificação de fatores de conteúdo separados, como sincronia labial ou reação a estímulos sonoros.</span></p><p><span class="s" data-s="b2-p2-s0">O Tier 3 representa o estado da arte em 2026: estrutura construída externamente.</span> <span class="s" data-s="b2-p2-s1">Aqui, um sistema externo (motor de jogo, simulador físico ou script de agente) mantém o estado autoritativo da cena.</span> <span class="s" data-s="b2-p2-s2">O modelo de vídeo recebe um proxy estrutural (como mapas de profundidade, esqueletos de pose ou geometria 3D) e deve renderizar os pixels finais consistentes com essa estrutura.</span> <span class="s" data-s="b2-p2-s3">Os autores dividem o Tier 3 em duas subcategorias: 3a, onde o proxy é fornecido como um clipe fixo antes da geração, e 3b, onde o proxy é transmitido causalmente de um estado em evolução.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b3-t">Por que essa mudança agora?</span></h3>
+          <p><span class="s" data-s="b3-c-s0">A transição para renderizadores generativos é impulsionada por três fatores principais: física, memória e custo de iteração.</span> <span class="s" data-s="b3-c-s1">Modelos end-to-end lutam para manter consistência física em longas sequências.</span> <span class="s" data-s="b3-c-s2">Separar a lógica do mundo (física) da renderização (pixels) permite iterações mais rápidas e controle preciso, essencial para aplicações industriais e de jogos.</span></p>
+        </aside>
+        <figure class="figure">
+          <img src="../../assets/papers/2612.02428/figure6.webp" alt="Arquitetura do sistema de um renderizador generativo especificado externamente. Um motor, simulador ou programa mantém o estado autoritativo st e o compila em um proxy estrutural Pt. O renderizador lê o proxy junto com referências de aparência e entradas de câmera." loading="lazy">
+          <figcaption>
+            Arquitetura do sistema de um renderizador generativo especificado externamente. Um motor, simulador ou programa mantém o estado autoritativo st e o compila em um proxy estrutural Pt. O renderizador lê o proxy junto com referências de aparência e entradas de câmera.
+            <span class="source">Figura 6 do paper · Li et al., arXiv:2612.02428</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b5-h">Arquitetura e Injeção de Condições</span></h2>
+<p><span class="s" data-s="b5-p0-s0">A eficácia de um renderizador generativo depende criticamente de como as condições externas são injetadas no modelo.</span> <span class="s" data-s="b5-p0-s1">Os autores analisam diversas interfaces de injeção, desde branches dedicados (como ControlNet) até concatenação de canais e atenção cruzada (cross-attention).</span> <span class="s" data-s="b5-p0-s2">Em sistemas do Tier 3, a injeção deve ser robusta o suficiente para impor restrições geométricas rígidas sem suprimir a criatividade do modelo na síntese de texturas e iluminação.</span></p><p><span class="s" data-s="b5-p1-s0">Um exemplo notável é o uso de &#39;clay renders&#39; (renderizações de argila) como referências.</span> <span class="s" data-s="b5-p1-s1">Sistemas como o Seedance 2.5 aceitam vídeos de renderizações não texturizadas para travar o layout espacial, poses de personagens, caminhos de movimento e ângulos de câmera, enquanto inferem iluminação realista a partir da geometria da cena.</span> <span class="s" data-s="b5-p1-s2">Isso evita a necessidade de exportadores complexos para cada modalidade de controle, reutilizando a saída de vídeo padrão de um renderer upstream.</span></p><p><span class="s" data-s="b5-p2-s0">No entanto, essa abordagem tem um custo interpretativo.</span> <span class="s" data-s="b5-p2-s1">Formas brutas e sombreamento simples coexistem com a estrutura que deve ser seguida.</span> <span class="s" data-s="b5-p2-s2">O modelo receptor precisa distinguir quais features codificam a intenção estrutural e quais são apenas artefatos de renderização.</span> <span class="s" data-s="b5-p2-s3">Isso exige mecanismos de atenção sofisticados que possam filtrar ruído visual enquanto mantêm a fidelidade à geometria subjacente.</span></p>        <h2><span class="s" data-s="b6-h">Renderização em Tempo Real e Estado Persistente</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Uma distinção crucial introduzida no paper é a diferença entre renderização em lote (clip-level) e renderização streaming (stateful).</span> <span class="s" data-s="b6-p0-s1">No Tier 3a, o modelo recebe todo o proxy estrutural de uma vez e gera o vídeo.</span> <span class="s" data-s="b6-p0-s2">Isso é mais simples, mas menos flexível para interações em tempo real.</span> <span class="s" data-s="b6-p0-s3">No Tier 3b, o estado do mundo é transmitido causalmente, frame a frame ou em chunks.</span> <span class="s" data-s="b6-p0-s4">Isso permite que o modelo responda a mudanças dinâmicas no ambiente, como colisões ou interações de agentes.</span></p><p><span class="s" data-s="b6-p1-s0">Sistemas como Code World Model e AgentGarten operam nesse regime.</span> <span class="s" data-s="b6-p1-s1">Eles mantêm um estado programático persistente e usam o modelo de vídeo para renderizar o próximo passo da simulação.</span> <span class="s" data-s="b6-p1-s2">Isso exige que o modelo tenha uma compreensão robusta de causalidade e física, não apenas de estética.</span> <span class="s" data-s="b6-p1-s3">A arquitetura precisa suportar a injeção contínua de novas informações de estado sem sofrer de &#39;esquecimento&#39; de frames anteriores ou inconsistências temporais.</span></p><p><span class="s" data-s="b6-p2-s0">Os autores destacam que sistemas de 2026 diferem dos de 2023 pela presença de estado programático persistente, referências nativas de &#39;argila&#39; em modelos comerciais e streaming em tempo real.</span> <span class="s" data-s="b6-p2-s1">Essa evolução permite que os renderizadores generativos sejam integrados a pipelines de produção interativas, onde a resposta ao usuário ou a dinâmica do jogo determina o fluxo do vídeo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.02428/figure16.webp" alt="Pipeline de avaliação ao longo do processo. Cada estágio é pontuado contra seu próprio alvo, independentemente do vídeo gerado: a cena construída contra o alvo, o vídeo renderizado contra o proxy ou vídeo real, e a experiência final contra o uso pretendido." loading="lazy">
+          <figcaption>
+            Pipeline de avaliação ao longo do processo. Cada estágio é pontuado contra seu próprio alvo, independentemente do vídeo gerado: a cena construída contra o alvo, o vídeo renderizado contra o proxy ou vídeo real, e a experiência final contra o uso pretendido.
+            <span class="source">Figura 16 do paper · Li et al., arXiv:2612.02428</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Avaliação e Métricas de Fidelidade</span></h2>
+<p><span class="s" data-s="b8-p0-s0">A avaliação de renderizadores generativos é complexa porque envolve múltiplos estágios.</span> <span class="s" data-s="b8-p0-s1">Os autores propõem uma avaliação em pipeline, onde cada componente é validado separadamente.</span> <span class="s" data-s="b8-p0-s2">Primeiro, a cena construída externamente é avaliada contra a cena alvo ou vídeo fonte.</span> <span class="s" data-s="b8-p0-s3">Segundo, o vídeo renderizado é avaliado contra o proxy estrutural ou um vídeo alvo real.</span> <span class="s" data-s="b8-p0-s4">Terceiro, a experiência final é avaliada com base no uso pretendido.</span></p><p><span class="s" data-s="b8-p1-s0">Métricas tradicionais como FID (Fréchet Inception Distance) ou CLIP Score são insuficientes para medir a fidelidade à especificação estrutural.</span> <span class="s" data-s="b8-p1-s1">É necessário avaliar quão bem o modelo respeita as restrições geométricas e temporais impostas pelo proxy.</span> <span class="s" data-s="b8-p1-s2">Os autores introduzem diagnósticos específicos para medir a &#39;vazamento&#39; (leakage) de informações entre tiers e a capacidade do modelo de manter a coerência física ao longo do tempo.</span></p><p><span class="s" data-s="b8-p2-s0">Benchmarks como PROWBench, WorldDraft e WMEval foram desenvolvidos para testar se os geradores de vídeo executam entidades, resultados físicos, aparências alvo e mudanças multi-turno prescritas por um programa ou simulador externo.</span> <span class="s" data-s="b8-p2-s1">Esses benchmarks refletem a mudança de foco da qualidade estética pura para a precisão funcional e a adesão à especificação.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b9-t">O Risco da Sobreespecificação</span></h3>
+          <p><span class="s" data-s="b9-c-s0">Se as condições externas forem muito restritivas, o modelo de vídeo pode se tornar redundante, limitando sua capacidade de gerar detalhes realistas.</span> <span class="s" data-s="b9-c-s1">Os autores alertam para o equilíbrio entre fidelidade à especificação e liberdade criativa do modelo.</span> <span class="s" data-s="b9-c-s2">A injeção de condições deve ser forte o suficiente para impor a estrutura, mas fraca o suficiente para permitir a síntese de texturas e iluminação plausíveis.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b10-h">Treinamento e Dados para Renderizadores</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O treinamento de renderizadores generativos difere significativamente do treinamento de modelos de vídeo end-to-end.</span> <span class="s" data-s="b10-p0-s1">Em vez de aprender a gerar vídeo a partir de texto puro, o modelo precisa aprender a mapear proxies estruturais e referências de aparência para pixels.</span> <span class="s" data-s="b10-p0-s2">Isso requer conjuntos de dados pareados, onde cada proxy estrutural está alinhado com um vídeo real correspondente.</span></p><p><span class="s" data-s="b10-p1-s0">Os autores discutem a importância da &#39;adesão seletiva&#39;.</span> <span class="s" data-s="b10-p1-s1">O modelo deve aprender a ignorar informações irrelevantes no proxy (como sombras artificiais em mapas de profundidade) e focar na estrutura essencial.</span> <span class="s" data-s="b10-p1-s2">Técnicas como LoRA (Low-Rank Adaptation) e adaptadores de contexto são usadas para ajustar modelos base (como Wan2.1 ou MiniMax-H3) para tarefas específicas de renderização, sem a necessidade de retreinamento completo.</span></p><p><span class="s" data-s="b10-p2-s0">A causalidade no treinamento também é crucial.</span> <span class="s" data-s="b10-p2-s1">Para sistemas Tier 3b, o modelo deve ser treinado para prever o próximo frame com base no estado atual e no histórico, em vez de gerar todos os frames simultaneamente.</span> <span class="s" data-s="b10-p2-s2">Isso melhora a consistência temporal e permite a interação em tempo real, mas exige arquiteturas autoregressivas ou mecanismos de atenção que suportem janelas de contexto variáveis.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.02428/figure2.webp" alt="Linha do tempo da pesquisa mostrando a convergência de quatro linhagens de pesquisa (2016–2026) para o Terminal de Renderizador Generativo Tier-3 (2026), destacando a explosão de sistemas que usam especificação estrutural externa." loading="lazy">
+          <figcaption>
+            Linha do tempo da pesquisa mostrando a convergência de quatro linhagens de pesquisa (2016–2026) para o Terminal de Renderizador Generativo Tier-3 (2026), destacando a explosão de sistemas que usam especificação estrutural externa.
+            <span class="source">Figura 2 do paper · Li et al., arXiv:2612.02428</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b12-h">Limitações e o Caminho End-to-End</span></h2>
+<p><span class="s" data-s="b12-p0-s0">Apesar dos avanços, os renderizadores generativos não são uma solução universal.</span> <span class="s" data-s="b12-p0-s1">Os autores dedicam uma seção do paper para discutir o &#39;outro caminho&#39;: modelos generalistas end-to-end.</span> <span class="s" data-s="b12-p0-s2">Em cenários onde a especificação externa é ambígua ou onde a criatividade aberta é mais importante que a precisão estrutural, modelos end-to-end ainda podem ser superiores.</span></p><p><span class="s" data-s="b12-p1-s0">Além disso, a rota do renderizador tem custos significativos.</span> <span class="s" data-s="b12-p1-s1">Requer a manutenção de um estado externo complexo, a sincronização entre o simulador e o renderizador, e o desenvolvimento de interfaces de injeção robustas.</span> <span class="s" data-s="b12-p1-s2">Para aplicações simples ou de baixa latência, a sobrecarga de um pipeline baseado em renderizador pode não valer a pena.</span></p><p><span class="s" data-s="b12-p2-s0">Os autores também apontam limitações nos dados atuais.</span> <span class="s" data-s="b12-p2-s1">A maioria dos conjuntos de dados de treinamento para renderizadores é pequena e focada em domínios específicos (como jogos ou simulações físicas).</span> <span class="s" data-s="b12-p2-s2">A generalização para domínios abertos, como vídeos do mundo real com interações humanas complexas, permanece um desafio aberto.</span> <span class="s" data-s="b12-p2-s3">Além disso, a avaliação da &#39;experiência final&#39; é subjetiva e difícil de quantificar objetivamente.</span></p>        <h2><span class="s" data-s="b13-h">Conclusão: Uma Nova Divisão de Trabalho</span></h2>
+<p><span class="s" data-s="b13-p0-s0">O paper &#39;Video Models as Generative Renderers&#39; documenta uma mudança de paradigma clara na geração de vídeo.</span> <span class="s" data-s="b13-p0-s1">A tendência é de uma maior separação entre a lógica do mundo (definida por simuladores, motores de jogo ou scripts) e a renderização visual (definida por modelos de IA).</span> <span class="s" data-s="b13-p0-s2">Isso resulta em maior controle, consistência física e capacidade de interação em tempo real.</span></p><p><span class="s" data-s="b13-p1-s0">A &#39;escada de especificação&#39; proposta pelos autores oferece uma estrutura útil para classificar e comparar os diversos sistemas emergentes.</span> <span class="s" data-s="b13-p1-s1">À medida que os modelos de vídeo se tornam mais capazes de interpretar e respeitar especificações externas complexas, eles se tornam componentes essenciais em pipelines de produção criativa e interativa.</span></p><p><span class="s" data-s="b13-p2-s0">No entanto, essa divisão de trabalho não elimina a necessidade de modelos end-to-end robustos.</span> <span class="s" data-s="b13-p2-s1">Em vez disso, o futuro provavelmente verá uma coexistência, onde modelos generalistas são usados para brainstorming e geração rápida, enquanto renderizadores generativos são empregados para produção final de alta fidelidade e simulações interativas.</span> <span class="s" data-s="b13-p2-s2">A escolha entre as abordagens dependerá dos requisitos específicos de controle, latência e criatividade de cada aplicação.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">A geração de vídeo migra da invenção aberta para a renderização condicional fiel, separando a construção da cena do rendering.</span></li><li><span class="s" data-s="k1">O artigo propõe uma &#39;escada de especificação&#39; com 4 níveis, do texto simples até proxies estruturais externos complexos.</span></li><li><span class="s" data-s="k2">Em 2026, a maioria dos sistemas avançados opera no Tier 3, usando motores de jogo ou simuladores para definir o estado do mundo.</span></li><li><span class="s" data-s="k3">A fidelidade à especificação externa exige novas métricas de avaliação e arquiteturas que respeitem o estado programático.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.02428" rel="noopener">Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.02428" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

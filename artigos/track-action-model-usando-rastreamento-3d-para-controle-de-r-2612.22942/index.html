@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Action Model: Usando rastreamento 3D para controle de robôs sem treinamento real — arXiv em 5</title>
+<meta name="description" content="O TAM repurposes um rastreador 3D pré-treinado em vídeos para prever movimento de cena e gerar ações robóticas, alcançando transferência zero-shot para o mundo real a partir de dados sintéticos.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Track Action Model: Usando rastreamento 3D para controle de robôs sem treinamento real">
+<meta property="og:description" content="O TAM repurposes um rastreador 3D pré-treinado em vídeos para prever movimento de cena e gerar ações robóticas, alcançando transferência zero-shot para o mundo real a partir de dados sintéticos.">
+<meta property="og:image" content="../../assets/papers/2612.22942/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Robótica</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.22942" rel="noopener">arXiv:2612.22942</a>
+    </div>
+    <h1><span class="s" data-s="t">Track Action Model: Usando rastreamento 3D para controle de robôs sem treinamento real</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O TAM repurposes um rastreador 3D pré-treinado em vídeos para prever movimento de cena e gerar ações robóticas, alcançando transferência zero-shot para o mundo real a partir de dados sintéticos.</span></p>
+    <p class="byline">
+      <span>Yang et al.</span>
+      <span>7 min de leitura</span>
+<span>14/12/2026</span>    </p>
+    <div class="listen" data-article="2612.22942" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=4TEoCMRIpbU" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da generalização em manipulação robótica</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A generalização em ambientes diversos continua sendo um dos maiores obstáculos na manipulação robótica.</span> <span class="s" data-s="b0-p0-s1">Para executar uma instrução, um robô não precisa apenas entender o que é o objeto, mas também conectar a configuração espacial inicial da cena com o movimento necessário e as ações do robô para alcançar o objetivo.</span> <span class="s" data-s="b0-p0-s2">O desafio central é aprender essa conexão entre compreensão de cena e comportamento adequado em diferentes ambientes, o que normalmente exigiria grandes quantidades de demonstrações que pareiam observações diversas com ações robóticas precisas.</span></p><p><span class="s" data-s="b0-p1-s0">Adquirir esses dados em escala é difícil e custoso.</span> <span class="s" data-s="b0-p1-s1">Por isso, a comunidade tem buscado transferir conhecimento de pré-treinamentos visuais em larga escala para o controle de robôs.</span> <span class="s" data-s="b0-p1-s2">Modelos de linguagem e visão (VLMs) têm sido usados para entender semântica e ancorar instruções, enquanto modelos de geração de vídeo tentam prever interações futuras a partir de uma observação inicial.</span> <span class="s" data-s="b0-p1-s3">No entanto, usar a previsão de RGB para guiar o aprendizado de ações introduz um problema fundamental: o modelo precisa aprender tanto a aparência quanto o movimento.</span></p><p><span class="s" data-s="b0-p2-s0">A plausibilidade visual não garante consistência geométrica ou física.</span> <span class="s" data-s="b0-p2-s1">Um vídeo gerado pode parecer realista, mas não necessariamente reflete a geometria correta necessária para a execução física da tarefa.</span> <span class="s" data-s="b0-p2-s2">Isso motiva o uso de representações que conectem explicitamente o movimento antecipado da cena à geometria da qual o robô atua.</span> <span class="s" data-s="b0-p2-s3">Trajetórias de pontos 3D oferecem essa conexão, ligando o movimento futuro à geometria inicial sem precisar reconstruir a aparência RGB futura, suportando supervisão geométrica e geração de ações condicionadas ao movimento.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.22942/figure1.webp" alt="Arquitetura do TAM: adapta um rastreador 3D baseado em video DiT para prever latentes de movimento compartilhados por uma cabeça de rastreamento e uma cabeça de ação, condicionada à instrução e geometria inicial." loading="lazy">
+          <figcaption>
+            Arquitetura do TAM: adapta um rastreador 3D baseado em video DiT para prever latentes de movimento compartilhados por uma cabeça de rastreamento e uma cabeça de ação, condicionada à instrução e geometria inicial.
+            <span class="source">Figura 1 do paper · Yang et al., arXiv:2612.22942</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">A ideia central: repurposing um rastreador 3D</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Os autores propõem o Track Action Model (TAM), que repurposes um rastreador 3D pré-treinado em vídeos para atuar como uma política de manipulação generalizável.</span> <span class="s" data-s="b2-p0-s1">A base técnica é o TrackCraft3R, um modelo que transfere os priores espaciotemporais de um transformer de difusão de vídeo (DiT) para rastreamento 3D ancorado em referência.</span> <span class="s" data-s="b2-p0-s2">Esse rastreador conecta a aparência e a geometria 3D iniciais ao movimento observado em um vídeo, mantendo seus latentes alinhados com a cena inicial.</span></p><p><span class="s" data-s="b2-p1-s0">O TAM retém essa estrutura ancorada em referência.</span> <span class="s" data-s="b2-p1-s1">Isso significa que os latentes de movimento previstos permanecem alinhados com a cena inicial, o que é crucial para que o robô saiba exatamente onde cada ponto da cena estava no início.</span> <span class="s" data-s="b2-p1-s2">A inovação principal é adicionar uma &#39;cabeça de ação&#39; que lê esses latentes de movimento em pontos relevantes para a tarefa.</span> <span class="s" data-s="b2-p1-s3">Esses pontos incluem o objeto a ser manipulado, o destino e o estado do robô.</span></p><p><span class="s" data-s="b2-p2-s0">Diferente de abordagens que geram vídeo primeiro e depois planejam ações, o TAM prevê trajetórias densas de pontos 3D e a sequência completa de poses do robô e comandos do gripper em uma única passagem direta (single forward pass).</span> <span class="s" data-s="b2-p2-s1">Ambos os objetivos — rastreamento denso e previsão de ação — são decodificados a partir dos mesmos latentes de previsão de movimento.</span> <span class="s" data-s="b2-p2-s2">Isso permite que a supervisão da ação retroalimente os latentes compartilhados, ajustando a representação para o controle robótico sem perder a capacidade de rastreamento.</span></p>        <h2><span class="s" data-s="b3-h">Como funciona a arquitetura e o treinamento</span></h2>
+<p><span class="s" data-s="b3-p0-s0">O modelo recebe uma observação inicial RGB-D (imagem e profundidade) e uma instrução de linguagem.</span> <span class="s" data-s="b3-p0-s1">A profundidade é projetada de volta para um pointmap 3D, estabelecendo a geometria da cena e as poses do robô em um sistema de coordenadas comum.</span> <span class="s" data-s="b3-p0-s2">O rastreador 3D pré-treinado usa latentes de referência derivados do frame inicial (T0) e latentes âncora.</span> <span class="s" data-s="b3-p0-s3">No TAM, como não temos vídeos futuros durante a inferência, os latentes âncora de frames futuros são substituídos por latentes aprendíveis (trainable inputs).</span> <span class="s" data-s="b3-p0-s4">O DiT então prevê os latentes de movimento futuros (Zk) a partir da geometria e aparência inicial.</span></p><p><span class="s" data-s="b3-p1-s0">Para incorporar a instrução de linguagem, o modelo codifica o texto e o usa para condicionar o DiT através de atenção cruzada (cross-attention).</span> <span class="s" data-s="b3-p1-s1">Isso permite que o modelo preveja o movimento específico necessário para executar a tarefa descrita.</span> <span class="s" data-s="b3-p1-s2">A cabeça de rastreamento decodifica os deslocamentos desses latentes para gerar trajetórias 3D densas, que são adicionadas ao pointmap inicial para formar as trajetórias completas.</span></p><p><span class="s" data-s="b3-p2-s0">A cabeça de ação opera de forma diferente.</span> <span class="s" data-s="b3-p2-s1">Ela pega os latentes de movimento (Zk) e os combina com a geometria inicial correspondente nos pontos de interesse (objeto, destino, gripper).</span> <span class="s" data-s="b3-p2-s2">Esses elementos são transformados em &#39;point tokens&#39;.</span> <span class="s" data-s="b3-p2-s3">Queries de ação, condicionadas pela instrução e pelo estado inicial do robô, agregam essas informações através de atenção cruzada entre pontos e autoatenção temporal.</span> <span class="s" data-s="b3-p2-s4">O resultado é a previsão direta das poses do TCP (Tool Center Point) e do estado do gripper.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b4-t">Supervisão Conjunta é a Chave</span></h3>
+          <p><span class="s" data-s="b4-c-s0">O treinamento do TAM mantém a supervisão de rastreamento ativa durante todo o aprendizado da ação.</span> <span class="s" data-s="b4-c-s1">Isso não é opcional: ablações mostram que remover a supervisão de rastreamento leva a erros de ambiguidade, onde o modelo confunde objetos de cores similares.</span> <span class="s" data-s="b4-c-s2">Manter ambos os objetivos garante que a representação interna continue modelando o movimento da cena com precisão geométrica enquanto é adaptada para o controle.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b5-h">Treinamento e Transferência Zero-Shot</span></h2>
+<p><span class="s" data-s="b5-p0-s0">O TAM é pré-treinado exclusivamente em dados sintéticos.</span> <span class="s" data-s="b5-p0-s1">Os autores utilizam 40.000 demonstrações sintéticas que possuem alinhamento espacial e temporal preciso entre as ações robóticas e as trajetórias 3D densas dos objetos.</span> <span class="s" data-s="b5-p0-s2">Esse pareamento permite que o modelo aprenda a conexão direta entre a evolução da geometria da cena e as ações correspondentes do robô.</span> <span class="s" data-s="b5-p0-s3">Durante a adaptação para manipulação, apenas a cabeça de ação e adaptadores LoRA de baixo rank são treinados, mantendo os pesos base do DiT pré-treinado congelados.</span></p><p><span class="s" data-s="b5-p1-s0">O grande teste do TAM é a transferência zero-shot para o mundo real.</span> <span class="s" data-s="b5-p1-s1">Sem nenhuma fine-tuning em dados reais, o modelo é avaliado em um braço robótico Franka Emika Panda com gripper Robotiq 2F-85 e câmera RGB-D lateral.</span> <span class="s" data-s="b5-p1-s2">O modelo prevê a sequência completa de ações a partir da observação inicial e as executa em loop aberto (open-loop).</span> <span class="s" data-s="b5-p1-s3">Isso significa que o robô não corrige erros durante a execução, testando a robustez da previsão inicial.</span></p><p><span class="s" data-s="b5-p2-s0">Os resultados zero-shot mostram que o TAM supera métodos como NovaFlow (que combina geração de vídeo e planejamento) e MolmoBot (uma política baseada em VLM treinada em 1,7 milhão de trajetórias sintéticas).</span> <span class="s" data-s="b5-p2-s1">Em cenários com oclusão parcial de alvos e destinos, o TAM alcançou pontuação máxima, enquanto o MolmoBot falhou em selecionar o objeto correto quando havia distratores visualmente similares.</span> <span class="s" data-s="b5-p2-s2">Isso demonstra que a representação geométrica explícita do TAM é mais robusta a ambiguidades visuais do que abordagens puramente baseadas em aparência ou semântica.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.22942/figure3.webp" alt="Avaliação zero-shot no mundo real: o TAM supera baselines em suites de tarefas desafiadoras, incluindo manipulação com oclusão, seleção contra distratores e tarefas de derramamento (pouring)." loading="lazy">
+          <figcaption>
+            Avaliação zero-shot no mundo real: o TAM supera baselines em suites de tarefas desafiadoras, incluindo manipulação com oclusão, seleção contra distratores e tarefas de derramamento (pouring).
+            <span class="source">Figura 3 do paper · Yang et al., arXiv:2612.22942</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">Aprendizado Few-Shot e Generalização</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Embora a transferência zero-shot seja impressionante, o TAM também demonstra capacidade de aprendizado rápido.</span> <span class="s" data-s="b7-p0-s1">Com apenas 10 demonstrações reais, o modelo pode aprender novas tarefas e se adaptar a layouts onde todos os baselines falharam.</span> <span class="s" data-s="b7-p0-s2">Os autores testaram isso em tarefas como abrir uma caixa (Open Toolbox) e construir uma ponte (Build Bridge) com layouts fora da distribuição (OOD) dos dados sintéticos.</span></p><p><span class="s" data-s="b7-p1-s0">Nas avaliações few-shot, o TAM foi treinado com 10 demonstrações em layouts similares e diversos, e depois testado em layouts OOD.</span> <span class="s" data-s="b7-p1-s1">Enquanto o MolmoBot e o NovaFlow tiveram sucesso parcial ou nulo em layouts complexos, o TAM conseguiu generalizar para novas configurações espaciais.</span> <span class="s" data-s="b7-p1-s2">Isso sugere que a representação de movimento 3D fornece uma base mais sólida para generalização geométrica do que as representações baseadas em pixels ou embeddings de linguagem.</span></p><p><span class="s" data-s="b7-p2-s0">A tabela de resultados no benchmark SimplerEnv também destaca o desempenho superior do TAM, com as maiores taxas de sucesso e de preensão (grasp rates) entre os métodos avaliados.</span> <span class="s" data-s="b7-p2-s1">O modelo conseguiu coordenar movimentos complexos, como transporte, rotação e timing de derramamento, sem precisar de ajuste fino extensivo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.22942/table4.webp" alt="Avaliação zero-shot no benchmark SimplerEnv: o TAM obtém a maior taxa de sucesso média e de preensão entre os métodos, sem fine-tuning nos dados de benchmark." loading="lazy">
+          <figcaption>
+            Avaliação zero-shot no benchmark SimplerEnv: o TAM obtém a maior taxa de sucesso média e de preensão entre os métodos, sem fine-tuning nos dados de benchmark.
+            <span class="source">Tabela 4 do paper · Yang et al., arXiv:2612.22942</span>
+          </figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="../../assets/papers/2612.22942/figure6.webp" alt="Ablação do treinamento conjunto: o treinamento apenas com ação (Action-only) confunde objetos de cores similares (tigelas vermelha e azul) e falha em localizar blocos brancos, enquanto o TAM mantém a precisão." loading="lazy">
+          <figcaption>
+            Ablação do treinamento conjunto: o treinamento apenas com ação (Action-only) confunde objetos de cores similares (tigelas vermelha e azul) e falha em localizar blocos brancos, enquanto o TAM mantém a precisão.
+            <span class="source">Figura 6 do paper · Yang et al., arXiv:2612.22942</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b10-h">Limitações e Trabalho Futuro</span></h2>
+<p><span class="s" data-s="b10-p0-s0">Apesar dos resultados promissores, o TAM tem limitações claras.</span> <span class="s" data-s="b10-p0-s1">Primeiro, ele requer entrada RGB-D.</span> <span class="s" data-s="b10-p0-s2">A geometria 3D é fundamental para o funcionamento do modelo, pois é o que permite o rastreamento denso e a ancoragem das ações.</span> <span class="s" data-s="b10-p0-s3">Isso restringe sua aplicabilidade direta a setups que não possuem câmeras de profundidade confiáveis.</span> <span class="s" data-s="b10-p0-s4">Segundo, o modelo executa ações em loop aberto.</span> <span class="s" data-s="b10-p0-s5">Isso significa que ele não replaneja se houver desvios ou perturbações durante a execução.</span> <span class="s" data-s="b10-p0-s6">Para tarefas que exigem alta precisão ou ambientes dinâmicos, a falta de replanejamento em tempo real é uma desvantagem significativa.</span></p>        <h2><span class="s" data-s="b11-h">Conclusão</span></h2>
+<p><span class="s" data-s="b11-p0-s0">O Track Action Model representa uma mudança de paradigma na forma como conectamos percepção visual e controle robótico.</span> <span class="s" data-s="b11-p0-s1">Ao repurposes um rastreador 3D pré-treinado, os autores demonstram que é possível prever movimento de cena e gerar ações robóticas de forma generalizável, sem a necessidade de grandes conjuntos de dados reais.</span> <span class="s" data-s="b11-p0-s2">A chave foi manter a supervisão de rastreamento durante o treinamento da ação, garantindo que a representação interna mantivesse a precisão geométrica necessária para a execução física.</span></p><p><span class="s" data-s="b11-p1-s0">Os resultados mostram que essa abordagem supera métodos baseados em VLM e geração de vídeo em cenários desafiadores de oclusão e distratores.</span> <span class="s" data-s="b11-p1-s1">Além disso, a capacidade de aprender novas tarefas com poucas demonstrações reais destaca o potencial do TAM para aplicações práticas onde o custo de coleta de dados é proibitivo.</span> <span class="s" data-s="b11-p1-s2">Embora dependa de RGB-D e opere em loop aberto, o TAM oferece uma base sólida para futuros trabalhos que buscam integrar replanejamento fechado e generalização espacial mais ampla.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">O Track Action Model (TAM) adapta um rastreador 3D baseado em difusão para prever trajetórias de pontos e ações robóticas simultaneamente.</span></li><li><span class="s" data-s="k1">O modelo é treinado apenas em dados sintéticos e realiza transferência zero-shot para tarefas reais com oclusão e distratores.</span></li><li><span class="s" data-s="k2">A supervisão conjunta de rastreamento e ação mantém a precisão geométrica, evitando erros de ambiguidade visual.</span></li><li><span class="s" data-s="k3">Com apenas 10 demonstrações reais, o TAM aprende novas tarefas onde métodos baseados em VLM falham.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.22942" rel="noopener">Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.22942" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

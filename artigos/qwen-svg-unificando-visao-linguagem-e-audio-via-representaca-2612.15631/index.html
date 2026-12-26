@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen-SVG: Unificando Visão, Linguagem e Áudio via Representação de Código Puro — arXiv em 5</title>
+<meta name="description" content="O paper propõe substituir espaços latentes implícitos por código executável explícito, permitindo que um único modelo gere texto, vetores, animação e áudio a partir de prompts naturais.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qwen-SVG: Unificando Visão, Linguagem e Áudio via Representação de Código Puro">
+<meta property="og:description" content="O paper propõe substituir espaços latentes implícitos por código executável explícito, permitindo que um único modelo gere texto, vetores, animação e áudio a partir de prompts naturais.">
+<meta property="og:image" content="../../assets/papers/2612.15631/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Linguagem</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.15631" rel="noopener">arXiv:2612.15631</a>
+    </div>
+    <h1><span class="s" data-s="t">Qwen-SVG: Unificando Visão, Linguagem e Áudio via Representação de Código Puro</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper propõe substituir espaços latentes implícitos por código executável explícito, permitindo que um único modelo gere texto, vetores, animação e áudio a partir de prompts naturais.</span></p>
+    <p class="byline">
+      <span>Zhang et al.</span>
+      <span>6 min de leitura</span>
+<span>09/12/2026</span>    </p>
+    <div class="listen" data-article="2612.15631" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=gEA0GlRaZGQ" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Problema da Fragmentação Semântica</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A inteligência artificial multimodal tradicional enfrenta uma divisão fundamental na forma como processa diferentes tipos de dados.</span> <span class="s" data-s="b0-p0-s1">Linguagem natural é inerentemente semântica; cada palavra carrega significado explícito.</span> <span class="s" data-s="b0-p0-s2">Já a visão e o áudio são tratados como sinais físicos brutos: pixels para imagens e ondas sonoras para áudio.</span> <span class="s" data-s="b0-p0-s3">Para fazer essas modalidades conversarem, os modelos atuais comprinem esses sinais em espaços latentes compactos e aprendem a alinhar esses embeddings implícitos com a linguagem.</span></p><p><span class="s" data-s="b0-p1-s0">Essa abordagem tem um custo significativo.</span> <span class="s" data-s="b0-p1-s1">O alinhamento de representações implícitas é computacionalmente caro e carece de interpretabilidade.</span> <span class="s" data-s="b0-p1-s2">Não sabemos exatamente o que o modelo está &#34;vendo&#34; ou &#34;ouvindo&#34; em nível estrutural, apenas que os vetores se aproximam no espaço latente.</span> <span class="s" data-s="b0-p1-s3">Os autores do Qwen-SVG argumentam que essa lacuna representacional pode ser fechada não com mais dados ou parâmetros, mas com uma mudança de paradigma na representação dos dados.</span></p><p><span class="s" data-s="b0-p2-s0">A proposta central é usar código executável como uma representação compartilhada.</span> <span class="s" data-s="b0-p2-s1">Diferente de embeddings, elementos de código têm semântica explícita: um parâmetro de cor define um pixel, um comando de transformação define um movimento.</span> <span class="s" data-s="b0-p2-s2">Ao forçar a visão, linguagem e áudio a serem expressos em código, o modelo opera em um domínio único, onde a interpretação é direta e a geração é determinística através de um renderer.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.15631/figure1.webp" alt="Visão geral do Qwen-SVG mostrando a geração unificada de texto editável, contornos de caracteres chineses, imagens vetoriais de frutas e conversão de fotos para caminhos vetoriais a partir de prompts em linguagem natural." loading="lazy">
+          <figcaption>
+            Visão geral do Qwen-SVG mostrando a geração unificada de texto editável, contornos de caracteres chineses, imagens vetoriais de frutas e conversão de fotos para caminhos vetoriais a partir de prompts em linguagem natural.
+            <span class="source">Figura 1 do paper · Zhang et al., arXiv:2612.15631</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">A Arquitetura de Código Puro</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O sistema Qwen-SVG, desenvolvido pelo Qwen-Image Team, unifica quatro modalidades sob a forma de geração de código.</span> <span class="s" data-s="b2-p0-s1">Para a linguagem, eles introduzem o CodeLanguage.</span> <span class="s" data-s="b2-p0-s2">Em vez de apenas prever a próxima palavra, o modelo gera código que descreve a tipografia ou a caligrafia.</span> <span class="s" data-s="b2-p0-s3">Isso permite que o texto seja editável e estilizado.</span> <span class="s" data-s="b2-p0-s4">Por exemplo, o código pode especificar fontes serifadas, itálicas ou contornos caligráficos, expondo parâmetros como tamanho da fonte e alinhamento diretamente no output.</span></p><p><span class="s" data-s="b2-p1-s0">Para imagens e vídeos, o sistema utiliza CodeImage e CodeVideo, baseados em Scalable Vector Graphics (SVG).</span> <span class="s" data-s="b2-p1-s1">A inovação aqui não é apenas usar SVG, mas estender sua capacidade para além de ícones simples.</span> <span class="s" data-s="b2-p1-s2">O modelo gera caminhos complexos, gradientes lineares para simular iluminação e sombras, e animações via &lt;animateTransform&gt; para controlar tradução, rotação e deformação ao longo do tempo.</span> <span class="s" data-s="b2-p1-s3">Isso permite a representação de cenas realistas e dinâmicas, não apenas gráficos estáticos.</span></p><p><span class="s" data-s="b2-p2-s0">A modalidade mais desafiadora é o áudio.</span> <span class="s" data-s="b2-p2-s1">Os autores propõem o CodeAudio, uma representação compacta baseada na Transformada Discreta do Cosseno Modificada (MDCT).</span> <span class="s" data-s="b2-p2-s2">Em vez de gerar amostras de áudio brutas, o modelo gera coeficientes de frequência, ganhos ajustáveis e energias de banda armazenados no código.</span> <span class="s" data-s="b2-p2-s3">Um renderer JavaScript sintetiza a onda sonora a partir desses coeficientes quantizados, permitindo que áudio, fala e música sejam integrados ao mesmo documento de código que contém a imagem e o texto.</span></p>        <h2><span class="s" data-s="b3-h">Como Funciona na Prática</span></h2>
+<p><span class="s" data-s="b3-p0-s0">O processo de geração segue um fluxo unificado.</span> <span class="s" data-s="b3-p0-s1">Um prompt em linguagem natural é processado pelo modelo, que decide quais elementos de código são necessários.</span> <span class="s" data-s="b3-p0-s2">Se o prompt descreve uma cena, o modelo gera elementos CodeImage para os objetos estáticos e CodeVideo para suas movimentações.</span> <span class="s" data-s="b3-p0-s3">Se há diálogo, gera CodeLanguage para as legendas.</span> <span class="s" data-s="b3-p0-s4">Se há som ambiente ou fala, gera CodeAudio para a trilha sonora.</span></p><p><span class="s" data-s="b3-p1-s0">A interdependência entre os elementos é crucial.</span> <span class="s" data-s="b3-p1-s1">O código gerado não é apenas uma lista de tags, mas um documento estruturado onde elementos de áudio, imagem e texto podem ser sincronizados temporalmente.</span> <span class="s" data-s="b3-p1-s2">Por exemplo, um elemento &lt;text&gt; pode ter keyframes CSS que controlam sua visibilidade em segundos específicos, enquanto elementos de áudio têm timestamps associados.</span> <span class="s" data-s="b3-p1-s3">Isso permite a criação de cenas multimodais complexas onde tudo ocorre em sincronia.</span></p><p><span class="s" data-s="b3-p2-s0">O renderer final é um interpretador JavaScript que executa o código gerado.</span> <span class="s" data-s="b3-p2-s1">Para imagens e vídeos, ele desenha os vetores e aplica as transformações.</span> <span class="s" data-s="b3-p2-s2">Para áudio, ele realiza a síntese inversa da MDCT a partir dos coeficientes gerados.</span> <span class="s" data-s="b3-p2-s3">Essa separação entre geração (o modelo de linguagem) e renderização (o código executável) é o que garante a interpretabilidade: qualquer erro na geração pode ser rastreado até um elemento específico do código, ao contrário de modelos de difusão onde o erro é difuso no espaço latente.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.15631/figure2.webp" alt="Documento de código unificado renderizando uma cena de 4.4 segundos. Mostra sincronia entre legendas com visibilidade controlada por CSS, animação de elementos visuais como bigodes de gato e geração de áudio correspondente." loading="lazy">
+          <figcaption>
+            Documento de código unificado renderizando uma cena de 4.4 segundos. Mostra sincronia entre legendas com visibilidade controlada por CSS, animação de elementos visuais como bigodes de gato e geração de áudio correspondente.
+            <span class="source">Figura 2 do paper · Zhang et al., arXiv:2612.15631</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b5-h">Resultados e Aplicações</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Os autores avaliaram o Qwen-SVG em nove tarefas distintas, incluindo geração de imagem a partir de texto, conversão de imagem pixelada para vetor, geração de vídeo e áudio sincronizados.</span> <span class="s" data-s="b5-p0-s1">Os resultados demonstram que a formulação única de geração de código suporta uma ampla gama de aplicações.</span> <span class="s" data-s="b5-p0-s2">Em tarefas de CodeLanguage, o modelo consegue tipografar poemas em inglês e desenhar contornos de caracteres chineses com precisão, mantendo a editabilidade do texto.</span></p><p><span class="s" data-s="b5-p1-s0">Para CodeImage e CodeVideo, o sistema conseguiu renderizar cenas complexas, como uma tigela de laranjas em uma cozinha ou uma cena de rua com tráfego.</span> <span class="s" data-s="b5-p1-s1">A capacidade de gerar gradientes e sombras permitiu uma representação mais realista do que SVGs tradicionais.</span> <span class="s" data-s="b5-p1-s2">No caso do CodeAudio, o modelo gerou efeitos sonoros e música que estavam sincronizados com as ações visuais, algo difícil de alcançar com modelos separados.</span></p><p><span class="s" data-s="b5-p2-s0">Um ponto forte da abordagem é a flexibilidade.</span> <span class="s" data-s="b5-p2-s1">Como o output é código, ele pode ser facilmente modificado por humanos ou outros sistemas.</span> <span class="s" data-s="b5-p2-s2">Uma imagem gerada pode ser reestilizada alterando apenas os parâmetros de cor no código, sem a necessidade de regenerar todo o modelo.</span> <span class="s" data-s="b5-p2-s3">Isso abre possibilidades para edição criativa e controle fino que modelos baseados em pixels não oferecem facilmente.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.15631/figure15.webp" alt="Resultados de geração conjunta de vídeo e áudio. Seis prompts geram cenas com extratos de código visual e acústico, frames renderizados e ondas sonoras sintetizadas a partir do código." loading="lazy">
+          <figcaption>
+            Resultados de geração conjunta de vídeo e áudio. Seis prompts geram cenas com extratos de código visual e acústico, frames renderizados e ondas sonoras sintetizadas a partir do código.
+            <span class="source">Figura 15 do paper · Zhang et al., arXiv:2612.15631</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">Limitações e Crítica Honest</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Apesar da inovação, a abordagem tem limitações claras.</span> <span class="s" data-s="b7-p0-s1">A qualidade visual e auditiva depende inteiramente da capacidade do renderer JavaScript e da precisão do código gerado.</span> <span class="s" data-s="b7-p0-s2">Erros de sintaxe ou parâmetros inválidos no código podem resultar em falhas de renderização ou áudio distorcido, algo menos comum em modelos de difusão que são mais tolerantes a ruído.</span> <span class="s" data-s="b7-p0-s3">Além disso, a complexidade do código gerado pode ser alta, tornando difícil para humanos lerem ou editarem manualmente documentos longos.</span></p><p><span class="s" data-s="b7-p1-s0">Outra limitação é a fidelidade a detalhes finos.</span> <span class="s" data-s="b7-p1-s1">Embora SVGs sejam escaláveis, eles podem não capturar texturas complexas ou detalhes fotorealistas tão bem quanto modelos baseados em pixels.</span> <span class="s" data-s="b7-p1-s2">O Qwen-SVG brilha em gráficos vetoriais, ilustrações e tipografia, mas pode ter dificuldade com cenas que requerem alta resolução de textura ou efeitos de luz extremamente complexos.</span> <span class="s" data-s="b7-p1-s3">O áudio, embora sincronizado, depende da qualidade da síntese via MDCT, que pode não alcançar a fidelidade de codecs de áudio modernos em todos os casos.</span></p><p><span class="s" data-s="b7-p2-s0">Os experimentos foram conduzidos em um conjunto limitado de tarefas.</span> <span class="s" data-s="b7-p2-s1">A generalização para domínios não vistos, como geração de vídeo com movimentos humanos complexos ou áudio com múltiplas fontes sobrepostas, ainda precisa ser explorada.</span> <span class="s" data-s="b7-p2-s2">O paper foca na viabilidade da representação unificada, mas não aborda profundamente a escalabilidade computacional do treinamento ou inferência em larga escala comparada a modelos multimodais tradicionais.</span></p>        <h2><span class="s" data-s="b8-h">Conclusão</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Qwen-SVG propõe uma mudança de perspectiva: em vez de forçar modalidades diferentes a falarem a mesma língua latente, dê a cada uma uma linguagem de programação que faça sentido para sua natureza.</span> <span class="s" data-s="b8-p0-s1">Ao usar código como representação compartilhada, os autores criam um sistema onde visão, linguagem e áudio são partes de um mesmo documento executável.</span> <span class="s" data-s="b8-p0-s2">Isso traz interpretabilidade, editabilidade e uma nova forma de pensar sobre geração multimodal.</span></p><p><span class="s" data-s="b8-p1-s0">A abordagem não substitui necessariamente os modelos de difusão ou áudio baseados em latentes, mas oferece uma alternativa poderosa para aplicações que exigem controle preciso, editabilidade e sincronia temporal.</span> <span class="s" data-s="b8-p1-s1">O Qwen-SVG é um passo em direção a um futuro onde a IA não apenas gera conteúdo, mas gera instruções claras e estruturadas para esse conteúdo, facilitando a integração entre criatividade humana e geração automática.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Qwen-SVG usa código como linguagem universal, eliminando a necessidade de alinhar embeddings latentes entre modalidades.</span></li><li><span class="s" data-s="k1">Textos, imagens vetoriais, vídeos e áudio são gerados como elementos de código com semântica explícita e interpretável.</span></li><li><span class="s" data-s="k2">O áudio é representado via transformada coseno discreta modificada, sintetizado por um renderer JavaScript.</span></li><li><span class="s" data-s="k3">A abordagem unifica tarefas multimodais complexas em um único problema de geração de código.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.15631" rel="noopener">Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.15631" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

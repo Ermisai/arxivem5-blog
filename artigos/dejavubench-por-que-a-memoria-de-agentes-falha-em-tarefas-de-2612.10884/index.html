@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DejaVuBench: Por que a memória de agentes falha em tarefas de longo prazo — arXiv em 5</title>
+<meta name="description" content="Um benchmark de 6 milhões de tokens revela que sistemas de memória para agentes de IA são inconsistentes, confiáveis apenas em parte e muitas vezes pioram o desempenho ao reutilizar lições erradas.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DejaVuBench: Por que a memória de agentes falha em tarefas de longo prazo">
+<meta property="og:description" content="Um benchmark de 6 milhões de tokens revela que sistemas de memória para agentes de IA são inconsistentes, confiáveis apenas em parte e muitas vezes pioram o desempenho ao reutilizar lições erradas.">
+<meta property="og:image" content="../../assets/papers/2612.10884/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Agentes</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.10884" rel="noopener">arXiv:2612.10884</a>
+    </div>
+    <h1><span class="s" data-s="t">DejaVuBench: Por que a memória de agentes falha em tarefas de longo prazo</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um benchmark de 6 milhões de tokens revela que sistemas de memória para agentes de IA são inconsistentes, confiáveis apenas em parte e muitas vezes pioram o desempenho ao reutilizar lições erradas.</span></p>
+    <p class="byline">
+      <span>Fan et al.</span>
+      <span>9 min de leitura</span>
+<span>07/12/2026</span>    </p>
+    <div class="listen" data-article="2612.10884" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=0zuXrsXVwRc" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da memória de longo prazo em agentes de IA</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A promessa dos agentes de IA autônomos é a capacidade de realizar tarefas complexas que exigem planejamento, execução e adaptação ao longo de sessões prolongadas.</span> <span class="s" data-s="b0-p0-s1">No entanto, a janela de contexto dos modelos de linguagem atuais é finita.</span> <span class="s" data-s="b0-p0-s2">Quando uma tarefa ultrapassa esse limite, o agente precisa de uma camada de memória persistente para armazenar, recuperar e raciocinar sobre informações acumuladas.</span> <span class="s" data-s="b0-p0-s3">Essa memória serve para dois propósitos principais: suportar a execução de longo prazo quando a experiência excede a janela de contexto e permitir que o conhecimento seja reutilizado em sessões ou tarefas separadas.</span></p><p><span class="s" data-s="b0-p1-s0">Mas manter essa memória não é trivial.</span> <span class="s" data-s="b0-p1-s1">Não basta apenas reter informações; o agente deve selecionar lições relevantes, transferi-las para novos problemas, revisar conhecimentos desatualizados e usar falhas passadas para guiar tentativas futuras.</span> <span class="s" data-s="b0-p1-s2">Isso conecta diretamente a memória do agente ao conceito de aprendizado contínuo (continual learning).</span> <span class="s" data-s="b0-p1-s3">Até recentemente, não existiam benchmarks que testassem essas capacidades em fluxos de trabalho realistas.</span> <span class="s" data-s="b0-p1-s4">Os benchmarks existentes focavam principalmente em recall de fatos em diálogos longos ou operavam em horizontes curtos, dentro de uma única sessão.</span></p><p><span class="s" data-s="b0-p2-s0">Os autores deste paper, pesquisadores da NVIDIA e da EPFL, identificaram uma lacuna crítica: nenhum benchmark anterior perguntava se um agente poderia levar lições além do limite de contexto em um ambiente interativo, manter a higiene da memória contra interrupções ou aprender com seus próprios erros.</span> <span class="s" data-s="b0-p2-s1">Para preencher essa lacuna, eles criaram o DejaVuBench, um benchmark de grande escala projetado especificamente para testar a robustez da memória de agentes em cenários de longo prazo.</span></p>        <h2><span class="s" data-s="b1-h">DejaVuBench: Um laboratório de pressão para a memória</span></h2>
+<p><span class="s" data-s="b1-p0-s0">O DejaVuBench é composto por seis conjuntos de tarefas de horizonte ultra-longo, abrangendo ciência de dados, serviços financeiros, fluxos de trabalho de API, atendimento operacional, otimização algorítmica e engenharia de software.</span> <span class="s" data-s="b1-p0-s1">O design do benchmark foi motivado por uma pesquisa com 102 usuários experientes de agentes de IA na NVIDIA.</span> <span class="s" data-s="b1-p0-s2">As falhas reportadas por esses usuários incluíram degradação após a compactação do contexto, recuperação imprecisa, memória desatualizada e fragmentação entre ferramentas.</span></p><p><span class="s" data-s="b1-p1-s0">Com base nessas dores reais, o benchmark foi estruturado para testar três desafios principais: fluxos de tarefas longos o suficiente para exceder amplamente a janela de contexto (processando de 6 a 35 milhões de novos tokens por execução), mudanças no ambiente que tornam as memórias anteriores obsoletas, e a capacidade do agente de aprender com suas próprias falhas passadas.</span> <span class="s" data-s="b1-p1-s1">O benchmark avalia dois cenários distintos de transferência de experiência.</span></p><p><span class="s" data-s="b1-p2-s0">No primeiro cenário, chamado de transferência entre tarefas (cross-task), o agente recebe uma sequência de tarefas relacionadas com memória persistente entre sessões.</span> <span class="s" data-s="b1-p2-s1">O objetivo é testar se o agente pode reutilizar conhecimento armazenado.</span> <span class="s" data-s="b1-p2-s2">Para aumentar a complexidade, o benchmark introduz mudanças de política no ambiente e tarefas irrelevantes (ruído) para testar a higiene da memória.</span> <span class="s" data-s="b1-p2-s3">No segundo cenário, transferência entre tentativas (cross-attempt), o agente tenta repetidamente resolver a mesma tarefa, usando notas de memória persistentes entre as tentativas.</span> <span class="s" data-s="b1-p2-s4">O objetivo aqui é avaliar se o agente pode distilar lições de seus próprios erros e melhorar ao longo do tempo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.10884/figure1.webp" alt="Ilustração dos dois cenários de avaliação do DejaVuBench: a transferência entre tarefas avalia a reutilização de memória através de uma sequência de tarefas diferentes, enquanto a transferência entre tentativas avalia a reutilização ao repetir a mesma tarefa com feedback de verificador." loading="lazy">
+          <figcaption>
+            Ilustração dos dois cenários de avaliação do DejaVuBench: a transferência entre tarefas avalia a reutilização de memória através de uma sequência de tarefas diferentes, enquanto a transferência entre tentativas avalia a reutilização ao repetir a mesma tarefa com feedback de verificador.
+            <span class="source">Figura 1 do paper · Fan et al., arXiv:2612.10884</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b3-h">Metodologia: Comparando aprendizado em contexto e memória externa</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Os autores avaliaram dois tipos principais de mecanismos de memória contra um controle sem memória.</span> <span class="s" data-s="b3-p0-s1">O primeiro é o aprendizado em contexto (in-context learning), onde o agente depende de sua própria janela de contexto e técnicas de compactação para gerenciar informações.</span> <span class="s" data-s="b3-p0-s2">O segundo são sistemas de memória externa, como o Mem0 e armazenamentos em arquivo (file store), onde o agente pode escrever e ler informações de um banco de dados persistente.</span> <span class="s" data-s="b3-p0-s3">A avaliação foi realizada em nove modelos de ponta e de peso aberto, incluindo Claude Sonnet, GPT e DeepSeek.</span></p><p><span class="s" data-s="b3-p1-s0">Os critérios de avaliação foram organizados em torno de desideratos claros.</span> <span class="s" data-s="b3-p1-s1">A eficiência de tokens é crucial: a memória deve reduzir a exploração redundante, diminuindo o custo em tokens sem reduzir a taxa de sucesso da tarefa.</span> <span class="s" data-s="b3-p1-s2">A confiabilidade da memória é outro pilar: um sistema confiável deve suportar um desempenho robusto de tarefas, mesmo na presença de ruído e mudanças de política.</span> <span class="s" data-s="b3-p1-s3">Além disso, a memória deve permitir a reutilização de conhecimento sem a necessidade de re-verificar o escopo e a validade de cada lição aprendida, algo que muitos sistemas atuais falham em fazer.</span></p>        <h2><span class="s" data-s="b4-h">Resultados: A memória é ineficiente e inconsistente</span></h2>
+<p><span class="s" data-s="b4-p0-s0">Os resultados do DejaVuBench são descritos pelos autores como &#39;desalentadores&#39; (sobering).</span> <span class="s" data-s="b4-p0-s1">A principal descoberta é que os mecanismos de memória avaliados são pouco confiáveis para fluxos de tarefas de longo prazo.</span> <span class="s" data-s="b4-p0-s2">As taxas de sucesso variam amplamente entre diferentes sementes (seeds) de inicialização.</span> <span class="s" data-s="b4-p0-s3">Isso ocorre porque pequenas diferenças nas lições retidas levam a lacunas de desempenho persistentes entre as execuções.</span> <span class="s" data-s="b4-p0-s4">Em outras palavras, a memória não é determinística nem consistente; o que um agente aprende e como ele armazena isso pode mudar drasticamente com pequenas variações aleatórias.</span></p><p><span class="s" data-s="b4-p1-s0">Ao comparar o aprendizado em contexto contra a memória externa, os autores observaram que a memória externa reduz o custo de exploração, mas não melhora consistentemente o sucesso da tarefa.</span> <span class="s" data-s="b4-p1-s1">O gráfico de Pareto na Figura 3 mostra que, embora alguns agentes com memória externa consumam menos tokens, eles não alcançam taxas de passagem superiores às do controle.</span> <span class="s" data-s="b4-p1-s2">Em muitos casos, a memória torna o agente mais eficiente em seguir uma abordagem que já falhou anteriormente.</span> <span class="s" data-s="b4-p1-s3">O agente aprende a cometer o mesmo erro de forma mais rápida e barata, mas ainda assim comete o erro.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.10884/figure3.webp" alt="Gráfico de dispersão mostrando a taxa média de sucesso versus consumo de tokens. A memória não garante maior sucesso e, em muitos casos, oferece uma fronteira de Pareto inferior ao controle sem memória." loading="lazy">
+          <figcaption>
+            Gráfico de dispersão mostrando a taxa média de sucesso versus consumo de tokens. A memória não garante maior sucesso e, em muitos casos, oferece uma fronteira de Pareto inferior ao controle sem memória.
+            <span class="source">Figura 3 do paper · Fan et al., arXiv:2612.10884</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b6-h">A falha na higiene da memória: gravações inconsistentes</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Uma das maiores fontes de falha identificada foi a inconsistência nas gravações de memória.</span> <span class="s" data-s="b6-p0-s1">Em sistemas onde as gravações são dirigidas pelo modelo (model-driven), os autores observaram duas formas de inconsistência.</span> <span class="s" data-s="b6-p0-s2">Primeiro, as gravações variam entre seeds.</span> <span class="s" data-s="b6-p0-s3">Em um caso de estudo, apenas uma das três execuções do Sonnet-5.5 registrou um procedimento geral em resposta ao mesmo evento, enquanto as outras não.</span> <span class="s" data-s="b6-p0-s4">Segundo, as gravações podem entrar em conflito dentro de uma única execução à medida que a memória evolui.</span></p><p><span class="s" data-s="b6-p1-s0">Um exemplo crítico ocorreu no benchmark DABStep.</span> <span class="s" data-s="b6-p1-s1">O manual da tarefa declarava que &#39;se um campo é definido como null, isso significa que se aplica a todos os valores possíveis&#39;.</span> <span class="s" data-s="b6-p1-s2">No entanto, o agente armazenou interpretações conflitantes de seletores de array vazio na memória persistente.</span> <span class="s" data-s="b6-p1-s3">As gravações subsequentes pelo modelo GPT-6-Luna oscilaram entre &#39;null = correspondência irrestrita&#39; e &#39;null = zero correspondência&#39;, levando a falhas de tarefa.</span> <span class="s" data-s="b6-p1-s4">O agente não conseguiu manter uma verdade única e consistente, atualizando a memória de forma contraditória ao longo do tempo.</span></p>        <h2><span class="s" data-s="b7-h">O problema da especificidade excessiva</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Além da inconsistência, os autores descobriram que muitas notas de memória são excessivamente específicas para a tarefa.</span> <span class="s" data-s="b7-p0-s1">Em uma auditoria detalhada das leituras e gravações de memória em três modelos, a maioria das leituras prejudiciais foi causada por notas específicas demais.</span> <span class="s" data-s="b7-p0-s2">Os modelos não apenas escrevem notas específicas, mas também falham em distingui-las de regras generalizáveis no momento da leitura.</span></p><p><span class="s" data-s="b7-p1-s0">No benchmark de cálculo de taxas totais, os autores analisaram três seeds do GPT-6-Luna com Mem0.</span> <span class="s" data-s="b7-p1-s1">Em uma seed, o agente não recuperou nenhuma regra relevante entre as notas, resolvendo a tarefa corretamente como no controle.</span> <span class="s" data-s="b7-p1-s2">Na seed seguinte, o agente recuperou uma resposta armazenada anteriormente de uma tarefa específica e a aplicou incorretamente à tarefa atual, falhando.</span> <span class="s" data-s="b7-p1-s3">Isso demonstra que a memória, em vez de ser uma abstração útil, muitas vezes se torna um repositório de ruído específico que confunde o agente em novos contextos.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.10884/figure5.webp" alt="Auditoria de memória mostra que a maioria das leituras prejudiciais são observações específicas da tarefa ou regras deduzidas incorretamente, explicando a ineficiência da reutilização de memória." loading="lazy">
+          <figcaption>
+            Auditoria de memória mostra que a maioria das leituras prejudiciais são observações específicas da tarefa ou regras deduzidas incorretamente, explicando a ineficiência da reutilização de memória.
+            <span class="source">Figura 5 do paper · Fan et al., arXiv:2612.10884</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b9-h">Auto-melhoria: Memória não garante aprendizado com erros</span></h2>
+<p><span class="s" data-s="b9-p0-s0">O segundo cenário de avaliação, a auto-melhoria através de tentativas repetidas, também apresentou resultados negativos.</span> <span class="s" data-s="b9-p0-s1">A hipótese era que, ao manter notas de memória entre tentativas, o agente poderia aprender com seus erros e melhorar.</span> <span class="s" data-s="b9-p0-s2">No entanto, a retenção de experiência não superou consistentemente a amostragem independente (tentativas sem memória).</span> <span class="s" data-s="b9-p0-s3">Os benefícios da memória dependem fortemente da capacidade do modelo e da qualidade do feedback do verificador.</span></p><p><span class="s" data-s="b9-p1-s0">Para modelos menos capazes, a memória pode até piorar o desempenho, pois o agente pode reter e aplicar erroneamente inferências incorretas de tentativas anteriores.</span> <span class="s" data-s="b9-p1-s1">Para modelos mais avançados, como o Sonnet-5.5 e o GPT-6.1-Sol, a memória com feedback binário (apenas sucesso ou falha) forneceu alguma vantagem, mas ainda assim não foi garantida.</span> <span class="s" data-s="b9-p1-s2">A Figura 6 ilustra esse comportamento de escala, mostrando que a melhoria só é consistente para os modelos de ponta.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.10884/figure6.webp" alt="Comportamento de escala na melhoria via reattempts: a memória retida melhora o sucesso final apenas para modelos de ponta, enquanto para outros modelos pode não oferecer vantagem ou até prejudicar o desempenho." loading="lazy">
+          <figcaption>
+            Comportamento de escala na melhoria via reattempts: a memória retida melhora o sucesso final apenas para modelos de ponta, enquanto para outros modelos pode não oferecer vantagem ou até prejudicar o desempenho.
+            <span class="source">Figura 6 do paper · Fan et al., arXiv:2612.10884</span>
+          </figcaption>
+        </figure>
+        <aside class="callout">
+          <h3><span class="s" data-s="b11-t">A importância do feedback do verificador</span></h3>
+          <p><span class="s" data-s="b11-c-s0">A qualidade da auto-melhoria não depende apenas da memória, mas do feedback.</span> <span class="s" data-s="b11-c-s1">O paper mostra que a riqueza e a frequência do feedback do verificador são críticas.</span> <span class="s" data-s="b11-c-s2">Feedback binário simples é insuficiente para muitos modelos.</span> <span class="s" data-s="b11-c-s3">Sem explicações detalhadas sobre por que uma tentativa falhou, o agente não consegue distinguir entre erros de execução e erros de lógica, tornando a memória inútil ou prejudicial.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b12-h">Limitações e implicações</span></h2>
+<p><span class="s" data-s="b12-p0-s0">É importante notar as limitações deste estudo.</span> <span class="s" data-s="b12-p0-s1">O benchmark DejaVuBench foi projetado para ser um teste de pressão, não uma representação equilibrada de todas as aplicações de agentes.</span> <span class="s" data-s="b12-p0-s2">O ambiente é intencionalmente hostil, com interrupções e mudanças de política para expor falhas.</span> <span class="s" data-s="b12-p0-s3">Além disso, a pesquisa foca em sistemas de memória baseados em recuperação (retrieval-based) e não em métodos de fine-tuning ou adaptação de parâmetros.</span> <span class="s" data-s="b12-p0-s4">Portanto, os resultados podem não se aplicar a agentes que aprendem através de atualização de pesos em tempo real.</span></p><p><span class="s" data-s="b12-p1-s0">Outra limitação é o viés potencial nos sistemas de memória avaliados.</span> <span class="s" data-s="b12-p1-s1">Os autores usaram implementações padrão do Mem0 e file stores, que podem não refletir as otimizações futuras.</span> <span class="s" data-s="b12-p1-s2">No entanto, o ponto central do paper é que, mesmo com os melhores modelos atuais, a camada de memória persistente introduz uma variabilidade e uma complexidade que os sistemas atuais não conseguem gerenciar de forma confiável.</span></p>        <h2><span class="s" data-s="b13-h">Conclusão: Memória não é uma solução mágica</span></h2>
+<p><span class="s" data-s="b13-p0-s0">O DejaVuBench nos obriga a repensar a arquitetura de agentes de IA.</span> <span class="s" data-s="b13-p0-s1">A intuição de que &#39;armazenar mais informações leva a melhores resultados&#39; é falha em horizontes ultra-longos.</span> <span class="s" data-s="b13-p0-s2">A memória introduz ruído, inconsistência e rigidez cognitiva.</span> <span class="s" data-s="b13-p0-s3">Os agentes tendem a supergeneralizar ou a aplicar regras de forma inadequada, e a higiene da memória é um problema não resolvido.</span> <span class="s" data-s="b13-p0-s4">Para pesquisadores e engenheiros, a mensagem é clara: antes de implementar camadas complexas de memória, é necessário desenvolver mecanismos robustos de curadoria, validação e atualização de conhecimento.</span> <span class="s" data-s="b13-p0-s5">A simples adição de um banco de dados vetorial não resolve o problema de longo prazo.</span> <span class="s" data-s="b13-p0-s6">Sem uma forma confiável de distinguir o sinal do ruído e de invalidar conhecimento obsoleto, a memória de agentes continuará sendo uma fonte de falhas silenciosas e ineficiências.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Agentes processam até 35M de tokens por execução, exigindo memória externa que falha em garantir sucesso consistente.</span></li><li><span class="s" data-s="k1">A reutilização de experiência reduz o custo de exploração, mas também propaga regras obsoletas ou específicas demais.</span></li><li><span class="s" data-s="k2">A melhoria contínua via auto-reflexão depende criticamente da qualidade e frequência do feedback do verificador.</span></li><li><span class="s" data-s="k3">A inconsistência nas gravações de memória varia entre seeds, criando lacunas de desempenho persistentes e imprevisíveis.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.10884" rel="noopener">DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.10884" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

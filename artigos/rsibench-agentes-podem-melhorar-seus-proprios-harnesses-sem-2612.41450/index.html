@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSIBench: Agentes podem melhorar seus próprios harnesses sem alterar pesos? — arXiv em 5</title>
+<meta name="description" content="O paper RSIBench testa se agentes de IA podem iterar sobre o código que os orquestra (harness) para ganhar desempenho em tarefas inéditas, mantendo os pesos do modelo fixos.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RSIBench: Agentes podem melhorar seus próprios harnesses sem alterar pesos?">
+<meta property="og:description" content="O paper RSIBench testa se agentes de IA podem iterar sobre o código que os orquestra (harness) para ganhar desempenho em tarefas inéditas, mantendo os pesos do modelo fixos.">
+<meta property="og:image" content="../../assets/papers/2612.41450/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Agentes</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.41450" rel="noopener">arXiv:2612.41450</a>
+    </div>
+    <h1><span class="s" data-s="t">RSIBench: Agentes podem melhorar seus próprios harnesses sem alterar pesos?</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper RSIBench testa se agentes de IA podem iterar sobre o código que os orquestra (harness) para ganhar desempenho em tarefas inéditas, mantendo os pesos do modelo fixos.</span></p>
+    <p class="byline">
+      <span>Zhang et al.</span>
+      <span>6 min de leitura</span>
+<span>24/12/2026</span>    </p>
+    <div class="listen" data-article="2612.41450" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=VK3_8VptFck" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Loop de Autoaperfeiçoamento (RSI)</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A ideia de autoaperfeiçoamento recursivo (Recursive Self-Improvement, RSI) é um santo graal na pesquisa de IA: um sistema melhora a si mesmo, e a versão melhorada melhora ainda mais, criando um ciclo evolutivo.</span> <span class="s" data-s="b0-p0-s1">No entanto, ajustar os pesos de um modelo de linguagem (LLM) é caro e lento.</span> <span class="s" data-s="b0-p0-s2">Uma alternativa mais viável no curto prazo é evoluir o &#39;harness&#39; — o código e as instruções que orquestram como o modelo usa contexto, ferramentas e feedback.</span></p><p><span class="s" data-s="b0-p1-s0">O paper RSIBench, de autores da UBC, Vector Institute, University of Waterloo, entre outras instituições, propõe um benchmark para testar se agentes atuais podem melhorar seu próprio harness.</span> <span class="s" data-s="b0-p1-s1">A premissa é simples: manter os pesos do modelo fixos e permitir que o agente revise o código que o controla.</span> <span class="s" data-s="b0-p1-s2">Se a revisão melhorar o desempenho em tarefas de treino, ela é aceita e usada na próxima rodada.</span></p><p><span class="s" data-s="b0-p2-s0">Diferente de trabalhos anteriores que usam um &#39;verificador&#39; externo ou um agente separado para revisar, aqui o próprio agente que executa a tarefa propõe as edições.</span> <span class="s" data-s="b0-p2-s1">Isso cria um loop fechado onde o agente aprende a melhorar sua própria infraestrutura de execução.</span> <span class="s" data-s="b0-p2-s2">O objetivo é ver se esses ganhos se generalizam para tarefas que o agente nunca viu durante o treinamento do harness.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41450/figure1.webp" alt="Visão geral do RSIBench comparando paradigmas e mostrando que Claude Opus 5 melhora em tarefas não vistas." loading="lazy">
+          <figcaption>
+            Visão geral do RSIBench comparando paradigmas e mostrando que Claude Opus 5 melhora em tarefas não vistas.
+            <span class="source">Figura 1 do paper · Zhang et al., arXiv:2612.41450</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Como o RSIBench Funciona</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O benchmark utiliza uma arquitetura chamada &#39;Pi&#39;, que é modular e de código aberto.</span> <span class="s" data-s="b2-p0-s1">O harness é composto por 18 módulos editáveis (como Prompt, Agent Loop, Hooks) e 6 recursos compartilhados.</span> <span class="s" data-s="b2-p0-s2">O agente recebe tarefas de treino, executa-as com o harness atual e gera trajetórias (logs de execução).</span> <span class="s" data-s="b2-p0-s3">Com base nessas trajetórias, ele propõe uma revisão do código.</span></p><p><span class="s" data-s="b2-p1-s0">Uma regra fixa verifica se a revisão é válida e se o desempenho nas tarefas de treino melhorou.</span> <span class="s" data-s="b2-p1-s1">Se sim, o novo harness é aceito e herdado para a próxima rodada.</span> <span class="s" data-s="b2-p1-s2">O processo se repete por cinco rodadas.</span> <span class="s" data-s="b2-p1-s3">O ponto crucial é a avaliação final: o desempenho é medido em tarefas held-out (não vistas), não apenas nas de treino.</span> <span class="s" data-s="b2-p1-s4">Isso evita overfitting ao código do agente.</span></p><p><span class="s" data-s="b2-p2-s0">O experimento testa sete modelos fundacionais congelados (pesos fixos): Claude Opus 5, Claude Opus 4.8, GPT-5.6-Sol, GPT-5.5, GLM-5.3, Kimi K3 e DeepSeek V4 Pro.</span> <span class="s" data-s="b2-p2-s1">Os domínios avaliados são Terminal (comandos de linha), Environment Learning (aprendizado de ambiente), Software Engineering (SWE) e Science (ciências naturais).</span> <span class="s" data-s="b2-p2-s2">O métrica principal é o &#39;RSI lift&#39;, a diferença entre a pontuação final e inicial nas tarefas held-out.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41450/figure2.webp" alt="Fluxograma do loop: o agente revisa seu código e é avaliado em tarefas de teste não vistas." loading="lazy">
+          <figcaption>
+            Fluxograma do loop: o agente revisa seu código e é avaliado em tarefas de teste não vistas.
+            <span class="source">Figura 2 do paper · Zhang et al., arXiv:2612.41450</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b4-h">Resultados: Generalização e Diferenças entre Modelos</span></h2>
+<p><span class="s" data-s="b4-p0-s0">O resultado mais robusto é que todos os sete modelos obtiveram um RSI lift positivo nas tarefas held-out após cinco rodadas.</span> <span class="s" data-s="b4-p0-s1">A média de ganho foi de +3,75 pontos percentuais (pp).</span> <span class="s" data-s="b4-p0-s2">Isso sugere que, mesmo sem ajustar pesos, a iteração sobre o harness é uma forma eficaz de melhorar o desempenho do agente.</span></p><p><span class="s" data-s="b4-p1-s0">Claude Opus 5 foi o destaque, com um ganho de +8,33 pp no geral e melhorias em todos os quatro domínios.</span> <span class="s" data-s="b4-p1-s1">Ele subiu de 36,42 para 44,75 na média geral.</span> <span class="s" data-s="b4-p1-s2">Kimi K3 também teve um bom desempenho, com +7,05 pp, sendo a opção mais barata ($57,74 por tarefa held-out).</span> <span class="s" data-s="b4-p1-s3">GLM-5.3 e GPT-5.6-Sol tiveram ganhos moderados de +3,44 pp e +1,78 pp, respectivamente.</span></p><p><span class="s" data-s="b4-p2-s0">DeepSeek V4 Pro ganhou apenas +2,67 pp, mas todo esse ganho veio exclusivamente do domínio Terminal.</span> <span class="s" data-s="b4-p2-s1">Isso indica que a capacidade de evoluir o harness pode ser altamente específica ao domínio de treino.</span> <span class="s" data-s="b4-p2-s2">O custo por tarefa held-out variou significativamente, de $26,71 (DeepSeek) a $294,30 (Opus 5).</span></p>        <h2><span class="s" data-s="b5-h">O Risco do Overfitting ao Harness: O Caso GPT-5.5</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Um dos insights mais importantes do paper é que ganhos em treino não garantem ganhos em teste.</span> <span class="s" data-s="b5-p0-s1">GPT-5.5 obteve um ganho geral pequeno de +0,55 pp, mas a distribuição foi desigual.</span> <span class="s" data-s="b5-p0-s2">Ele melhorou em Terminal e SWE, mas perdeu 8,33 pp em Science nas tarefas held-out.</span></p><p><span class="s" data-s="b5-p1-s0">Isso mostra que o agente pode ter overfitado (ajustado demais) o harness para o padrão de tarefas de treino, prejudicando a generalização.</span> <span class="s" data-s="b5-p1-s1">O paper destaca que a correlação entre a pontuação inicial e o ganho final é quase nula (Spearman ρ = -0,018).</span> <span class="s" data-s="b5-p1-s2">Modelos que começam com baixa pontuação podem ter grandes ganhos, e vice-versa.</span> <span class="s" data-s="b5-p1-s3">Não há uma relação linear simples entre habilidade inicial e capacidade de autoaperfeiçoamento do harness.</span></p><p><span class="s" data-s="b5-p2-s0">A avaliação em tarefas held-out é crítica aqui.</span> <span class="s" data-s="b5-p2-s1">Se o RSIBench avaliasse apenas em treino, GPT-5.5 pareceria ter tido sucesso.</span> <span class="s" data-s="b5-p2-s2">A queda em Science revela que a evolução do harness pode ser frágil e sensível a mudanças de domínio.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41450/figure4.webp" alt="Mapa de calor mostrando transferência cross-domain: Claude Opus 5 generaliza bem, GPT-5.5 sofre perda." loading="lazy">
+          <figcaption>
+            Mapa de calor mostrando transferência cross-domain: Claude Opus 5 generaliza bem, GPT-5.5 sofre perda.
+            <span class="source">Figura 4 do paper · Zhang et al., arXiv:2612.41450</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">Transferência Cross-Domain e Abaques de Módulos</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Os autores também testaram se um harness evoluído em um domínio ajuda em outro.</span> <span class="s" data-s="b7-p0-s1">Por exemplo, um harness otimizado para Terminal pode melhorar o desempenho em Science?</span> <span class="s" data-s="b7-p0-s2">Os resultados foram mistos.</span> <span class="s" data-s="b7-p0-s3">Um harness evoluído em um domínio pode ajudar em um alvo, mas prejudicar outro.</span> <span class="s" data-s="b7-p0-s4">Isso sugere que as melhorias no harness são frequentemente específicas ao contexto da tarefa.</span></p><p><span class="s" data-s="b7-p1-s0">A análise de módulos (Table 3) mostra que editar apenas o &#39;Prompt&#39; no domínio Terminal foi suficiente para Claude Opus 5 melhorar, mas fez DeepSeek V4 Pro regredir.</span> <span class="s" data-s="b7-p1-s1">Isso indica que a eficácia de uma edição depende não apenas da mudança, mas da interação com a arquitetura interna do modelo específico.</span></p><p><span class="s" data-s="b7-p2-s0">Em buscas de longo prazo (30 rodadas) no domínio Terminal, o gate de aceitação parou de aceitar revisões após a quarta rodada.</span> <span class="s" data-s="b7-p2-s1">Isso sugere que há um limite prático para o quanto um harness pode ser otimizado antes de atingir uma estabilidade ou começar a degradar o desempenho.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b8-t">Custo vs. Benefício</span></h3>
+          <p><span class="s" data-s="b8-c-s0">O custo computacional para evoluir o harness é significativamente menor que o de um fine-tuning tradicional.</span> <span class="s" data-s="b8-c-s1">Claude Opus 5 custou $294,30 por tarefa held-out para ganhar 8,33 pp.</span> <span class="s" data-s="b8-c-s2">Kimi K3 custou apenas $57,74 para ganhar 7,05 pp.</span> <span class="s" data-s="b8-c-s3">Isso torna a evolução do harness uma alternativa viável e econômica para melhorar agentes.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b9-h">Limitações e Conclusão</span></h2>
+<p><span class="s" data-s="b9-p0-s0">O paper reconhece limitações importantes.</span> <span class="s" data-s="b9-p0-s1">Os resultados apresentados são de buscas únicas de cinco rodadas por modelo-domínio.</span> <span class="s" data-s="b9-p0-s2">Não há garantias de que esses ganhos sejam consistentes em buscas independentes.</span> <span class="s" data-s="b9-p0-s3">Além disso, sem um controle de &#39;proposer fixo&#39;, não é possível isolar completamente a evolução do proposer (o agente que propõe edições) da melhoria do harness.</span></p><p><span class="s" data-s="b9-p1-s0">Outra limitação é a variabilidade nas pontuações iniciais.</span> <span class="s" data-s="b9-p1-s1">Por exemplo, a pontuação inicial do Opus 5 em Terminal variou entre 33,33 e 66,67 em execuções independentes, o que afeta a estabilidade dos rankings de ganho.</span> <span class="s" data-s="b9-p1-s2">Pequenas diferenças em tarefas held-out (0,67 pp por tarefa) podem não ser estatisticamente robustas.</span></p><p><span class="s" data-s="b9-p2-s0">Em resumo, o RSIBench prova que agentes podem melhorar seus próprios harnesses e generalizar parcialmente esses ganhos.</span> <span class="s" data-s="b9-p2-s1">Claude Opus 5 demonstra a capacidade mais robusta de autoaperfeiçoamento, enquanto GPT-5.5 alerta para os riscos de overfitting.</span> <span class="s" data-s="b9-p2-s2">O futuro da pesquisa deve incluir buscas mais longas, comparações com atualizações de pesos e testes de recorrência dos ganhos.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41450/table3.webp" alt="Tabela de ablação mostrando o impacto de editar módulos específicos no desempenho final." loading="lazy">
+          <figcaption>
+            Tabela de ablação mostrando o impacto de editar módulos específicos no desempenho final.
+            <span class="source">Tabela 3 do paper · Zhang et al., arXiv:2612.41450</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b11-h">Implicações para o Futuro da IA</span></h2>
+<p><span class="s" data-s="b11-p0-s0">O sucesso parcial do RSIBench sugere que a próxima fronteira do autoaperfeiçoamento não está apenas em treinar modelos maiores, mas em construir agentes que podem refinar seu próprio código de orquestração.</span> <span class="s" data-s="b11-p0-s1">Isso permite uma adaptação mais rápida e barata a novos domínios.</span></p><p><span class="s" data-s="b11-p1-s0">No entanto, a fragilidade observada em GPT-5.5 em Science mostra que esse processo não é mágico.</span> <span class="s" data-s="b11-p1-s1">A qualidade do harness evoluído depende criticamente da capacidade do modelo de distinguir entre melhorias genuínas e overfitting.</span> <span class="s" data-s="b11-p1-s2">Avaliações em tarefas held-out não são apenas um detalhe metodológico, mas uma necessidade para validar a utilidade real do autoaperfeiçoamento.</span></p><p><span class="s" data-s="b11-p2-s0">O código e os dados estão disponíveis em rsigym.org, permitindo que a comunidade continue a explorar esses limites.</span> <span class="s" data-s="b11-p2-s1">A evolução do harness é um passo concreto em direção a agentes mais autônomos e adaptáveis, mas ainda está longe de ser uma solução universal.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Todos os 7 modelos testados melhoraram em tarefas não vistas após 5 rodadas de revisão de harness.</span></li><li><span class="s" data-s="k1">Claude Opus 5 obteve o maior ganho (+8,33 pp), generalizando bem entre domínios.</span></li><li><span class="s" data-s="k2">GPT-5.5 sofreu perda de desempenho em tarefas de Science, mostrando que ganhos em treino não garantem generalização.</span></li><li><span class="s" data-s="k3">A evolução do harness é mais barata que o fine-tuning, mas os ganhos são sensíveis ao domínio e à arquitetura.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.41450" rel="noopener">RSIBench: Can AI Agents Improve Their Own Harnesses?</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.41450" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

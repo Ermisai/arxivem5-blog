@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Positivos Ocultos: Por que benchmarks de código subestimam a qualidade dos modelos — arXiv em 5</title>
+<meta name="description" content="Um estudo revela que benchmarks de recuperação de código ignoram implementações válidas, distorcendo a avaliação. Os autores propõem um protocolo unificado com LLMs e um novo dataset de 193M pares.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Positivos Ocultos: Por que benchmarks de código subestimam a qualidade dos modelos">
+<meta property="og:description" content="Um estudo revela que benchmarks de recuperação de código ignoram implementações válidas, distorcendo a avaliação. Os autores propõem um protocolo unificado com LLMs e um novo dataset de 193M pares.">
+<meta property="og:image" content="../../assets/papers/2612.33656/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.33656" rel="noopener">arXiv:2612.33656</a>
+    </div>
+    <h1><span class="s" data-s="t">Positivos Ocultos: Por que benchmarks de código subestimam a qualidade dos modelos</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um estudo revela que benchmarks de recuperação de código ignoram implementações válidas, distorcendo a avaliação.</span> <span class="s" data-s="d-s1">Os autores propõem um protocolo unificado com LLMs e um novo dataset de 193M pares.</span></p>
+    <p class="byline">
+      <span>Ivanova et al.</span>
+      <span>8 min de leitura</span>
+<span>20/12/2026</span>    </p>
+    <div class="listen" data-article="2612.33656" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=axTfrYQui1o" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Problema Invisível nos Benchmarks de Código</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A recuperação de código baseada em texto é um pilar fundamental para sistemas modernos de inteligência de software.</span> <span class="s" data-s="b0-p0-s1">Modelos de embedding que alinham linguagem natural com código-fonte permitem busca semântica, navegação em repositórios e geração aumentada por recuperação (RAG).</span> <span class="s" data-s="b0-p0-s2">No entanto, o progresso nesta área está sendo travado por um problema sistêmico e frequentemente ignorado: a inconsistência e a incompletude dos benchmarks de avaliação.</span></p><p><span class="s" data-s="b0-p1-s0">A maioria dos benchmarks atuais assume que, para uma dada consulta de texto, apenas um snippet de código específico é o &#39;positivo&#39; correto.</span> <span class="s" data-s="b0-p1-s1">Qualquer outra implementação funcional que atenda à intenção da consulta é marcada erroneamente como &#39;negativa&#39;.</span> <span class="s" data-s="b0-p1-s2">Isso cria um ruído semântico massivo.</span> <span class="s" data-s="b0-p1-s3">Se um modelo recupera uma solução alternativa, mas correta, ele é penalizado.</span> <span class="s" data-s="b0-p1-s4">Isso torna a comparação entre modelos instável e deprime artificialmente as métricas de desempenho.</span></p><p><span class="s" data-s="b0-p2-s0">Neste artigo, exploramos o paper &#39;Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality&#39;, de Maria Ivanova, Vitaly Kadulin e Dmitrii Babaev, das afiliadas YSDA/Applied AI Institute e GigaCode Research Center.</span> <span class="s" data-s="b0-p2-s1">Eles demonstram que até 92,6% dos candidatos considerados relevantes por um modelo de linguagem (GPT-5.4) não estão presentes nos rótulos originais dos benchmarks.</span> <span class="s" data-s="b0-p2-s2">Esta discrepância não é um erro do modelo, mas uma falha na metodologia de avaliação.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.33656/table1.webp" alt="A tabela mostra que uma parcela massiva dos pares considerados relevantes pelo GPT-5.4 não estava nos rótulos originais dos benchmarks, evidenciando os &#39;positivos ocultos&#39;." loading="lazy">
+          <figcaption>
+            A tabela mostra que uma parcela massiva dos pares considerados relevantes pelo GPT-5.4 não estava nos rótulos originais dos benchmarks, evidenciando os &#39;positivos ocultos&#39;.
+            <span class="source">Tabela 1 do paper · Ivanova et al., arXiv:2612.33656</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Por que os Rótulos Atuais Falham</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Para entender a magnitude do problema, os autores realizaram uma auditoria em seis benchmarks populares de recuperação de código: CoSQA, CoSQA+, CSN-Orig, CSN-Adv, CSN-Query e RepoQA.</span> <span class="s" data-s="b2-p0-s1">Eles amostraram 11.861 pares de consulta-código e usaram o GPT-5.4 para julgar a relevância semântica desses pares.</span> <span class="s" data-s="b2-p0-s2">O resultado foi chocante: entre 58,9% e 92,6% dos candidatos marcados como relevantes pelo GPT não eram considerados positivos nos rótulos ground-truth originais.</span></p><p><span class="s" data-s="b2-p1-s0">Isso significa que os benchmarks estão treinando e avaliando modelos em uma definição de relevância artificialmente restrita.</span> <span class="s" data-s="b2-p1-s1">Se você treinar um modelo para prever apenas aquele único snippet listado, ele aprenderá a ignorar outras implementações perfeitamente válidas.</span> <span class="s" data-s="b2-p1-s2">Isso não reflete o uso real, onde desenvolvedores buscam qualquer solução que resolva o problema descrito, não necessariamente a &#39;resposta oficial&#39; de um exercício acadêmico.</span></p><p><span class="s" data-s="b2-p2-s0">Além disso, a construção de dados de treinamento também é problemática.</span> <span class="s" data-s="b2-p2-s1">A maioria dos modelos existentes usa heurísticas simples, como emparelhar docstrings de funções com o código da função.</span> <span class="s" data-s="b2-p2-s2">No entanto, docstrings podem estar desatualizadas, ser genéricas ou descrever funcionalidades diferentes.</span> <span class="s" data-s="b2-p2-s3">O paper mostra que uma grande fração desses pares heurísticos falha em testes básicos de relevância semântica, introduzindo ruído que limita a qualidade final do embedding.</span></p>        <h2><span class="s" data-s="b3-h">Solução 1: Avaliação Unificada com LLM-Judge</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Para corrigir a inconsistência na avaliação, os autores propõem um protocolo unificado baseado em &#39;LLM-as-a-judge&#39;.</span> <span class="s" data-s="b3-p0-s1">Em vez de confiar nos rótulos heterogêneos e incompletos de cada benchmark, eles usam um único modelo de linguagem instruído forte, o Claude-Opus-4.6, para reanotar os resultados de recuperação.</span></p><p><span class="s" data-s="b3-p1-s0">O processo é o seguinte: para cada consulta de teste, o modelo avaliado recupera os top-10 snippets de código candidatos.</span> <span class="s" data-s="b3-p1-s1">Esses 10 pares (consulta, código) são passados para o Claude-Opus-4.6, que avalia a relevância semântica usando um prompt fixo e consistente.</span> <span class="s" data-s="b3-p1-s2">O LLM gera rótulos binários de relevância para cada candidato.</span> <span class="s" data-s="b3-p1-s3">Isso permite calcular métricas como MRR@10 (Mean Reciprocal Rank) sob uma definição compartilhada de relevância, eliminando o viés de anotação humana fragmentada.</span></p><p><span class="s" data-s="b3-p2-s0">É crucial notar que o LLM usado para julgar os benchmarks (Claude-Opus-4.6) é diferente do LLM usado para construir o dataset de treinamento (Qwen3-32B).</span> <span class="s" data-s="b3-p2-s1">Essa separação evita que o modelo seja otimizado para uma função de rotulação autorreferencial, garantindo que a avaliação meça a relevância semântica geral e não apenas a capacidade de imitar o juiz.</span></p>        <h2><span class="s" data-s="b4-h">Solução 2: O Dataset MegaCode</span></h2>
+<p><span class="s" data-s="b4-p0-s0">A correção na avaliação foi acompanhada por uma inovação no treinamento.</span> <span class="s" data-s="b4-p0-s1">Os autores introduzem o MegaCode, o maior dataset semanticamente curado para busca de código até o momento.</span> <span class="s" data-s="b4-p0-s2">Ele contém 193 milhões de pares positivos (texto, código), aproximadamente uma ordem de magnitude maior que corpus curados anteriores.</span></p><p><span class="s" data-s="b4-p1-s0">Como foi construído?</span> <span class="s" data-s="b4-p1-s1">O pipeline não usa apenas heurísticas.</span> <span class="s" data-s="b4-p1-s2">Primeiro, um embedder temporário pré-treinado recupera candidatos para amostras de comentários.</span> <span class="s" data-s="b4-p1-s3">Em seguida, um LLM maior (Qwen3-32B) atua como juiz para anotar 100.000 exemplos iniciais.</span> <span class="s" data-s="b4-p1-s4">Esses dados são usados para treinar um reranker menor (Qwen2.5-Coder-1.5B).</span> <span class="s" data-s="b4-p1-s5">Este reranker é então aplicado em larga escala para filtrar pares heurísticos, mantendo apenas aqueles com alta relevância semântica.</span></p><p><span class="s" data-s="b4-p2-s0">O dataset final inclui 192,9 milhões de pares para pré-treinamento e um conjunto focado de ajuste fino (fine-tuning) com 680.000 consultas.</span> <span class="s" data-s="b4-p2-s1">Cada consulta no conjunto de fine-tuning possui pelo menos um positivo e pelo menos um &#39;hard negative&#39; (negativo difícil) minado pelo reranker.</span> <span class="s" data-s="b4-p2-s2">Hard negatives são exemplos que parecem relevantes superficialmente, mas não atendem à intenção exata, forçando o modelo a aprender fronteiras de decisão mais nítidas.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.33656/figure1.webp" alt="Diagrama do pipeline MegaCode: treinamento de um reranker com LLM, pré-treinamento em 193M pares filtrados semanticamente e ajuste fino com hard negatives." loading="lazy">
+          <figcaption>
+            Diagrama do pipeline MegaCode: treinamento de um reranker com LLM, pré-treinamento em 193M pares filtrados semanticamente e ajuste fino com hard negatives.
+            <span class="source">Figura 1 do paper · Ivanova et al., arXiv:2612.33656</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b6-h">Treinamento e Escalas de Modelos</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Com o dataset MegaCode em mãos, os autores treinaram uma família de modelos de embedding de quatro escalas de tamanho: 0.5B, 1.5B, 3B e 7B parâmetros.</span> <span class="s" data-s="b6-p0-s1">Eles utilizaram aprendizado por contraste (contrastive learning), um objetivo que empurra embeddings de pares relevantes para perto no espaço vetorial e afasta pares irrelevantes.</span></p><p><span class="s" data-s="b6-p1-s0">O pré-treinamento ocorre em todo o conjunto de 193M pares filtrados.</span> <span class="s" data-s="b6-p1-s1">Em seguida, o ajuste fino é realizado no conjunto menor de 680k consultas, utilizando os hard negatives gerados pelo reranker.</span> <span class="s" data-s="b6-p1-s2">A hipótese é que, embora o pré-treinamento em massa forneça uma base semântica robusta, é o ajuste fino com exemplos difíceis que refina a capacidade do modelo de distinguir nuances sutis entre consultas ambíguas e implementações próximas.</span></p><p><span class="s" data-s="b6-p2-s0">Os modelos resultantes são chamados de MegaCode-emb-[size]-pt (após pré-treinamento) e MegaCode-emb-[size]-ft (após ajuste fino).</span> <span class="s" data-s="b6-p2-s1">A disponibilidade pública do dataset e dos checkpoints no Hugging Face permite que a comunidade valide e construa sobre esses resultados.</span></p>        <h2><span class="s" data-s="b7-h">Resultados: Qualidade vs. Tamanho</span></h2>
+<p><span class="s" data-s="b7-p0-s0">A avaliação foi realizada nos seis benchmarks mencionados, mas agora sob o protocolo unificado do LLM-judge.</span> <span class="s" data-s="b7-p0-s1">Os resultados mostram que a qualidade dos dados supera a quantidade bruta de parâmetros em muitos casos.</span> <span class="s" data-s="b7-p0-s2">O modelo MegaCode-emb-0.5B-ft (ajustado fino de 0.5B parâmetros) alcançou um MRR@10 médio superior ao dos embeddings de código abertos avaliados com até 8B de parâmetros.</span></p><p><span class="s" data-s="b7-p1-s0">Isso é significativo.</span> <span class="s" data-s="b7-p1-s1">Modelos maiores geralmente capturam melhor a linguagem, mas o paper demonstra que um modelo pequeno, treinado com dados de alta qualidade e avaliado corretamente, pode superar modelos muito maiores treinados com dados ruidosos e avaliados com viés.</span> <span class="s" data-s="b7-p1-s2">O modelo de 7B parâmetros, por sua vez, superou a melhor linha de base em 4.6 pontos em MRR@10.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.33656/table6.webp" alt="O modelo MegaCode de 0,5B supera embeddings de até 8B em média sob a nova avaliação unificada, provando que dados valem mais que parâmetros brutos." loading="lazy">
+          <figcaption>
+            O modelo MegaCode de 0,5B supera embeddings de até 8B em média sob a nova avaliação unificada, provando que dados valem mais que parâmetros brutos.
+            <span class="source">Tabela 6 do paper · Ivanova et al., arXiv:2612.33656</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b9-h">Ablações: O Que Realmente Importa</span></h2>
+<p><span class="s" data-s="b9-p0-s0">Os autores realizaram experimentos de ablação para isolar o impacto de cada componente.</span> <span class="s" data-s="b9-p0-s1">Eles compararam o desempenho de modelos treinados com pares heurísticos não filtrados versus pares semanticamente filtrados do MegaCode.</span> <span class="s" data-s="b9-p0-s2">A filtragem semântica melhorou o MRR@10 médio em 1.7 pontos (de 83.78 para 85.51).</span> <span class="s" data-s="b9-p0-s3">Isso confirma que aumentar a quantidade de dados heurísticos sem filtragem não é suficiente e pode até prejudicar o modelo.</span></p><p><span class="s" data-s="b9-p1-s0">O impacto do ajuste fino com hard negatives foi ainda mais pronunciado.</span> <span class="s" data-s="b9-p1-s1">Adicionar essa etapa melhorou o MRR@10 em mais 2.5 pontos (de 85.51 para 88.05).</span> <span class="s" data-s="b9-p1-s2">Curiosamente, o ganho de escalar o modelo ajustado fino de 0.5B para 7B foi de apenas 2.3 pontos (de 88.2 para 90.5).</span> <span class="s" data-s="b9-p1-s3">Ou seja, a engenharia de dados (filtragem e hard negatives) contribuiu tanto ou mais do que dobrar ou triplicar o tamanho do modelo.</span></p><p><span class="s" data-s="b9-p2-s0">Esses resultados sugerem que a fronteira de decisão dos modelos não é suficientemente nítida apenas com pré-treinamento.</span> <span class="s" data-s="b9-p2-s1">É necessário expor o modelo a exemplos onde a distinção é sutil para que ele aprenda a ser preciso em cenários reais.</span></p>        <h2><span class="s" data-s="b10-h">Limitações e Gap de Realismo</span></h2>
+<p><span class="s" data-s="b10-p0-s0">Apesar dos avanços, o paper destaca lacunas importantes.</span> <span class="s" data-s="b10-p0-s1">Existe uma diferença clara de dificuldade entre famílias de benchmarks.</span> <span class="s" data-s="b10-p0-s2">Conjuntos de dados com consultas escritas naturalmente por usuários (como CoSQA e CSN-Query) são substancialmente mais difíceis do que benchmarks derivados de docstrings (CSN-Orig, CSN-Adv) ou consultas sintéticas de repositórios (RepoQA).</span></p><p><span class="s" data-s="b10-p1-s0">Enquanto o desempenho em benchmarks baseados em docstrings frequentemente excede 0.90 de MRR, os benchmarks com consultas de usuários apresentam pontuações mais baixas e muito espaço para melhoria.</span> <span class="s" data-s="b10-p1-s1">Isso reflete a ambiguidade, paráfrases e intenções mal especificadas que desenvolvedores reais usam.</span> <span class="s" data-s="b10-p1-s2">Progresso medido apenas em benchmarks de docstrings pode superestimar a prontidão para o mundo real.</span></p><p><span class="s" data-s="b10-p2-s0">Além disso, a avaliação unificada proposta é truncada nos top-10.</span> <span class="s" data-s="b10-p2-s1">Embora isso seja suficiente para calcular MRR@10 e nDCG@10 com precisão, documentos relevantes podem ocorrer abaixo do décimo lugar e não são cobertos pelos julgamentos.</span> <span class="s" data-s="b10-p2-s2">Isso pode levar a uma subestimação residual da capacidade do modelo de encontrar soluções válidas que não estão no topo imediato da lista.</span></p><p><span class="s" data-s="b10-p3-s0">Outra limitação é a dependência do LLM judge.</span> <span class="s" data-s="b10-p3-s1">Embora o uso de um LLM forte como Claude-Opus-4.6 reduza o viés humano, a avaliação ainda é conduzida por um modelo.</span> <span class="s" data-s="b10-p3-s2">Se o LLM judge tiver vieses sistemáticos ou falhas em entender contextos de código muito específicos, a avaliação pode ainda não ser perfeita.</span> <span class="s" data-s="b10-p3-s3">No entanto, a consistência do protocolo mitiga a comparação injusta entre modelos.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b11-t">O Custo da Curadoria Semântica</span></h3>
+          <p><span class="s" data-s="b11-c-s0">A construção do MegaCode exige o uso de LLMs grandes (Qwen3-32B) para rotular dados e rerankers para filtragem.</span> <span class="s" data-s="b11-c-s1">Isso implica um custo computacional significativo na fase de preparação de dados.</span> <span class="s" data-s="b11-c-s2">No entanto, o paper argumenta que esse custo é compensado pela eficiência de treinamento de modelos menores e pela robustez superior, reduzindo a necessidade de escalar parâmetros infinitamente.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b12-h">Conclusão e Lições para a Indústria</span></h2>
+<p><span class="s" data-s="b12-p0-s0">O paper &#39;Hidden Positives&#39; oferece uma correção necessária ao campo de representação de código.</span> <span class="s" data-s="b12-p0-s1">Ele demonstra que a falta de progresso incremental recente não é apenas uma questão de capacidade do modelo, mas de ruído nos dados e falhas na avaliação.</span></p><p><span class="s" data-s="b12-p1-s0">Para cientistas de dados e engenheiros de ML, a lição principal é clara: a qualidade da curadoria de dados é um alavanca crítica.</span> <span class="s" data-s="b12-p1-s1">Filtragem semântica e construção de hard negatives são tão importantes quanto o aumento de parâmetros.</span> <span class="s" data-s="b12-p1-s2">Além disso, a avaliação deve ser consistente.</span> <span class="s" data-s="b12-p1-s3">Comparar modelos em benchmarks com rótulos incompletos é como comparar corredores em pistas de comprimentos diferentes.</span></p><p><span class="s" data-s="b12-p2-s0">O protocolo unificado proposto pelos autores da YSDA e GigaCode Research Center estabelece um novo padrão para avaliação justa.</span> <span class="s" data-s="b12-p2-s1">Ao reanotar benchmarks com um LLM-judge consistente, os pesquisadores podem finalmente medir ganhos reais de qualidade semântica, em vez de apenas otimizar para definições artificiais de relevância.</span></p><p><span class="s" data-s="b12-p3-s0">O lançamento do MegaCode e dos modelos associados abre uma nova via para o desenvolvimento de sistemas de código mais robustos.</span> <span class="s" data-s="b12-p3-s1">A mensagem é que, para ir além dos limites atuais, precisamos olhar mais de perto o que consideramos &#39;correto&#39; e investir em dados semanticamente ricos, não apenas em volume.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Benchmarks existentes tratam implementações alternativas válidas como negativas, subestimando a capacidade real dos modelos.</span></li><li><span class="s" data-s="k1">Os autores criam o MegaCode, um dataset de 193M pares filtrados semanticamente, 10x maior que corpus anteriores.</span></li><li><span class="s" data-s="k2">Um modelo de 0.5B treinado com este método supera embeddings de até 8B sob avaliação unificada.</span></li><li><span class="s" data-s="k3">A construção de hard negatives e o filtro semântico contribuem mais para o ganho do que apenas escalar parâmetros.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.33656" rel="noopener">Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.33656" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

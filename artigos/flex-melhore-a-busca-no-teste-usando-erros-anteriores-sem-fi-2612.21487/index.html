@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEx: Melhore a busca no teste usando erros anteriores sem fine-tuning — arXiv em 5</title>
+<meta name="description" content="O paper apresenta Failure Logit Extrapolation (FLEx), um método de decodificação contrastiva que combina amostragem independente e revisão sequencial para melhorar a precisão de LLMs em raciocínio, explorando o que acontece quando o modelo falha.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FLEx: Melhore a busca no teste usando erros anteriores sem fine-tuning">
+<meta property="og:description" content="O paper apresenta Failure Logit Extrapolation (FLEx), um método de decodificação contrastiva que combina amostragem independente e revisão sequencial para melhorar a precisão de LLMs em raciocínio, explorando o que acontece quando o modelo falha.">
+<meta property="og:image" content="../../assets/papers/2612.21487/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.21487" rel="noopener">arXiv:2612.21487</a>
+    </div>
+    <h1><span class="s" data-s="t">FLEx: Melhore a busca no teste usando erros anteriores sem fine-tuning</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper apresenta Failure Logit Extrapolation (FLEx), um método de decodificação contrastiva que combina amostragem independente e revisão sequencial para melhorar a precisão de LLMs em raciocínio, explorando o que acontece quando o modelo falha.</span></p>
+    <p class="byline">
+      <span>Wang et al.</span>
+      <span>6 min de leitura</span>
+<span>14/12/2026</span>    </p>
+    <div class="listen" data-article="2612.21487" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=N5fSjO-GUL0" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O dilema da exploração vs. exploração no Test-Time Scaling</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Os Large Language Models (LLMs) estão cada vez mais sendo aplicados a problemas intensivos em raciocínio, como matemática, programação e otimização.</span> <span class="s" data-s="b0-p0-s1">Nesse cenário, o Test-Time Scaling (TTS) tornou-se central.</span> <span class="s" data-s="b0-p0-s2">TTS refere-se a métodos que melhoram a precisão durante a inferência, seja para avaliação ou para gerar trajetórias de treinamento em pipelines de pós-treinamento, como reinforcement learning (RL) ou rejection sampling.</span></p><p><span class="s" data-s="b0-p1-s0">Para gerar essas trajetórias, os métodos de TTS geralmente se decompõem em dois primitivos fundamentais: a amostragem independente e a amostragem sequencial.</span> <span class="s" data-s="b0-p1-s1">A amostragem independente, frequentemente medida como pass@k, gera múltiplas soluções paralelas a partir do contexto original do problema.</span> <span class="s" data-s="b0-p1-s2">A amostragem sequencial, ou rev@k, gera cada nova tentativa condicionada às tentativas anteriores e seus feedbacks.</span></p><p><span class="s" data-s="b0-p2-s0">Trabalhos recentes notaram que a amostragem independente frequentemente supera a sequencial.</span> <span class="s" data-s="b0-p2-s1">Isso ocorre porque a revisão sequencial ingênua pode enviesar as gerações subsequentes para erros similares, reduzir a exploração do espaço de soluções e reforçar comportamentos falhos já identificados.</span> <span class="s" data-s="b0-p2-s2">No entanto, observar apenas essa superioridade ignora uma tensão fundamental entre os dois primitivos.</span></p>        <h2><span class="s" data-s="b1-h">Forças competitivas e a proposta de FLEx</span></h2>
+<p><span class="s" data-s="b1-p0-s0">A amostragem independente explora um espaço de soluções mais diverso, mas não consegue aprender com falhas anteriores.</span> <span class="s" data-s="b1-p0-s1">Por outro lado, a revisão sequencial tem acesso a essas falhas, o que poderia ser útil, mas frequentemente fica presa em modos de raciocínio falhos e perde diversidade.</span> <span class="s" data-s="b1-p0-s2">A pergunta central deste paper é: é possível aprender com a experiência falha sem ficar preso a ela?</span></p><p><span class="s" data-s="b1-p1-s0">Os autores propõem o Failure Logit Extrapolation (FLEx), um algoritmo de decodificação contrastiva simples e training-free.</span> <span class="s" data-s="b1-p1-s1">Em vez de escolher entre amostrar independentemente ou revisar sequencialmente, o FLEx combina as previsões de ambos os métodos.</span> <span class="s" data-s="b1-p1-s2">A ideia é usar a diferença entre os logitos gerados independentemente e sequencialmente para extrapolar uma nova direção de geração.</span></p><p><span class="s" data-s="b1-p2-s0">O FLEx funciona executando o mesmo modelo em dois contextos distintos.</span> <span class="s" data-s="b1-p2-s1">O primeiro é um contexto limpo, contendo apenas o enunciado do problema, semelhante à amostragem independente.</span> <span class="s" data-s="b1-p2-s2">O segundo é um contexto condicionado a falhas, contendo o problema mais as tentativas anteriores e seus feedbacks, semelhante à revisão sequencial.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.21487/figure1.webp" alt="Diagrama do FLEx: o modelo é executado em dois contextos (limpo e com falhas) e os logitos são extrapolados para gerar novas tentativas." loading="lazy">
+          <figcaption>
+            Diagrama do FLEx: o modelo é executado em dois contextos (limpo e com falhas) e os logitos são extrapolados para gerar novas tentativas.
+            <span class="source">Figura 1 do paper · Wang et al., arXiv:2612.21487</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b3-h">O mecanismo técnico: Extrapolção de Logitos</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Em cada passo de decodificação, o FLEx compara os logitos (as pontuações brutas antes da softmax) produzidos pelos dois contextos.</span> <span class="s" data-s="b3-p0-s1">Se chamarmos de z_c os logitos do contexto limpo e z_f os logitos do contexto de falhas, o FLEx calcula uma nova distribuição de probabilidade baseada na extrapolação da diferença entre eles.</span></p><p><span class="s" data-s="b3-p1-s0">A fórmula geral pode ser vista como z_c + λ(z_c - z_f).</span> <span class="s" data-s="b3-p1-s1">O termo (z_c - z_f) representa o desvio preditivo induzido pelas falhas.</span> <span class="s" data-s="b3-p1-s2">Ao subtrair esse desvio dos logitos limpos, o FLEx efetivamente empurra a geração para longe dos erros que o modelo cometeu quando condicionado às suas próprias falhas.</span> <span class="s" data-s="b3-p1-s3">Isso permite que o modelo &#39;corrija&#39; o viés introduzido pela revisão sequencial, mantendo a plausibilidade do contexto limpo.</span></p><p><span class="s" data-s="b3-p2-s0">Diferente de outros métodos de decodificação contrastiva que comparam diferentes modelos, diferentes camadas ou previsões condicionais e incondicionais, o FLEx constrói seu contraste a partir da própria história de busca do modelo.</span> <span class="s" data-s="b3-p2-s1">Isso elimina a necessidade de modelos auxiliares ou treinos adicionais, tornando-o plug-and-play em pipelines existentes.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b4-t">Por que extrapolar e não interpolar?</span></h3>
+          <p><span class="s" data-s="b4-c-s0">Os autores testaram se uma interpolação simples (média dos logitos) funcionaria.</span> <span class="s" data-s="b4-c-s1">Os resultados mostraram que a extrapolação é crucial.</span> <span class="s" data-s="b4-c-s2">Interpolar tende a manter o modelo perto da média das duas estratégias, o que pode não ser suficiente para escapar de mínimos locais de raciocínio.</span> <span class="s" data-s="b4-c-s3">A extrapolação, ao empurrar ativamente contra o viés da falha, força o modelo a explorar regiões do espaço de latente que seriam ignoradas.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b5-h">Avaliação experimental e resultados</span></h2>
+<p><span class="s" data-s="b5-p0-s0">O paper avalia o FLEx em seis benchmarks de matemática, programação e follow de instruções.</span> <span class="s" data-s="b5-p0-s1">Os modelos testados incluem a família Qwen3 (de 4B a 235B parâmetros, incluindo versões MoE), Granite 3.3 e Ministral 3.</span> <span class="s" data-s="b5-p0-s2">O foco principal é comparar o FLEx contra a amostragem independente (pass@k) e a revisão sequencial (rev@k).</span></p><p><span class="s" data-s="b5-p1-s0">Os resultados mostram que o FLEx supera ambos os métodos base em todas as escalas de modelo e famílias avaliadas.</span> <span class="s" data-s="b5-p1-s1">Em média, across six benchmarks, o FLEx melhora o solve@8 em 3.3 pontos percentuais (pp) em relação à amostragem independente e em 11.5pp em relação à revisão sequencial.</span> <span class="s" data-s="b5-p1-s2">Essa vantagem é consistente, indicando que o mecanismo de contraste é robusto.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.21487/figure2.webp" alt="Taxa cumulativa de solução para diferentes métodos. O FLEx (azul) supera consistently pass@k (verde) e rev@k (vermelho) em todos os tamanhos de modelo." loading="lazy">
+          <figcaption>
+            Taxa cumulativa de solução para diferentes métodos. O FLEx (azul) supera consistently pass@k (verde) e rev@k (vermelho) em todos os tamanhos de modelo.
+            <span class="source">Figura 2 do paper · Wang et al., arXiv:2612.21487</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">Diversidade de soluções</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Um aspecto crítico do TTS é a diversidade das soluções geradas.</span> <span class="s" data-s="b7-p0-s1">Se o modelo gera muitas soluções similares, mesmo que corretas, o custo computacional pode não valer a pena.</span> <span class="s" data-s="b7-p0-s2">O FLEx demonstrou aumentar a diversidade das respostas.</span> <span class="s" data-s="b7-p0-s3">Em benchmarks de matemática, a fração de respostas únicas aumentou em 5.9pp em relação à amostragem independente.</span></p><p><span class="s" data-s="b7-p1-s0">Esse ganho de diversidade é ainda mais pronunciado em problemas que todos os três métodos (independente, sequencial e FLEx) falham em resolver.</span> <span class="s" data-s="b7-p1-s1">Nesses casos difíceis, o FLEx ainda consegue gerar respostas mais distintas, sugerindo que o contraste de logitos ajuda a escapar de padrões de raciocínio rígidos que prendem os outros métodos.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.21487/figure3.webp" alt="Diversidade de respostas. O FLEx gera mais respostas únicas do que pass@k e rev@k, especialmente em problemas onde todos falham." loading="lazy">
+          <figcaption>
+            Diversidade de respostas. O FLEx gera mais respostas únicas do que pass@k e rev@k, especialmente em problemas onde todos falham.
+            <span class="source">Figura 3 do paper · Wang et al., arXiv:2612.21487</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b9-h">Ablação: O valor de manter falhas no contexto</span></h2>
+<p><span class="s" data-s="b9-p0-s0">Os autores investigaram como o número de tentativas falhas retidas no contexto de falhas afeta o desempenho.</span> <span class="s" data-s="b9-p0-s1">Encontraram uma relação positiva direta: quanto mais falhas anteriores são mantidas no contexto condicionado, melhor o desempenho do FLEx.</span> <span class="s" data-s="b9-p0-s2">Isso contradiz a intuição de que muitos erros podem saturar o contexto ou introduzir ruído excessivo.</span></p><p><span class="s" data-s="b9-p1-s0">Isso sugere que o modelo consegue aprender padrões mais complexos de erro quando exposto a uma história de falhas mais rica.</span> <span class="s" data-s="b9-p1-s1">O FLEx utiliza essa história para refinar o vetor de direção (z_c - z_f), tornando a extrapolação mais precisa a cada nova tentativa.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.21487/figure4.webp" alt="Escalonamento do número de falhas. O desempenho do FLEx melhora continuamente à medida que mais falhas anteriores são retidas no contexto." loading="lazy">
+          <figcaption>
+            Escalonamento do número de falhas. O desempenho do FLEx melhora continuamente à medida que mais falhas anteriores são retidas no contexto.
+            <span class="source">Figura 4 do paper · Wang et al., arXiv:2612.21487</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b11-h">Impacto no pós-treinamento</span></h2>
+<p><span class="s" data-s="b11-p0-s0">Além da melhoria direta na inferência, o paper explora o uso do FLEx para gerar dados de treinamento.</span> <span class="s" data-s="b11-p0-s1">Trajetórias coletadas usando FLEx para rejection sampling resultaram em maior precisão downstream em modelos treinados, comparado a trajetórias coletadas apenas com amostragem independente.</span></p><p><span class="s" data-s="b11-p1-s0">Isso indica que o FLEx não é apenas uma técnica de otimização de inferência, mas também uma ferramenta valiosa para gerar dados de alta qualidade para o treinamento de modelos futuros.</span> <span class="s" data-s="b11-p1-s1">A capacidade de gerar soluções mais diversas e corretas aumenta a riqueza do dataset de treinamento.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b12-t">Limitações e escopo</span></h3>
+          <p><span class="s" data-s="b12-c-s0">O paper foca em modelos de até 235B parâmetros e benchmarks específicos.</span> <span class="s" data-s="b12-c-s1">A eficácia do FLEx em modelos de fronteira ainda maiores ou em domínios não programaticamente verificáveis (como geração criativa de texto) não é testada.</span> <span class="s" data-s="b12-c-s2">Além disso, o método depende da qualidade do feedback fornecido; feedbacks imprecisos podem levar a extrapolações enganosas.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b13-h">Conclusão e trabalhos futuros</span></h2>
+<p><span class="s" data-s="b13-p0-s0">O Failure Logit Extrapolation (FLEx) apresenta uma maneira simples e eficaz de combinar as forças da amostragem independente e da revisão sequencial.</span> <span class="s" data-s="b13-p0-s1">Ao usar o contraste entre previsões limpas e falhas, o modelo pode aprender com seus erros sem ficar preso a eles.</span></p><p><span class="s" data-s="b13-p1-s0">Os resultados consistentes across multiple model scales e domains validam a abordagem.</span> <span class="s" data-s="b13-p1-s1">Trabalhos futuros podem explorar o uso do FLEx em rollout generation para reinforcement learning, benchmarking em modelos de fronteira e a otimização do mecanismo de contraste para maior eficiência computacional.</span> <span class="s" data-s="b13-p1-s2">O paper abre caminho para uma nova forma de pensar sobre como utilizar o &#39;fracasso&#39; como um sinal de aprendizado ativo durante a inferência.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">FLEx compara logitos de um contexto limpo com um contexto de falhas para guiar a geração, evitando viés de erro.</span></li><li><span class="s" data-s="k1">O método é training-free e funciona em modelos de 4B a 235B, superando pass@k e rev@k.</span></li><li><span class="s" data-s="k2">Manter mais tentativas falhas no contexto melhora continuamente o desempenho do FLEx.</span></li><li><span class="s" data-s="k3">Trajetórias geradas pelo FLEx melhoram pipelines de pós-treinamento via rejection sampling.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.21487" rel="noopener">Thanks for Failing: Better Test-Time Search from Wrong Attempts</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.21487" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

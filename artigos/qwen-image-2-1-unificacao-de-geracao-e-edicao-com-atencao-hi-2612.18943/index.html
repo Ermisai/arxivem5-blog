@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen-Image-2.1: Unificação de Geração e Edição com Atenção Híbrida — arXiv em 5</title>
+<meta name="description" content="O paper apresenta um modelo open-source que unifica geração de imagens, edição e transparência em uma única arquitetura, utilizando alinhamento de latentes e atenção de granularidade híbrida para acelerar a inferência sem sacrificar a qualidade.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qwen-Image-2.1: Unificação de Geração e Edição com Atenção Híbrida">
+<meta property="og:description" content="O paper apresenta um modelo open-source que unifica geração de imagens, edição e transparência em uma única arquitetura, utilizando alinhamento de latentes e atenção de granularidade híbrida para acelerar a inferência sem sacrificar a qualidade.">
+<meta property="og:image" content="../../assets/papers/2612.18943/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Imagem</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.18943" rel="noopener">arXiv:2612.18943</a>
+    </div>
+    <h1><span class="s" data-s="t">Qwen-Image-2.1: Unificação de Geração e Edição com Atenção Híbrida</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper apresenta um modelo open-source que unifica geração de imagens, edição e transparência em uma única arquitetura, utilizando alinhamento de latentes e atenção de granularidade híbrida para acelerar a inferência sem sacrificar a qualidade.</span></p>
+    <p class="byline">
+      <span>Yin et al.</span>
+      <span>7 min de leitura</span>
+<span>11/12/2026</span>    </p>
+    <div class="listen" data-article="2612.18943" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=HTC3l4eisF8" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Problema da Fragmentação e da Opacidade</span></h2>
+<p><span class="s" data-s="b0-p0-s0">O ecossistema de geração de imagens por IA tem evoluído rapidamente, mas permanece fragmentado.</span> <span class="s" data-s="b0-p0-s1">Modelos open-source atuais frequentemente se destacam em verticais específicas: alguns são excelentes para renderização de texto, outros para retratos, estética ou edição.</span> <span class="s" data-s="b0-p0-s2">No entanto, poucos oferecem uma capacidade verdadeiramente generalista.</span> <span class="s" data-s="b0-p0-s3">Por outro lado, modelos proprietários demonstram capacidades gerais, mas seus pipelines são opacos, muitas vezes baseados em orquestração de múltiplos agentes e ferramentas, o que impede a comunidade de entender a fonte de seu desempenho e dificultando o desenvolvimento iterativo.</span></p><p><span class="s" data-s="b0-p1-s0">Além da opacidade, a eficiência computacional é um gargalo.</span> <span class="s" data-s="b0-p1-s1">Sistemas proprietativos podem levar mais de 120 segundos para gerar uma única imagem, tornando-os inviáveis para cenários criativos interativos que exigem baixa latência.</span> <span class="s" data-s="b0-p1-s2">A comunidade open-source carece de um modelo fundamental que seja geral, rápido e forte.</span> <span class="s" data-s="b0-p1-s3">O Qwen-Image-2.1, desenvolvido pela equipe Qwen, busca preencher essa lacuna, propondo uma arquitetura unificada que combina geração, edição e manipulação de transparência em um único framework.</span></p><p><span class="s" data-s="b0-p2-s0">O modelo não apenas busca unificar funcionalidades, mas também otimizar a inferência.</span> <span class="s" data-s="b0-p2-s1">Através de mecanismos de atenção específicos e técnicas de pós-treinamento decoupled, o Qwen-Image-2.1 alcança liderança em benchmarks open-source, rivalizando com sistemas fechados enquanto mantém a transparência necessária para pesquisa e adaptação.</span> <span class="s" data-s="b0-p2-s2">A seguir, detalhamos como essa unificação é alcançada tecnicamente.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.18943/figure1.webp" alt="Gráfico de radar demonstrando que o Qwen-Image-2.1 lidera o LMArena em geração e edição entre modelos open-source, superando concorrentes em todas as sete categorias avaliadas." loading="lazy">
+          <figcaption>
+            Gráfico de radar demonstrando que o Qwen-Image-2.1 lidera o LMArena em geração e edição entre modelos open-source, superando concorrentes em todas as sete categorias avaliadas.
+            <span class="source">Figura 1 do paper · Yin et al., arXiv:2612.18943</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Unificação via Alinhamento de Latentes RGB e RGBA</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Um dos maiores desafios na unificação de geração de imagens com canais alfa (transparência) é a escassez de dados de treinamento para RGBA e a ausência de reward models específicos para essa modalidade.</span> <span class="s" data-s="b2-p0-s1">Para contornar isso, os autores introduzem um par de VAEs (Variational Autoencoders) alinhados em latente: um para RGB e outro para RGBA.</span> <span class="s" data-s="b2-p0-s2">A chave aqui é que o espaço latente do RGBA é projetado para ser compatível com o do RGB.</span></p><p><span class="s" data-s="b2-p1-s0">Isso permite que um modelo pré-treinado no espaço RGB utilize o decodificador RGBA sem necessidade de re-treinamento completo do encoder.</span> <span class="s" data-s="b2-p1-s1">Essa propriedade de alinhamento habilita uma estratégia de pós-treinamento chamada &#39;Decoupled RGB-RGBA Post-Training&#39;.</span> <span class="s" data-s="b2-p1-s2">Em vez de tentar aprender tudo simultaneamente, o pipeline divide o aprendizado em duas branches distintas que partem de um modelo base RGB compartilhado.</span></p><p><span class="s" data-s="b2-p2-s0">A primeira branch foca em aprendizado por reforço centrado em raster (RL), utilizando rewards existentes para melhorar a qualidade geral da imagem.</span> <span class="s" data-s="b2-p2-s1">A segunda branch realiza treinamento contínuo (continual training) consciente de transparência.</span> <span class="s" data-s="b2-p2-s2">Posteriormente, a distilação on-policy combina as capacidades de ambas em um único modelo final.</span> <span class="s" data-s="b2-p2-s3">Essa abordagem preserva os ganhos de qualidade do RGB sem exigir recompensas específicas para RGBA, que são difíceis de definir.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.18943/figure7.webp" alt="Fluxo de treinamento: um modelo base RGB compartilhado inicializa duas branches (RL para raster e treinamento contínuo para transparência), que são unificadas via distilação on-policy." loading="lazy">
+          <figcaption>
+            Fluxo de treinamento: um modelo base RGB compartilhado inicializa duas branches (RL para raster e treinamento contínuo para transparência), que são unificadas via distilação on-policy.
+            <span class="source">Figura 7 do paper · Yin et al., arXiv:2612.18943</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b4-h">Atenção Híbrida e Reuso de Cache KV</span></h2>
+<p><span class="s" data-s="b4-p0-s0">Para abordar o problema de latência, o Qwen-Image-2.1 propõe uma atenção causal de granularidade híbrida.</span> <span class="s" data-s="b4-p0-s1">Em modelos de difusão padrão, a atenção é computada para todos os tokens a cada passo de denoising, o que é custoso, especialmente quando há múltiplas imagens de referência.</span> <span class="s" data-s="b4-p0-s2">A arquitetura do Qwen trata tokens de texto e tokens de imagem de forma diferente.</span></p><p><span class="s" data-s="b4-p1-s0">Os tokens textuais seguem uma máscara causal em nível de token (token-level), preservando a coerência semântica da instrução.</span> <span class="s" data-s="b4-p1-s1">Já os tokens de imagem utilizam uma máscara causal em nível de chunk (chunk-level).</span> <span class="s" data-s="b4-p1-s2">Essa distinção permite que as características das imagens de entrada e das instruções de edição sejam pré-computadas uma única vez como um cache KV estático.</span> <span class="s" data-s="b4-p1-s3">Esse cache é reutilizado em todos os passos de denoising, eliminando a necessidade de reprocessar o contexto visual repetidamente.</span></p><p><span class="s" data-s="b4-p2-s0">Essa otimização tem um impacto direto na velocidade.</span> <span class="s" data-s="b4-p2-s1">Para geração de imagens de 1024x1024 com oito imagens de referência da mesma resolução, o modelo alcança um speedup de 6.70x em latência de ponta a ponta comparado à baseline de atenção completa.</span> <span class="s" data-s="b4-p2-s2">Isso torna o modelo viável para aplicações interativas, onde a resposta rápida é crítica.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.18943/figure4.webp" alt="Arquitetura do modelo: codificação de prompt e imagens via Qwen3-VL-8B e VAE RGBA, formando uma sequência entrelaçada processada pela atenção híbrida para acelerar a inferência." loading="lazy">
+          <figcaption>
+            Arquitetura do modelo: codificação de prompt e imagens via Qwen3-VL-8B e VAE RGBA, formando uma sequência entrelaçada processada pela atenção híbrida para acelerar a inferência.
+            <span class="source">Figura 4 do paper · Yin et al., arXiv:2612.18943</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b6-h">Detalhes de Treinamento e Dados</span></h2>
+<p><span class="s" data-s="b6-p0-s0">O pré-treinamento do modelo base RGB ocorre em duas etapas.</span> <span class="s" data-s="b6-p0-s1">Inicialmente, treina-se em resoluções de 512 e 1024 por 45K steps, misturando dados de geração e edição na proporção 6:4.</span> <span class="s" data-s="b6-p0-s2">Em seguida, continua-se o treinamento em resoluções mistas (512, 1024 e 2048) por mais 9.7K steps.</span> <span class="s" data-s="b6-p0-s3">O otimizador Adam é utilizado com learning rates decrescentes.</span></p><p><span class="s" data-s="b6-p1-s0">Para o pós-treinamento, a branch de RL é otimizada por apenas 10 steps, amostrando 80 prompts e gerando 48 rollouts por prompt.</span> <span class="s" data-s="b6-p1-s1">A branch de transparência é treinada por 7.8K steps, misturando dados raster e de transparência na proporção 19:1.</span> <span class="s" data-s="b6-p1-s2">A distilação final combina essas capacidades, usando uma amostragem balanceada de prompts para garantir que o modelo estudante herde as habilidades de ambas as branches.</span></p><p><span class="s" data-s="b6-p2-s0">Os dados utilizados incluem conjuntos diversificados de text-to-image, edição única e múltipla, além de datasets específicos para geração e matting de imagens transparentes coletados anteriormente pelo grupo Qwen.</span> <span class="s" data-s="b6-p2-s1">É importante notar que não existem datasets de treinamento para edição de imagens transparentes, o que torna a capacidade do modelo nessa tarefa uma conquista por generalização.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b7-t">Eficiência de Parâmetros</span></h3>
+          <p><span class="s" data-s="b7-c-s0">Apesar de suas capacidades avançadas, o Qwen-Image-2.1 possui apenas 7B parâmetros.</span> <span class="s" data-s="b7-c-s1">Isso o coloca em uma posição competitiva não apenas contra outros modelos open-source, mas também contra sistemas proprietários maiores, demonstrando que a eficiência arquitetural (atenção híbrida e alinhamento de latentes) pode compensar o tamanho do modelo.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b8-h">Resultados e Avaliação</span></h2>
+<p><span class="s" data-s="b8-p0-s0">O Qwen-Image-2.1 alcançou o primeiro lugar entre modelos open-source no LMArena tanto para geração text-to-image quanto para edição de imagem única, superando concorrentes como MOSS-Image-SFT e GLM Image.</span> <span class="s" data-s="b8-p0-s1">No benchmark Qwen-Image-Bench, o modelo obteve uma pontuação geral de 60.28, destacando-se em qualidade, estética, alinhamento e fidelidade realista.</span></p><p><span class="s" data-s="b8-p1-s0">Em comparação com modelos fechados, o Qwen-Image-2.1 superou o GPT Image 1.5 e o Nano Banana 2 em pontuação geral, embora ainda esteja atrás do GPT Image 2.</span> <span class="s" data-s="b8-p1-s1">A diferença de latência, no entanto, é significativa: enquanto o GPT Image 2 leva 123 segundos, o Qwen-Image-2.1 oferece inferência muito mais rápida graças à sua otimização de cache KV.</span></p><p><span class="s" data-s="b8-p2-s0">Na tarefa de edição de imagens transparentes (TransEdit-Bench), o modelo demonstrou forte consistência, mantendo a integridade do canal alfa enquanto seguia instruções complexas de modificação de cores e elementos.</span> <span class="s" data-s="b8-p2-s1">Isso valida a eficácia do treinamento decoupled e do alinhamento de VAEs.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.18943/figure6.webp" alt="Comparação de latência de inferência: o Qwen-Image-2.1 com atenção híbrida e cache KV é significativamente mais rápido que a baseline de atenção completa do Qwen-Image-2.0." loading="lazy">
+          <figcaption>
+            Comparação de latência de inferência: o Qwen-Image-2.1 com atenção híbrida e cache KV é significativamente mais rápido que a baseline de atenção completa do Qwen-Image-2.0.
+            <span class="source">Figura 6 do paper · Yin et al., arXiv:2612.18943</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b10-h">Matting e Ablação</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O modelo também foi avaliado em Referring Image Matting no dataset RefMatte-RW100, alcançando estado da arte em métricas de MSE e MAD.</span> <span class="s" data-s="b10-p0-s1">Isso indica que a capacidade de entender referências textuais para segmentação precisa foi bem integrada à arquitetura.</span></p><p><span class="s" data-s="b10-p1-s0">Estudos de ablação confirmam a importância do alinhamento de VAEs: a substituição do encoder ou decodificador entre RGB e RGBA introduz uma pequena degradação na reconstrução, mas mantém a compatibilidade necessária para o pipeline.</span> <span class="s" data-s="b10-p1-s1">A remoção do cache KV ou o uso de atenção full attention resulta em perda de velocidade sem ganho de qualidade, validando a decisão de design.</span></p><p><span class="s" data-s="b10-p2-s0">Além disso, a ablação do pós-treinamento decoupled mostra que o RL centrado em raster beneficia também as tarefas de transparência, sugerindo que a qualidade visual geral ajuda na precisão do canal alfa.</span></p>        <h2><span class="s" data-s="b11-h">Limitações e Escopo</span></h2>
+<p><span class="s" data-s="b11-p0-s0">Embora o Qwen-Image-2.1 seja um avanço significativo, é honesto reconhecer suas limitações.</span> <span class="s" data-s="b11-p0-s1">O modelo ainda não iguala o desempenho absoluto do GPT Image 2 em métricas de qualidade pura, especialmente em criatividade e realismo extremo.</span> <span class="s" data-s="b11-p0-s2">A geração de imagens transparentes, embora funcional, depende da qualidade do dataset de matting, e a ausência de dados de edição transparente pode limitar a robustez em cenários muito complexos.</span></p><p><span class="s" data-s="b11-p1-s0">Além disso, a otimização de latência via cache KV é mais eficaz quando há imagens de referência estáticas.</span> <span class="s" data-s="b11-p1-s1">Em cenários onde o contexto visual muda dinamicamente a cada passo, o benefício pode ser reduzido.</span> <span class="s" data-s="b11-p1-s2">O modelo também é especializado em tarefas visuais e não possui capacidades multimodais nativas além do processamento de imagem e texto, diferentemente de modelos VL mais amplos.</span></p><p><span class="s" data-s="b11-p2-s0">Apesar disso, a contribuição principal do paper reside na arquitetura unificada e na eficiência.</span> <span class="s" data-s="b11-p2-s1">Ao demonstrar que é possível treinar branches separadas para raster e transparência e unificá-las sem recompensas complexas para RGBA, o paper abre caminho para futuros desenvolvimentos em geração de conteúdo com canais alfa.</span></p>        <h2><span class="s" data-s="b12-h">Conclusão</span></h2>
+<p><span class="s" data-s="b12-p0-s0">O Qwen-Image-2.1 representa um passo sólido para a comunidade open-source, oferecendo um modelo geral, rápido e forte.</span> <span class="s" data-s="b12-p0-s1">Através do alinhamento de latentes RGB/RGBA e da atenção causal híbrida, os autores conseguem unificar tarefas diversas e acelerar a inferência significativamente.</span></p><p><span class="s" data-s="b12-p1-s0">O modelo está disponível open-source, permitindo que pesquisadores e desenvolvedores explorem, fine-tunem e adaptem a arquitetura.</span> <span class="s" data-s="b12-p1-s1">Isso democratiza o acesso a capacidades de geração de imagens de alta qualidade, que antes estavam restritas a ecossistemas fechados e caros.</span> <span class="s" data-s="b12-p1-s2">Para desenvolvedores de aplicações criativas, a baixa latência e a capacidade de edição unificada tornam o Qwen-Image-2.1 uma ferramenta prática e poderosa.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Unificação em um único modelo de text-to-image, edição única/múltipla e geração de imagens com canal alfa (transparência), eliminando a necessidade de múltiplas ferramentas especializadas.</span></li><li><span class="s" data-s="k1">Introdução de VAEs alinhados em latente (RGB e RGBA) que permitem o treinamento decoupled, onde o aprendizado de qualidade raster e de transparência ocorre em branches separados antes da distilação.</span></li><li><span class="s" data-s="k2">Aceleração de inferência de 6.7x via atenção causal de granularidade híbrida, que permite o reuso do cache KV para tokens de imagem, reduzindo drasticamente a latência em tarefas de edição.</span></li><li><span class="s" data-s="k3">Desempenho líder entre modelos open-source no LMArena, fechando a lacuna com sistemas proprietários como GPT Image 2, mantendo um tamanho de modelo compacto de 7B parâmetros.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.18943" rel="noopener">Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.18943" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

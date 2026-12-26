@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FM-Pochi-32B: Abertura Radical e Raciocínio Matemático Nível IMO — arXiv em 5</title>
+<meta name="description" content="Um modelo de 32 bilhões de parâmetros totalmente aberto que atinge nível de medalha no IMO 2026. Analisamos o pipeline de treinamento, busca de provas e a transparência sem precedentes dos dados.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FM-Pochi-32B: Abertura Radical e Raciocínio Matemático Nível IMO">
+<meta property="og:description" content="Um modelo de 32 bilhões de parâmetros totalmente aberto que atinge nível de medalha no IMO 2026. Analisamos o pipeline de treinamento, busca de provas e a transparência sem precedentes dos dados.">
+<meta property="og:image" content="../../assets/papers/2612.17241/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.17241" rel="noopener">arXiv:2612.17241</a>
+    </div>
+    <h1><span class="s" data-s="t">FM-Pochi-32B: Abertura Radical e Raciocínio Matemático Nível IMO</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um modelo de 32 bilhões de parâmetros totalmente aberto que atinge nível de medalha no IMO 2026.</span> <span class="s" data-s="d-s1">Analisamos o pipeline de treinamento, busca de provas e a transparência sem precedentes dos dados.</span></p>
+    <p class="byline">
+      <span>Chen et al.</span>
+      <span>7 min de leitura</span>
+<span>10/12/2026</span>    </p>
+    <div class="listen" data-article="2612.17241" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=8Y5u0ZBnJX0" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Problema da Caixa Preta em Matemática com LLMs</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A comunidade de Inteligência Artificial tem feito avanços significativos na capacidade de modelos de linguagem (LLMs) resolverem problemas matemáticos de alto nível.</span> <span class="s" data-s="b0-p0-s1">Sistemas recentes já alcançaram resultados equivalentes a medalhas nas Olimpíadas Internacionais de Matemática (IMO).</span> <span class="s" data-s="b0-p0-s2">No entanto, a maioria desses sistemas opera como caixas pretas.</span> <span class="s" data-s="b0-p0-s3">Os pesquisadores relatam pontuações impressionantes, mas não compartilham os pesos exatos, os dados de treinamento, o código de inferência ou os checkpoints intermediários.</span></p><p><span class="s" data-s="b0-p1-s0">Essa falta de transparência gera perguntas científicas fundamentais: Qual checkpoint exato produziu o resultado?</span> <span class="s" data-s="b0-p1-s1">Quantos candidatos foram gerados por corrida?</span> <span class="s" data-s="b0-p1-s2">Como eles foram refinados?</span> <span class="s" data-s="b0-p1-s3">Quem julgou as provas finais?</span> <span class="s" data-s="b0-p1-s4">É possível que o aumento de desempenho venha de um modelo base melhor ou apenas de um melhor sistema de busca?</span> <span class="s" data-s="b0-p1-s5">Sem acesso aos detalhes internos, é impossível entender como a competência matemática emerge nos mecanismos do modelo.</span></p><p><span class="s" data-s="b0-p2-s0">Este artigo analisa o paper &#34;FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning&#34;, da Fields Model Initiative.</span> <span class="s" data-s="b0-p2-s1">O trabalho propõe não apenas um novo modelo, mas um novo padrão de rigor científico.</span> <span class="s" data-s="b0-p2-s2">Ao liberar tudo — desde os pesos até os registros de classificação — os autores permitem que a comunidade inspecione e reproduza o processo, focando no &#34;como&#34; e não apenas no &#34;quanto&#34;.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.17241/figure1.webp" alt="Treinamento baseado em papéis: Prover, Verifier, Refiner e Selector são treinados via SFT e distilação on-policy usando o Olmo-3.1-32B-Think como base." loading="lazy">
+          <figcaption>
+            Treinamento baseado em papéis: Prover, Verifier, Refiner e Selector são treinados via SFT e distilação on-policy usando o Olmo-3.1-32B-Think como base.
+            <span class="source">Figura 1 do paper · Chen et al., arXiv:2612.17241</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Arquitetura e Treinamento: Mais do que Pesos Públicos</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O FM-Pochi-32B é construído sobre o Olmo-3.1-32B-Think, um modelo de 32 bilhões de parâmetros.</span> <span class="s" data-s="b2-p0-s1">O que diferencia este trabalho é a extensão da abertura.</span> <span class="s" data-s="b2-p0-s2">Os autores liberam não apenas os pesos finais, mas também os dados de treinamento, o código, os checkpoints intermediários, os rastros de raciocínio e os registros de avaliação.</span> <span class="s" data-s="b2-p0-s3">Isso permite uma auditoria completa da linha de tempo do modelo.</span></p><p><span class="s" data-s="b2-p1-s0">O treinamento segue um pipeline sofisticado que combina três etapas principais.</span> <span class="s" data-s="b2-p1-s1">Primeiro, há o Supervised Fine-Tuning (SFT), onde o modelo é ajustado com pares de entrada-resposta de alta qualidade.</span> <span class="s" data-s="b2-p1-s2">Em seguida, vem a distilação offline, onde o modelo aprende com dados gerados por um modelo professor (DeepSeek-V4-Flash).</span> <span class="s" data-s="b2-p1-s3">Por fim, ocorre a On-Policy Distillation (OPD), uma etapa crítica onde o modelo aprende com suas próprias gerações, refinando seu comportamento.</span></p><p><span class="s" data-s="b2-p2-s0">Uma característica central é o treinamento baseado em papéis (role-aware).</span> <span class="s" data-s="b2-p2-s1">O sistema é treinado para assumir quatro funções distintas durante a inferência: Prover (gerar soluções), Verifier (verificar correção), Refiner (melhorar soluções falhas) e Selector (escolher a melhor entre múltiplas opções).</span> <span class="s" data-s="b2-p2-s2">Essa divisão de tarefas permite que o modelo especialize seus mecanismos internos para cada aspecto do raciocínio matemático, em vez de tentar fazer tudo em uma única passagem.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.17241/figure2.webp" alt="Sistema de busca iterativo: Prover gera soluções, Verifier revisa, Refiner melhora e Selector escolhe. O processo permite parada antecipada para eficiência." loading="lazy">
+          <figcaption>
+            Sistema de busca iterativo: Prover gera soluções, Verifier revisa, Refiner melhora e Selector escolhe. O processo permite parada antecipada para eficiência.
+            <span class="source">Figura 2 do paper · Chen et al., arXiv:2612.17241</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b4-h">O Pipeline de Busca de Provas</span></h2>
+<p><span class="s" data-s="b4-p0-s0">A pontuação no IMO não vem apenas da capacidade de gerar uma resposta correta de uma vez.</span> <span class="s" data-s="b4-p0-s1">Ela depende de um sistema de busca de provas robusto.</span> <span class="s" data-s="b4-p0-s2">O FM-Pochi-32B utiliza um &#34;harness&#34; (arésia de inferência) que opera em rodadas iterativas.</span> <span class="s" data-s="b4-p0-s3">Em cada rodada, o Prover gera N novas soluções.</span> <span class="s" data-s="b4-p0-s4">Cada solução é então analisada pelo Verifier, que produz revisões críticas.</span></p><p><span class="s" data-s="b4-p1-s0">O Refiner usa essas revisões para melhorar as soluções.</span> <span class="s" data-s="b4-p1-s1">Especificamente, a chamada de refinamento utiliza quatro soluções do topo K e até três revisões por solução.</span> <span class="s" data-s="b4-p1-s2">Isso permite que o modelo corrija erros lógicos específicos identificados pelo verificador.</span> <span class="s" data-s="b4-p1-s3">O Selector então avalia as soluções refinadas e escolhe a melhor candidata para a rodada final.</span></p><p><span class="s" data-s="b4-p2-s0">Esse processo de gerar, verificar, refinar e selecionar é crucial para problemas de matemática olímpica, onde um único erro de lógica invalida toda a prova.</span> <span class="s" data-s="b4-p2-s1">O sistema permite parada antecipada nas rodadas 2 a R, economizando recursos computacionais quando uma solução forte é identificada precocemente.</span> <span class="s" data-s="b4-p2-s2">Todos os papéis compartilham o estado do problema, garantindo consistência contextual durante a busca.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b5-t">Transparência Radical: O Corte Temporal</span></h3>
+          <p><span class="s" data-s="b5-c-s0">Para garantir que o modelo não tenha &#34;viciado&#34; no exame IMO 2026, os autores congelaram os pesos e liberaram os dados de treinamento antes do início da prova.</span> <span class="s" data-s="b5-c-s1">Isso estabelece um limite verificável, eliminando a possibilidade de treinamento nos problemas ou soluções subsequentes do exame.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b6-h">Avaliação e Resultados no IMO</span></h2>
+<p><span class="s" data-s="b6-p0-s0">O FM-Pochi-32B foi avaliado no IMO 2026 e no IMO 2025.</span> <span class="s" data-s="b6-p0-s1">No IMO 2026, o modelo obteve 21 de 42 pontos, classificando-se no nível de medalha de Bronze (o limiar para Bronze é 16/42).</span> <span class="s" data-s="b6-p0-s2">Recebeu crédito total nos Problemas 1, 4 e 5.</span> <span class="s" data-s="b6-p0-s3">Rodadas de teste com maior orçamento computacional reproduziram soluções de crédito total para esses mesmos problemas.</span></p><p><span class="s" data-s="b6-p1-s0">No IMO 2025, o modelo alcançou 28 de 42 pontos, equivalente a uma medalha de Prata.</span> <span class="s" data-s="b6-p1-s1">A avaliação foi conduzida por um especialista humano experiente em IMO, com verificação cruzada usando o GPT-5.6 Sol Pro.</span> <span class="s" data-s="b6-p1-s2">Isso garante que a pontuação reflete a qualidade real das provas matemáticas, e não apenas a precisão de uma resposta numérica.</span></p><p><span class="s" data-s="b6-p2-s0">É importante notar que o modelo não atingiu a pontuação máxima em todos os problemas.</span> <span class="s" data-s="b6-p2-s1">A dificuldade das provas olímpicas é extrema, e mesmo modelos de ponta falham em questões que exigem insights criativos não presentes no treinamento.</span> <span class="s" data-s="b6-p2-s2">No entanto, a consistência nos problemas resolvidos demonstra uma competência matemática robusta e verificável.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.17241/table4.webp" alt="Resultados em benchmarks matemáticos: FM-Pochi-32B atinge 21/42 no IMO 2026 e 28/42 no IMO 2025, superando baselines em provas formais." loading="lazy">
+          <figcaption>
+            Resultados em benchmarks matemáticos: FM-Pochi-32B atinge 21/42 no IMO 2026 e 28/42 no IMO 2025, superando baselines em provas formais.
+            <span class="source">Tabela 4 do paper · Chen et al., arXiv:2612.17241</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Análise de Ablação: De onde vêm os ganhos?</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Os autores realizaram comparações para entender quais componentes contribuem para o desempenho.</span> <span class="s" data-s="b8-p0-s1">Ao comparar o FM-Pochi-32B com o Olmo-3.1-32B-Think base (sem o sistema de busca), o FM-Pochi-32B mostrou melhorias significativas mesmo sem a harness de inferência.</span> <span class="s" data-s="b8-p0-s2">Em um conjunto de 50 problemas olímpicos, o modelo base acertou 23/50, enquanto o FM-Pochi-32B acertou 40/50.</span> <span class="s" data-s="b8-p0-s3">Isso indica que o treinamento (SFT e distilação) já melhora a capacidade intrínseca de resolução.</span></p><p><span class="s" data-s="b8-p1-s0">Outra comparação crucial foi entre o FM-Pochi-32B e um controle de apenas SFT com orçamento similar.</span> <span class="s" data-s="b8-p1-s1">Surpreendentemente, ambos obtiveram a mesma pontuação nominal de 21/42 no IMO 2026.</span> <span class="s" data-s="b8-p1-s2">Isso sugere que, para este nível de problema, a distilação on-policy e a OPD podem não adicionar ganhos marginais significativos além do SFT bem feito, ou que os benefícios se manifestam mais na robustez do que na acurácia média.</span></p><p><span class="s" data-s="b8-p2-s0">No entanto, o sistema de busca de provas ainda é essencial.</span> <span class="s" data-s="b8-p2-s1">Sem ele, o modelo não conseguiria estruturar provas longas e coerentes.</span> <span class="s" data-s="b8-p2-s2">A combinação de um modelo treinado com SFT robusto e um sistema de busca iterativo é o que permite a performance de nível medalha.</span> <span class="s" data-s="b8-p2-s3">A tabela de benchmarks mostra também que o modelo se sai bem em AIME e HMMT, mas há variação dependendo do protocolo de avaliação.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.17241/table2.webp" alt="Comparativo de abertura: FM-Pochi-32B é o único sistema totalmente aberto (pesos, dados, código) com resultado de medalha IMO documentado." loading="lazy">
+          <figcaption>
+            Comparativo de abertura: FM-Pochi-32B é o único sistema totalmente aberto (pesos, dados, código) com resultado de medalha IMO documentado.
+            <span class="source">Tabela 2 do paper · Chen et al., arXiv:2612.17241</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b10-h">Limitações e Escopo</span></h2>
+<p><span class="s" data-s="b10-p0-s0">Apesar dos avanços, o paper reconhece limitações.</span> <span class="s" data-s="b10-p0-s1">A inferência é estocástica, o que significa que execuções repetidas não produzem necessariamente os mesmos resultados ou pontuações.</span> <span class="s" data-s="b10-p0-s2">Além disso, a reprodução exata da trajetória de treinamento original não é suportada, pois alguns shards do estado do professor e estados do otimizador não foram retidos.</span></p><p><span class="s" data-s="b10-p1-s0">As comparações com outros modelos devem ser feitas com cautela.</span> <span class="s" data-s="b10-p1-s1">Protocolos de benchmark, procedimentos de inferência e orçamentos de computação diferem entre os sistemas listados.</span> <span class="s" data-s="b10-p1-s2">O FM-Pochi-32B foi avaliado com um protocolo específico de &#34;high preset&#34;, que pode não ser diretamente comparável a outros sem normalização.</span></p><p><span class="s" data-s="b10-p2-s0">O modelo é específico para matemática olímpica.</span> <span class="s" data-s="b10-p2-s1">Seu desempenho em outras áreas do conhecimento não é o foco deste trabalho.</span> <span class="s" data-s="b10-p2-s2">Além disso, a dependência de um avaliador humano especialista introduz um gargalo de escala, embora garanta a precisão da avaliação.</span></p>        <h2><span class="s" data-s="b11-h">Conclusão: Um Novo Padrão para Pesquisa Reprodutível</span></h2>
+<p><span class="s" data-s="b11-p0-s0">O FM-Pochi-32B representa mais do que um novo recorde em matemática.</span> <span class="s" data-s="b11-p0-s1">Ele estabelece um novo padrão para o desenvolvimento e avaliação de LLMs.</span> <span class="s" data-s="b11-p0-s2">Ao liberar todos os artefatos, os autores permitem que a comunidade estude como o raciocínio matemático emerge nos mecanismos do modelo.</span></p><p><span class="s" data-s="b11-p1-s0">A contribuição central é a transparência.</span> <span class="s" data-s="b11-p1-s1">A linha de tempo precisa dos checkpoints, o pipeline de distilação multiagente documentado e os registros de grading inspecionáveis criam um ambiente onde a ciência pode ser verificada.</span> <span class="s" data-s="b11-p1-s2">Isso é crucial para avançar na compreensão da inteligência artificial, especialmente em domínios complexos como a matemática.</span></p><p><span class="s" data-s="b11-p2-s0">Para pesquisadores e engenheiros, o FM-Pochi-32B serve como um recurso valioso.</span> <span class="s" data-s="b11-p2-s1">O código, os dados e os pesos estão disponíveis para experimentação.</span> <span class="s" data-s="b11-p2-s2">Isso permite a reprodução de resultados e a exploração de novas ideias de treinamento e inferência, acelerando o progresso na área de raciocínio automático.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">FM-Pochi-32B é o primeiro LLM totalmente aberto (pesos, dados, código e checkpoints) a atingir equivalência de medalha IMO.</span></li><li><span class="s" data-s="k1">O sistema usa distilação multiagente on-policy e um pipeline iterativo de gerar-verificar-refinar-selecionar.</span></li><li><span class="s" data-s="k2">A avaliação foi feita por um humano especialista antes do exame, eliminando vazamento de dados.</span></li><li><span class="s" data-s="k3">Resultados mostram que a busca de provas é crucial, mas o treinamento SFT também contribui significativamente.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.17241" rel="noopener">FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.17241" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

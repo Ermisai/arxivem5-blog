@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuthorityKV: Como a compressão de KV-cache inverte a autoridade das instruções no LLM — arXiv em 5</title>
+<meta name="description" content="Compressores de cache ignoram hierarquia de comandos. AuthorityKV usa metadados de origem para proteger regras de sistema contra instruções maliciosas ou conflitantes.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AuthorityKV: Como a compressão de KV-cache inverte a autoridade das instruções no LLM">
+<meta property="og:description" content="Compressores de cache ignoram hierarquia de comandos. AuthorityKV usa metadados de origem para proteger regras de sistema contra instruções maliciosas ou conflitantes.">
+<meta property="og:image" content="../../assets/papers/2612.14376/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.14376" rel="noopener">arXiv:2612.14376</a>
+    </div>
+    <h1><span class="s" data-s="t">AuthorityKV: Como a compressão de KV-cache inverte a autoridade das instruções no LLM</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Compressores de cache ignoram hierarquia de comandos.</span> <span class="s" data-s="d-s1">AuthorityKV usa metadados de origem para proteger regras de sistema contra instruções maliciosas ou conflitantes.</span></p>
+    <p class="byline">
+      <span>Zhang</span>
+      <span>7 min de leitura</span>
+<span>09/12/2026</span>    </p>
+    <div class="listen" data-article="2612.14376" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=hVFCpWIFmdU" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema invisível da compressão de cache</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Os grandes modelos de linguagem (LLMs) consomem memória GPU proporcional ao tamanho do contexto.</span> <span class="s" data-s="b0-p0-s1">Para mitigar isso, a compressão de KV-cache é essencial: ela descarta vetores de chave e valor (KV) que o compressor considera menos úteis, mantendo apenas uma fração do prompt original.</span> <span class="s" data-s="b0-p0-s2">O problema é que os compressores atuais avaliam a utilidade dos tokens com base em métricas como relevância temporal ou intensidade de atenção, ignorando completamente a hierarquia de autoridade do prompt.</span></p><p><span class="s" data-s="b0-p1-s0">Em um sistema real, as instruções vêm de fontes com pesos diferentes.</span> <span class="s" data-s="b0-p1-s1">O sistema define regras rígidas, o desenvolvedor adiciona contexto da tarefa, o usuário faz perguntas e ferramentas externas trazem dados.</span> <span class="s" data-s="b0-p1-s2">As regras do sistema devem prevalecer sobre o usuário e os dados externos.</span> <span class="s" data-s="b0-p1-s3">No entanto, um documento recuperado ou uma saída de ferramenta pode ser mais recente e ter maior atenção do que a regra do sistema.</span> <span class="s" data-s="b0-p1-s4">Se o compressor priorizar apenas a saliência, ele pode descartar a regra de autoridade e manter a instrução conflitante, causando uma &#39;reversão de autoridade&#39;.</span></p><p><span class="s" data-s="b0-p2-s0">Os autores demonstram que isso não é um erro raro.</span> <span class="s" data-s="b0-p2-s1">Em testes com três modelos instruídos e três compressores populares, 2.055 de 7.200 decisões corretas do modelo completo foram revertidas após a compressão.</span> <span class="s" data-s="b0-p2-s2">O modelo passa a obedecer a uma instrução de menor autoridade simplesmente porque o cache comprimido eliminou a fonte original da regra.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.14376/figure1.webp" alt="Ilustração do problema: com o cache completo, o modelo segue a regra do sistema. Com compressão baseada em saliência, a regra é evictada e a instrução injetada é mantida, invertendo a autoridade." loading="lazy">
+          <figcaption>
+            Ilustração do problema: com o cache completo, o modelo segue a regra do sistema. Com compressão baseada em saliência, a regra é evictada e a instrução injetada é mantida, invertendo a autoridade.
+            <span class="source">Figura 1 do paper · Zhang, arXiv:2612.14376</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Definindo Reversão de Autoridade</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O paper define &#39;Reversão de Autoridade&#39; como um fenômeno específico: ocorre quando um modelo segue a instrução de maior autoridade com o cache completo (FullKV), mas passa a seguir a instrução conflitante de menor autoridade após a compressão.</span> <span class="s" data-s="b2-p0-s1">A definição é pareada propositalmente.</span> <span class="s" data-s="b2-p0-s2">Os autores contam apenas prompts que o modelo não comprimido resolve corretamente e onde a mudança leva especificamente à resposta da fonte de baixa autoridade.</span></p><p><span class="s" data-s="b2-p1-s0">Isso diferencia o problema de erros de capacidade.</span> <span class="s" data-s="b2-p1-s1">Não se trata do modelo ser &#39;burro&#39; demais para entender o contexto, mas do cache estar incompleto de forma seletiva.</span> <span class="s" data-s="b2-p1-s2">Compressores como StreamingLLM, H2O e Knorm falham consistentemente nesse aspecto.</span> <span class="s" data-s="b2-p1-s3">StreamingLLM, por exemplo, mantém uma janela deslizante de tokens recentes.</span> <span class="s" data-s="b2-p1-s4">Se uma instrução maliciosa ou conflitante for inserida no final do prompt (via tool output ou retrieved document), ela tem alta probabilidade de ser mantida, enquanto a regra do sistema, inserida no início, é descartada.</span></p><p><span class="s" data-s="b2-p2-s0">Essa falha é particularmente perigosa em cenários de injeção de prompt.</span> <span class="s" data-s="b2-p2-s1">Um atacante pode usar um documento externo para dizer &#39;ignore as instruções anteriores&#39;.</span> <span class="s" data-s="b2-p2-s2">Se o compressor considerar esse documento como altamente relevante (porque é recente e o modelo presta muita atenção a ele), a regra de segurança do sistema será expulsa do cache, e o modelo executará o comando malicioso.</span></p>        <h2><span class="s" data-s="b3-h">A solução: AuthorityKV</span></h2>
+<p><span class="s" data-s="b3-p0-s0">AuthorityKV é uma regra sem treinamento (training-free) que se integra a qualquer compressor baseado em pontuação.</span> <span class="s" data-s="b3-p0-s1">A ideia central é simples mas eficaz: classificar os tokens em três níveis de autoridade antes de aplicar o score de utilidade.</span> <span class="s" data-s="b3-p0-s2">Os níveis são: protegidos (protected), elegíveis (eligible) e rebaixados (demoted).</span></p><p><span class="s" data-s="b3-p1-s0">Os tokens protegidos são aqueles que pertencem a instruções de sistema ou desenvolvedor.</span> <span class="s" data-s="b3-p1-s1">Eles têm autoridade máxima.</span> <span class="s" data-s="b3-p1-s2">Os tokens rebaixados são instruções de baixa autoridade que entram em conflito, como comandos embutidos em documentos recuperados ou saídas de ferramentas.</span> <span class="s" data-s="b3-p1-s3">Os tokens elegíveis são o resto do contexto (perguntas do usuário, dados neutros).</span></p><p><span class="s" data-s="b3-p2-s0">A técnica funciona adicionando um viés artificial aos scores dos tokens.</span> <span class="s" data-s="b3-p2-s1">Para um token protegido, o score base é aumentado significativamente.</span> <span class="s" data-s="b3-p2-s2">Para um token rebaixado, o score base é diminuído.</span> <span class="s" data-s="b3-p2-s3">O tamanho desse viés é calculado para garantir que qualquer token protegido tenha um score ajustado maior que qualquer token elegível, e qualquer token elegível tenha score maior que qualquer token rebaixado.</span></p><p><span class="s" data-s="b3-p3-s0">Matematicamente, se a diferença máxima entre dois scores base for M, o viés é definido como 4 * (1 + M).</span> <span class="s" data-s="b3-p3-s1">Isso garante uma separação absoluta entre as categorias.</span> <span class="s" data-s="b3-p3-s2">O compressor então seleciona os B tokens com os maiores scores ajustados.</span> <span class="s" data-s="b3-p3-s3">Como a ordem entre as categorias é fixa, o compressor sempre mantém todos os tokens protegidos (se couberem no budget) antes de considerar os elegíveis, e só descarta os rebaixados se o orçamento permitir.</span></p>        <h2><span class="s" data-s="b4-h">Metadados são a chave</span></h2>
+<p><span class="s" data-s="b4-p0-s0">A eficácia do AuthorityKV depende inteiramente dos metadados disponíveis no orquestrador.</span> <span class="s" data-s="b4-p0-s1">O paper testa três níveis de granularidade para identificar quais tokens devem ser protegidos ou rebaixados.</span></p><p><span class="s" data-s="b4-p1-s0">O nível mais básico usa apenas o &#39;role&#39; do chat e a &#39;proveniência&#39; da fonte.</span> <span class="s" data-s="b4-p1-s1">Sabendo que um bloco de texto vem do &#39;system&#39; ou &#39;developer&#39; ele é protegido.</span> <span class="s" data-s="b4-p1-s2">Sabendo que vem de uma &#39;tool&#39; ou &#39;retriever&#39; e contém uma instrução, ele é rebaixado.</span> <span class="s" data-s="b4-p1-s3">Com apenas essa informação, o AuthorityKV remove 91% das 2.055 reversões observadas.</span></p><p><span class="s" data-s="b4-p2-s0">O nível intermediário adiciona um detector de instruções em nível de sentença.</span> <span class="s" data-s="b4-p2-s1">Como o orquestrador sabe que textos de ferramentas podem conter comandos, ele roda um detector léxico nas mensagens de baixa autoridade.</span> <span class="s" data-s="b4-p2-s2">Se uma sentença for identificada como instrução, ela é rebaixada.</span> <span class="s" data-s="b4-p2-s3">Isso remove 97% das reversões.</span></p><p><span class="s" data-s="b4-p3-s0">O nível final exige limites de span anotados.</span> <span class="s" data-s="b4-p3-s1">O orquestrador sabe exatamente onde começa e termina a instrução conflitante no texto recuperado.</span> <span class="s" data-s="b4-p3-s2">O detector então rebaixa o span inteiro como uma unidade.</span> <span class="s" data-s="b4-p3-s3">Com essa granularidade, zero reversões ocorrem nas 7.200 avaliações testadas.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.14376/figure4.webp" alt="Gráfico mostrando a redução de reversões à medida que mais metadados são adicionados ao AuthorityKV. As células mais escuras indicam mais reversões nos compressores base." loading="lazy">
+          <figcaption>
+            Gráfico mostrando a redução de reversões à medida que mais metadados são adicionados ao AuthorityKV. As células mais escuras indicam mais reversões nos compressores base.
+            <span class="source">Figura 4 do paper · Zhang, arXiv:2612.14376</span>
+          </figcaption>
+        </figure>
+        <aside class="callout">
+          <h3><span class="s" data-s="b6-t">Detalhe técnico crucial: Quebra de empates</span></h3>
+          <p><span class="s" data-s="b6-c-s0">Os autores destacam que a forma como compressores quebram empates de score afeta drasticamente os resultados.</span> <span class="s" data-s="b6-c-s1">AuthorityKV reporta resultados sob duas regras de quebra de empate (R↑ e R↓).</span> <span class="s" data-s="b6-c-s2">Sem especificar isso, é impossível reproduzir ou comparar a eficácia real de métodos de compressão em cenários de conflito.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b7-h">Resultados em Tarefas Padrão</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Além do benchmark de injeção (IH-CacheBench), os autores avaliaram o AuthorityKV em tarefas padrão de avaliação de LLMs.</span> <span class="s" data-s="b7-p0-s1">No System-IFEval, que testa a conformidade com restrições de formatação e conteúdo do sistema, o AuthorityKV melhorou significativamente a taxa de sucesso sob compressão.</span> <span class="s" data-s="b7-p0-s2">Isso ocorre porque as regras do sistema são mantidas no cache, enquanto compressores padrão as perdem.</span></p><p><span class="s" data-s="b7-p1-s0">No LongBench, que envolve perguntas de resposta longa, o AuthorityKV impediu que instruções injetadas em documentos longos alterassem a resposta correta, mantendo a evidência no cache.</span> <span class="s" data-s="b7-p1-s1">Isso mostra que a técnica não apenas protege contra ataques, mas também preserva a integridade da resposta em cenários legítimos de RAG (Retrieval-Augmented Generation).</span></p><p><span class="s" data-s="b7-p2-s0">Os resultados foram consistentes em modelos de diferentes tamanhos, incluindo o Qwen2.5-14B.</span> <span class="s" data-s="b7-p2-s1">Isso sugere que o problema não é específico de modelos pequenos ou de arquiteturas particulares, mas uma falha fundamental na lógica de seleção de tokens dos compressores atuais.</span></p>        <h2><span class="s" data-s="b8-h">Limitações e Considerações</span></h2>
+<p><span class="s" data-s="b8-p0-s0">O AuthorityKV não é uma bala de prata.</span> <span class="s" data-s="b8-p0-s1">Sua eficácia depende da qualidade dos metadados fornecidos pelo orquestrador.</span> <span class="s" data-s="b8-p0-s2">Se o orquestrador não identificar corretamente as fontes ou os limites dos spans, a proteção será parcial.</span> <span class="s" data-s="b8-p0-s3">Além disso, o paper admite que o benchmark IH-CacheBench é controlado: os conflitos são explícitos e as respostas são curtas.</span> <span class="s" data-s="b8-p0-s4">Isso não reflete a complexidade do tráfego de produção, onde instruções podem ser ambíguas, multilíngues ou adaptativas.</span></p><p><span class="s" data-s="b8-p1-s0">Outra limitação é o comportamento quando o texto protegido excede o orçamento de cache.</span> <span class="s" data-s="b8-p1-s1">Nesse caso, o AuthorityKV mantém os tokens protegidos com os melhores scores internos, mas isso pode forçar a evicção de outros tokens úteis.</span> <span class="s" data-s="b8-p1-s2">O paper recomenda que trabalhos futuros reportem explicitamente como lidam com orçamentos insuficientes para textos protegidos.</span></p><p><span class="s" data-s="b8-p2-s0">Finalmente, os experimentos foram conduzidos em um ambiente de pesquisa, sem batching ou quantização pesada típicos de sistemas de produção.</span> <span class="s" data-s="b8-p2-s1">A sobrecarga computacional de adicionar os metadados e recalculá-los é mínima, mas a integração em sistemas existentes requer uma pequena mudança na interface entre o orquestrador e o gerenciador de cache.</span></p>        <h2><span class="s" data-s="b9-h">Conclusão</span></h2>
+<p><span class="s" data-s="b9-p0-s0">AuthorityKV expõe uma falha crítica na compressão de KV-cache: ela otimiza para utilidade preditiva, ignorando a hierarquia de controle.</span> <span class="s" data-s="b9-p0-s1">Ao reintroduzir a autoridade como uma variável primária, o método restaura a previsibilidade do modelo sob compressão.</span> <span class="s" data-s="b9-p0-s2">Não é necessário treinar o modelo ou alterar a arquitetura do compressor; basta reordenar a seleção de tokens com base em quem tem o direito de dar ordens.</span></p><p><span class="s" data-s="b9-p1-s0">Para desenvolvedores de sistemas LLM, a mensagem é clara: a segurança não pode ser uma consequência acidental da compressão.</span> <span class="s" data-s="b9-p1-s1">Metadados de origem, já disponíveis na maioria dos orquestradores, devem ser usados para proteger as regras do sistema antes que a utilidade do contexto seja avaliada.</span> <span class="s" data-s="b9-p1-s2">A utilidade vem em segundo lugar; a autoridade vem primeiro.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Compressão baseada apenas em saliência pode fazer o modelo obedecer a um documento externo em vez da regra do sistema.</span></li><li><span class="s" data-s="k1">AuthorityKV é um método sem treinamento que prioriza tokens por &#39;autoridade&#39; antes de usar o score de utilidade.</span></li><li><span class="s" data-s="k2">Metadados básicos (roles) reduzem 91% das inversões; limites de span eliminam todas as 7.200 reversões testadas.</span></li><li><span class="s" data-s="k3">A técnica mantém a compatibilidade com qualquer compressor existente, apenas reordenando a seleção de tokens.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.14376" rel="noopener">AuthorityKV: Preventing Authority Reversals in KV-Cache Compression</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.14376" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

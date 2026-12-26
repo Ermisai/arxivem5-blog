@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitetura Âncora-Produtor: Pensar enquanto fala em modelos de voz — arXiv em 5</title>
+<meta name="description" content="O paper Sophon-Realtime v2 propõe dividir o raciocínio e a fala em duas funções dentro de um único modelo, permitindo respostas rápidas sem perder precisão em questões complexas.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Arquitetura Âncora-Produtor: Pensar enquanto fala em modelos de voz">
+<meta property="og:description" content="O paper Sophon-Realtime v2 propõe dividir o raciocínio e a fala em duas funções dentro de um único modelo, permitindo respostas rápidas sem perder precisão em questões complexas.">
+<meta property="og:image" content="../../assets/papers/2612.12517/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.12517" rel="noopener">arXiv:2612.12517</a>
+    </div>
+    <h1><span class="s" data-s="t">Arquitetura Âncora-Produtor: Pensar enquanto fala em modelos de voz</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper Sophon-Realtime v2 propõe dividir o raciocínio e a fala em duas funções dentro de um único modelo, permitindo respostas rápidas sem perder precisão em questões complexas.</span></p>
+    <p class="byline">
+      <span>Jin et al.</span>
+      <span>8 min de leitura</span>
+<span>08/12/2026</span>    </p>
+    <div class="listen" data-article="2612.12517" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=pDUG7cFm-Fs" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O dilema da latência versus precisão em assistentes de voz</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Assistentes de voz enfrentam uma restrição fundamental: os usuários esperam uma resposta dentro de um segundo, mas perguntas que exigem raciocínio lógico ou cálculo precisam de segundos para ser resolvidas.</span> <span class="s" data-s="b0-p0-s1">Sistemas atuais geralmente escolhem um dos dois extremos.</span> <span class="s" data-s="b0-p0-s2">Alguns respondem imediatamente, mas cometem erros frequentes.</span> <span class="s" data-s="b0-p0-s3">Outros &#39;pensam&#39; antes de falar, deixando o usuário em silêncio ou reproduzindo frases de preenchimento até que o raciocínio esteja completo, o que resulta em atrasos inaceitáveis.</span></p><p><span class="s" data-s="b0-p1-s0">O paper Sophon-Realtime v2, da Adventists AI em colaboração com universidades como Zhejiang e Virginia, propõe uma solução inspirada na televisão ao vivo.</span> <span class="s" data-s="b0-p1-s1">Um âncora de notícias não pode pausar para verificar fatos; ele mantém o programa no ar enquanto um produtor executivo (EP) em seu fone trabalha nos bastidores.</span> <span class="s" data-s="b0-p1-s2">O âncora preenche o tempo com o que já sabe e só anuncia números ou conclusões quando o EP confirma.</span> <span class="s" data-s="b0-p1-s3">O paper adapta essa divisão de trabalho para um modelo de linguagem e áudio full-duplex.</span></p><p><span class="s" data-s="b0-p2-s0">A arquitetura resultante, chamada de &#39;Anchor-Producer&#39;, permite que o modelo comece a falar quase imediatamente após o usuário terminar sua pergunta, enquanto realiza um raciocínio privado e detalhado.</span> <span class="s" data-s="b0-p2-s1">O objetivo central é determinar quando uma fala pode &#39;comprometer&#39; (commit) uma resposta definitiva.</span> <span class="s" data-s="b0-p2-s2">Uma vez que uma palavra é falada, ela só pode ser retirada, o que torna a precisão crítica.</span> <span class="s" data-s="b0-p2-s3">O sistema busca equilibrar velocidade de resposta com acurácia em tarefas complexas.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.12517/figure1.webp" alt="Diagrama do fluxo: o EP raciocina em privado enquanto a Âncora fala, segurando conclusões até que o EP as valide. Cada cláusula falada é baseada no raciocínio disponível naquele momento." loading="lazy">
+          <figcaption>
+            Diagrama do fluxo: o EP raciocina em privado enquanto a Âncora fala, segurando conclusões até que o EP as valide. Cada cláusula falada é baseada no raciocínio disponível naquele momento.
+            <span class="source">Figura 1 do paper · Jin et al., arXiv:2612.12517</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">A arquitetura de dois papéis em um único modelo</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O cerne da proposta é que todo esse processo ocorre dentro de um único conjunto de pesos de um modelo de 27 bilhões de parâmetros (Sophon-Realtime v2), rodando em uma única GPU.</span> <span class="s" data-s="b2-p0-s1">O modelo assume dois papéis distintos: o Anchor (Âncora) e o EP (Produtor Executivo).</span> <span class="s" data-s="b2-p0-s2">O Anchor é responsável por julgar quando o usuário terminou de falar e por gerar a fala audible, cláusula por cláusula.</span> <span class="s" data-s="b2-p0-s3">O EP, iniciado durante a pausa final do usuário, processa o áudio de entrada e realiza o raciocínio lógico, matemático ou factual necessário para a resposta.</span></p><p><span class="s" data-s="b2-p1-s0">Essa divisão não é uma simples pipeline sequencial, mas uma execução concorrente.</span> <span class="s" data-s="b2-p1-s1">O EP trabalha em privado, analisando o áudio do usuário, enquanto o Anchor já começa a produzir fala.</span> <span class="s" data-s="b2-p1-s2">A comunicação entre eles é feita através do texto do raciocínio.</span> <span class="s" data-s="b2-p1-s3">O Anchor lê o raciocínio parcial que o EP gerou até aquele momento antes de escrever cada nova cláusula de fala.</span> <span class="s" data-s="b2-p1-s4">Isso permite que o Anchor se adapte ao raciocínio em tempo real, mas com uma restrição crucial: ele não pode afirmar uma conclusão ou um número até que o EP tenha chegado a ela.</span></p><p><span class="s" data-s="b2-p2-s0">O modelo utiliza um componente adicional de 2 bilhões de parâmetros para a síntese de fala, mas o núcleo inteligente é o modelo de 27B.</span> <span class="s" data-s="b2-p2-s1">A decisão de usar um único modelo para ambos os papéis simplifica a engenharia e permite que os dois papéis aprendam a cooperar durante o treinamento.</span> <span class="s" data-s="b2-p2-s2">O sistema é classificado como full-duplex, o que significa que ele pode processar áudio de entrada e gerar saída simultaneamente, essencial para uma conversa natural onde as interrupções são comuns.</span></p>        <h2><span class="s" data-s="b3-h">Política de Compromisso e Ritmo (Pacing)</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Dois mecanismos são essenciais para que essa arquitetura funcione sem gerar confusão ou erros: a Política de Compromisso (Commitment Policy) e o Ritmo (Pacing).</span> <span class="s" data-s="b3-p0-s1">A Política de Compromisso define quando o Anchor pode &#39;se comprometer&#39; com uma afirmação.</span> <span class="s" data-s="b3-p0-s2">O Anchor é livre para falar, fazer perguntas retóricas ou repetir a pergunta do usuário para ganhar tempo, mas não pode declarar um resultado final, como &#39;A resposta é 42&#39; ou &#39;O autor é X&#39;, a menos que o EP tenha produzido um raciocínio que suporte essa afirmação.</span> <span class="s" data-s="b3-p0-s3">Isso evita que o modelo &#39;alucine&#39; uma resposta rápida e incorreta.</span></p><p><span class="s" data-s="b3-p1-s0">O Ritmo, ou Pacing, resolve o problema da velocidade de geração versus velocidade de fala.</span> <span class="s" data-s="b3-p1-s1">Modelos de linguagem geram texto muito mais rápido do que um ser humano pode falar.</span> <span class="s" data-s="b3-p1-s2">Se o Anchor gerasse cláusulas continuamente, ele se afastaria do EP, criando um acúmulo de fala que não reflete o raciocínio mais recente.</span> <span class="s" data-s="b3-p1-s3">O Pacing força o Anchor a escrever sua próxima cláusula apenas quando o áudio já gerado está prestes a acabar.</span> <span class="s" data-s="b3-p1-s4">Isso mantém a fala sincronizada com o raciocínio disponível e, crucialmente, deixa o poder de computação disponível para o EP fazer um trabalho mais profundo, já que o Anchor fica ocioso na maior parte do tempo.</span></p><p><span class="s" data-s="b3-p2-s0">Essa sincronia é vital para a eficiência.</span> <span class="s" data-s="b3-p2-s1">Ao manter o Anchor &#39;preso&#39; à velocidade da fala, o sistema garante que a resposta falada seja sempre a mais atualizada possível, baseada no melhor raciocínio que o EP conseguiu produzir até aquele momento.</span> <span class="s" data-s="b3-p2-s2">Isso transforma o tempo de latência inicial em uma oportunidade para o EP realizar um processamento mais robusto, sem que o usuário perceba uma pausa artificial.</span></p>        <h2><span class="s" data-s="b4-h">Treinamento para cooperação</span></h2>
+<p><span class="s" data-s="b4-p0-s0">Para que dois papéis em um único modelo funcionem bem, eles precisam ser treinados para cooperar.</span> <span class="s" data-s="b4-p0-s1">O Anchor aprende a falar apenas com base no raciocínio que já chegou do EP.</span> <span class="s" data-s="b4-p0-s2">Se o EP ainda não produziu uma conclusão, o Anchor deve usar estratégias de preenchimento (fillers) ou repetir informações já conhecidas para segurar a linha de fala enquanto espera.</span> <span class="s" data-s="b4-p0-s3">O EP, por sua vez, aprende a raciocinar de forma eficiente, produzindo raciocínios concisos e relevantes que o Anchor possa usar imediatamente.</span></p><p><span class="s" data-s="b4-p1-s0">O treinamento equilibra as necessidades de ambos.</span> <span class="s" data-s="b4-p1-s1">O Anchor é penalizado se falar demais sem base no raciocínio do EP, ou se falar de menos, deixando silêncio morto (dead air).</span> <span class="s" data-s="b4-p1-s2">O EP é incentivado a produzir raciocínios que levem a respostas corretas, mas que também sejam estruturados de forma que o Anchor possa seguir.</span> <span class="s" data-s="b4-p1-s3">Essa co-adaptação é possível porque ambos compartilham os mesmos pesos e o mesmo espaço de representação, permitindo que o modelo aprenda uma representação conjunta de &#39;falar&#39; e &#39;pensar&#39;.</span></p><p><span class="s" data-s="b4-p2-s0">Os autores detalham como as regras de quando falar e quando se comprometer são codificadas durante o fine-tuning.</span> <span class="s" data-s="b4-p2-s1">O modelo não apenas aprende a linguagem, mas aprende a metacognição de seu próprio processo de geração.</span> <span class="s" data-s="b4-p2-s2">Ele entende que certas palavras (números, nomes próprios, conclusões lógicas) têm um peso maior e devem ser precedidas por evidências do EP.</span> <span class="s" data-s="b4-p2-s3">Isso cria um comportamento emergente de cautela e precisão.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.12517/table6.webp" alt="Ablação mostrando que a política de compromisso reduz drasticamente as retratações de 11,6% para 2,2%, com um custo mínimo de 0,34 segundos de atraso no início da fala." loading="lazy">
+          <figcaption>
+            Ablação mostrando que a política de compromisso reduz drasticamente as retratações de 11,6% para 2,2%, com um custo mínimo de 0,34 segundos de atraso no início da fala.
+            <span class="source">Tabela 6 do paper · Jin et al., arXiv:2612.12517</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b6-h">Resultados: Precisão e Latência</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Os resultados do paper são impressionantes, especialmente quando comparados a métodos tradicionais.</span> <span class="s" data-s="b6-p0-s1">No benchmark Big Bench Audio, que testa a capacidade do modelo de responder a perguntas de áudio, o modelo que responde diretamente (sem pensar primeiro) obtém apenas 52,7% de precisão, um nível próximo ao acaso.</span> <span class="s" data-s="b6-p0-s2">O modelo que pensa antes de falar (Think First) tem alta precisão, mas alta latência.</span> <span class="s" data-s="b6-p0-s3">A arquitetura Anchor-Producer atinge 97,6% de precisão, um salto de quase 45 pontos percentuais.</span></p><p><span class="s" data-s="b6-p1-s0">O ganho mais significativo vem da Política de Compromisso.</span> <span class="s" data-s="b6-p1-s1">Quando os autores isolam essa política, mantendo o mesmo modelo e hardware, a precisão da resposta falada sobe de 83,1% para 97,6%.</span> <span class="s" data-s="b6-p1-s2">Além disso, as retratações (quando o modelo precisa corrigir o que acabou de falar) caem de 11,6% para 2,2%.</span> <span class="s" data-s="b6-p1-s3">Isso significa que o sistema é muito mais confiável, corrigindo 159 questões em um teste de 1.000 perguntas, perdendo apenas 14.</span> <span class="s" data-s="b6-p1-s4">O custo dessa precisão é um atraso adicional de apenas 0,34 segundos no primeiro som, um preço baixo para uma melhoria tão grande.</span></p><p><span class="s" data-s="b6-p2-s0">No VoiceBench BBH, o modelo passa de 68,0% para 88,5%.</span> <span class="s" data-s="b6-p2-s1">No MMSU, de 59,2% para 82,3%.</span> <span class="s" data-s="b6-p2-s2">Em todos os tipos de perguntas testados, o ganho foi de 40 a 51 pontos.</span> <span class="s" data-s="b6-p2-s3">O sistema liberado, com 29 bilhões de parâmetros no total (incluindo o componente de fala), pontuou 97,1% em avaliações próprias, superando todos os modelos de voz em tempo real da OpenAI listados no leaderboard público na data do paper (dezembro de 2026).</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.12517/table1.webp" alt="Comparação de desempenho: o modelo supera métodos diretos e de &#39;pensar primeiro&#39; em precisão e velocidade, demonstrando a eficácia da arquitetura completa." loading="lazy">
+          <figcaption>
+            Comparação de desempenho: o modelo supera métodos diretos e de &#39;pensar primeiro&#39; em precisão e velocidade, demonstrando a eficácia da arquitetura completa.
+            <span class="source">Tabela 1 do paper · Jin et al., arXiv:2612.12517</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Limitações e Considerações de Engenharia</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Apesar dos resultados fortes, o paper é honesto sobre as limitações.</span> <span class="s" data-s="b8-p0-s1">A arquitetura depende criticamente da qualidade do raciocínio do EP.</span> <span class="s" data-s="b8-p0-s2">Se o EP falhar em entender a pergunta ou falhar em gerar um raciocínio correto, o Anchor também falhará, pois está limitado ao que o EP produz.</span> <span class="s" data-s="b8-p0-s3">Além disso, a técnica de Pacing, embora eficiente, pode levar a respostas mais curtas ou menos elaboradas se o EP demorar para gerar raciocínios complexos.</span> <span class="s" data-s="b8-p0-s4">O modelo é otimizado para respostas precisas e rápidas, mas pode não ser ideal para tarefas que exigem narrativas longas e criativas sem base factual.</span></p><p><span class="s" data-s="b8-p1-s0">Há também desafios de engenharia na implementação.</span> <span class="s" data-s="b8-p1-s1">O streaming de síntese de fala deve ser perfeitamente sincronizado com a geração de texto.</span> <span class="s" data-s="b8-p1-s2">A gestão de turnos (turn-taking) em conversas full-duplex é complexa, e o modelo precisa distinguir entre pausas significativas (fim da pergunta) e pausas breves (respiro).</span> <span class="s" data-s="b8-p1-s3">O paper discute como o fine-tuning ajuda, mas admite que a detecção precisa do fim da fala do usuário é um ponto crítico que requer ajuste fino.</span></p><p><span class="s" data-s="b8-p2-s0">Os autores também notam que o sistema foi avaliado principalmente em benchmarks de áudio controlados.</span> <span class="s" data-s="b8-p2-s1">A performance em cenários do mundo real, com ruído de fundo, múltiplos falantes ou interrupções agressivas, pode variar.</span> <span class="s" data-s="b8-p2-s2">O paper foca na arquitetura e no raciocínio, mas a robustez acústica é uma variável externa que depende da qualidade do modelo de reconhecimento de fala (ASR) que precede o LLM.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.12517/table2.webp" alt="Ranking no Big Bench Audio: o modelo 29B alcança 97,1%, superando modelos concorrentes de grandes empresas na data da publicação." loading="lazy">
+          <figcaption>
+            Ranking no Big Bench Audio: o modelo 29B alcança 97,1%, superando modelos concorrentes de grandes empresas na data da publicação.
+            <span class="source">Tabela 2 do paper · Jin et al., arXiv:2612.12517</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b10-h">Conclusão: O futuro do raciocínio em tempo real</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O paper Sophon-Realtime v2 demonstra que não precisamos escolher entre velocidade e precisão em assistentes de voz.</span> <span class="s" data-s="b10-p0-s1">Ao adotar uma arquitetura inspirada na mídia tradicional, onde o apresentador e o produtor têm funções distintas mas coordenadas, é possível criar sistemas que &#39;pensam enquanto falam&#39;.</span> <span class="s" data-s="b10-p0-s2">A chave não é apenas ter um modelo maior, mas estruturar como ele utiliza seu poder computacional.</span></p><p><span class="s" data-s="b10-p1-s0">A contribuição principal é a prova de conceito de que a separação de papéis dentro de um único modelo, governada por políticas de compromisso e ritmo, é viável e altamente eficaz.</span> <span class="s" data-s="b10-p1-s1">Isso abre caminho para assistentes de voz mais confiáveis, capazes de lidar com perguntas complexas de matemática, lógica e factualidade sem a frustrante latência dos métodos atuais.</span> <span class="s" data-s="b10-p1-s2">Com pesos e código liberados sob licença Apache-2.0, a comunidade tem a oportunidade de estudar e expandir essa abordagem.</span></p><p><span class="s" data-s="b10-p2-s0">Para desenvolvedores e cientistas de dados, a lição é clara: a arquitetura do sistema de geração de fala é tão importante quanto o tamanho do modelo.</span> <span class="s" data-s="b10-p2-s1">Gerenciar o fluxo de informação entre &#39;raciocínio&#39; e &#39;expressão&#39; pode ser o diferencial entre um assistente que fala rápido mas erra, e um que fala rápido e acerta.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">O modelo divide o raciocínio em &#39;Produtor Executivo&#39; (EP) e a fala em &#39;Âncora&#39;, permitindo pensar enquanto fala.</span></li><li><span class="s" data-s="k1">A política de &#39;compromisso tardio&#39; impede que a Âncora dê respostas definitivas antes do EP validar os fatos.</span></li><li><span class="s" data-s="k2">O ganho de precisão no Big Bench Audio foi de 52,7% para 97,6%, com apenas 0,34s de atraso inicial.</span></li><li><span class="s" data-s="k3">A técnica de &#39;ritmo&#39; (pacing) sincroniza a escrita com a fala, liberando poder de computação para o raciocínio.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.12517" rel="noopener">Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.12517" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>
