@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLaDA3.0-Live: Arquitetura Full-Duplex com Decodificação Autoespeculativa por Difusão — arXiv em 5</title>
+<meta name="description" content="Um modelo de áudio unificado de 7.9B parâmetros que permite interrupções naturais, delegação assíncrona e latência ultra-baixa usando MoE e difusão bloqueada.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LLaDA3.0-Live: Arquitetura Full-Duplex com Decodificação Autoespeculativa por Difusão">
+<meta property="og:description" content="Um modelo de áudio unificado de 7.9B parâmetros que permite interrupções naturais, delegação assíncrona e latência ultra-baixa usando MoE e difusão bloqueada.">
+<meta property="og:image" content="../../assets/papers/2612.44721/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Áudio</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.44721" rel="noopener">arXiv:2612.44721</a>
+    </div>
+    <h1><span class="s" data-s="t">LLaDA3.0-Live: Arquitetura Full-Duplex com Decodificação Autoespeculativa por Difusão</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um modelo de áudio unificado de 7.9B parâmetros que permite interrupções naturais, delegação assíncrona e latência ultra-baixa usando MoE e difusão bloqueada.</span></p>
+    <p class="byline">
+      <span>Chen et al.</span>
+      <span>5 min de leitura</span>
+<span>28/12/2026</span>    </p>
+    <div class="listen" data-article="2612.44721" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=3bBgzRdBd_A" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Problema da Duplexidade e Latência</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Agentes de voz tradicionais operam em meio-duplex (half-duplex), dependendo de detecção de atividade de voz (VAD) para alternar turnos.</span> <span class="s" data-s="b0-p0-s1">Isso quebra a fluidez natural, pois humanos ouvem enquanto falam, coordenam pausas e fazem backchannels (como &#39;uh-huh&#39;) sem ceder o turno.</span> <span class="s" data-s="b0-p0-s2">Sistemas atuais não capturam essa dinâmica temporal fina.</span></p><p><span class="s" data-s="b0-p1-s0">A transição para modelos end-to-end speech-to-speech promete unificar ASR, LLM e TTS, mas a geração de baixa latência não é suficiente.</span> <span class="s" data-s="b0-p1-s1">Interrupções, correções em tempo real e delegação de tarefas externas (como busca ou uso de computador) exigem um sistema que monitore continuamente o usuário enquanto gera saída, sem pausas artificiais.</span></p><p><span class="s" data-s="b0-p2-s0">O desafio central é alinhar percepção, geração e delegação em uma linha do tempo causal unificada, mantendo latências estritas (&lt;600ms para interrupção) e permitindo raciocínio complexo sem comprometer a responsividade.</span></p>        <h2><span class="s" data-s="b1-h">Arquitetura Thinker-Talker</span></h2>
+<p><span class="s" data-s="b1-p0-s0">LLaDA3.0-Live adota uma arquitetura modular chamada Thinker-Talker.</span> <span class="s" data-s="b1-p0-s1">O Thinker é o cérebro (LLM) e o Talker é a voz (decoder de áudio).</span> <span class="s" data-s="b1-p0-s2">Ambos operam em streaming, integrando-se a um encoder de áudio streaming para processar entrada contínua.</span></p><p><span class="s" data-s="b1-p1-s0">O encoder de áudio inicializa com o Audio Transformer (AuT) do Qwen3-Omni, com 0.6B parâmetros.</span> <span class="s" data-s="b1-p1-s1">Ele aplica downsampling 8x via Conv2D, reduzindo a taxa de tokens para 12.5 Hz (um token a cada 80ms).</span> <span class="s" data-s="b1-p1-s2">Um projetor MLP de duas camadas adapta as features para o espaço de input do LLM.</span></p><p><span class="s" data-s="b1-p2-s0">O Thinker usa o backbone Ling3.0-tiny, um modelo MoE (Mixture-of-Experts) com 7.9B parâmetros totais, mas apenas 1.3B ativos por token.</span> <span class="s" data-s="b1-p2-s1">Isso permite eficiência computacional mantendo capacidade.</span> <span class="s" data-s="b1-p2-s2">O modelo tem 24 camadas, alternando atenção Kimi Delta (KDA) e Gated Multi-Head Latent Attention (Gated MLA) em proporção 3:1.</span></p><p><span class="s" data-s="b1-p3-s0">Cada camada MoE tem 128 experts roteados e 1 compartilhado.</span> <span class="s" data-s="b1-p3-s1">Durante inferência, apenas 8 experts roteados são ativados dinamicamente por token, além do compartilhado.</span> <span class="s" data-s="b1-p3-s2">Isso otimiza o uso de memória e latência, crucial para interação em tempo real.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.44721/figure3.webp" alt="Diagrama da arquitetura: path superior processa áudio a cada 400ms e stream speech em frames de 80ms; path inferior executa tarefas delegadas assincronamente, com resultados reintegrados ao diálogo." loading="lazy">
+          <figcaption>
+            Diagrama da arquitetura: path superior processa áudio a cada 400ms e stream speech em frames de 80ms; path inferior executa tarefas delegadas assincronamente, com resultados reintegrados ao diálogo.
+            <span class="source">Figura 3 do paper · Chen et al., arXiv:2612.44721</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b3-h">Intra-Block Bidirectional Attention para Difusão</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Para acelerar a geração sem um modelo draft auxiliar, o paper introduz self-speculative decoding via difusão bloqueada (block diffusion).</span> <span class="s" data-s="b3-p0-s1">O LLM é otimizado conjointemente para objetivos autoregressivos (AR) e de difusão bloqueada (BD).</span></p><p><span class="s" data-s="b3-p1-s0">Na via AR, mantém-se a atenção causal padrão.</span> <span class="s" data-s="b3-p1-s1">Na via BD, a recorrência unidirecional KDA é estendida para BiKDA (Bidirectional KDA intra-block).</span> <span class="s" data-s="b3-p1-s2">Isso permite que o modelo explore contexto bidirecional dentro de cada bloco, preservando causalidade entre blocos.</span></p><p><span class="s" data-s="b3-p2-s0">Para um bloco de comprimento B, a recorrência forward inicia com o estado AR do bloco anterior, e a backward inicia com zero no final do bloco.</span> <span class="s" data-s="b3-p2-s1">A saída na posição i é a soma dos estados forward (S→i) e backward (S←i+1) projetada pelo query vector.</span> <span class="s" data-s="b3-p2-s2">Isso conta a contribuição da posição i exatamente uma vez.</span></p><p><span class="s" data-s="b3-p3-s0">A atenção Gated MLA segue restrições de visibilidade similares: a via BD só acessa contexto histórico dentro do bloco atual, garantindo consistência causal.</span> <span class="s" data-s="b3-p3-s1">Isso permite que o modelo &#39;preveja&#39; e &#39;refine&#39; tokens simultaneamente, reduzindo latência de geração.</span></p>        <h2><span class="s" data-s="b4-h">Full-Duplex e Delegação Assíncrona</span></h2>
+<p><span class="s" data-s="b4-p0-s0">LLaDA3.0-Live alinha inputs do usuário, outputs do modelo, chamadas de função e resultados de execução em uma timeline causal unificada.</span> <span class="s" data-s="b4-p0-s1">Controle de turno, geração de resposta e delegação ocorrem em paralelo, não sequencialmente.</span></p><p><span class="s" data-s="b4-p1-s0">O modelo escuta continuamente enquanto fala.</span> <span class="s" data-s="b4-p1-s1">Backchannels curtos do usuário não interrompem o turno; correções são integradas em tempo real, ajustando a saída iminente.</span> <span class="s" data-s="b4-p1-s2">Isso sustenta conversação natural mesmo com pausas ou interjeições.</span></p><p><span class="s" data-s="b4-p2-s0">Para tarefas complexas, o modelo inicia execuções em segundo plano assincronamente, sem interromper o diálogo.</span> <span class="s" data-s="b4-p2-s1">Resultados são integrados dinamicamente em respostas subsequentes.</span> <span class="s" data-s="b4-p2-s2">Com agentes de uso de computador (CUAs) como Agent-Venus, permite operações cross-application com intervenção de voz em tempo real.</span></p><p><span class="s" data-s="b4-p3-s0">O Talker (decoder de áudio streaming) alcança latência de ~10ms para o primeiro frame, com controle fino sobre prosódia, emoção, sotaques e paralinguística.</span> <span class="s" data-s="b4-p3-s1">Isso é crítico para naturalidade na interação.</span></p>        <h2><span class="s" data-s="b5-h">Resultados e Benchmarks</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Avaliações cobrem capacidades gerais (texto, áudio, reconhecimento) e interação falada.</span> <span class="s" data-s="b5-p0-s1">O modelo é comparado com bases open-source (Moshi, NemotronLabs-VoiceChat) e proprietárias (GPT-Realtime-2, Gemini Live).</span></p><p><span class="s" data-s="b5-p1-s0">No Artificial Analysis Intelligence Index Conversational Dynamics, LLaDA3.0-Live pontua 94.3, com latências de 600ms para interrupção e 990ms para retomada.</span> <span class="s" data-s="b5-p1-s1">No Full-Duplex-Bench v3, obtém 53 pontos.</span></p><p><span class="s" data-s="b5-p2-s0">Em síntese de fala streaming, supera GPT-Realtime-2 em qualidade.</span> <span class="s" data-s="b5-p2-s1">Benchmarks de texto (MMLU-Pro, SuperGPQA) e áudio (MMAU, CoVoST2) mostram competitividade com modelos maiores, validando a eficiência do MoE e da arquitetura unificada.</span></p><p><span class="s" data-s="b5-p3-s0">A tabela de resultados detalha superioridade em reconhecimento (AISHELL, LibriSpeech) e tradução (CoVoST2 BLEU), confirmando que a otimização conjunta não compromete capacidades base.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.44721/figure1.webp" alt="Gráfico comparativo: LLaDA3.0-Live supera concorrentes em interação full-duplex em tempo real, com barras mais longas indicando melhor performance nos benchmarks de dinâmica conversacional." loading="lazy">
+          <figcaption>
+            Gráfico comparativo: LLaDA3.0-Live supera concorrentes em interação full-duplex em tempo real, com barras mais longas indicando melhor performance nos benchmarks de dinâmica conversacional.
+            <span class="source">Figura 1 do paper · Chen et al., arXiv:2612.44721</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">Limitações e Escopo</span></h2>
+<p><span class="s" data-s="b7-p0-s0">O paper foca em latência e naturalidade, mas não aborda robustez a ruído extremo ou ambientes não controlados.</span> <span class="s" data-s="b7-p0-s1">A avaliação de delegação depende da disponibilidade de agentes externos (como Agent-Venus), cujo desempenho varia.</span></p><p><span class="s" data-s="b7-p1-s0">A arquitetura MoE com 8 experts ativados pode limitar a capacidade em tarefas que requerem especialização fina não coberta pelos experts padrão.</span> <span class="s" data-s="b7-p1-s1">A generalização para idiomas além de inglês e chinês não é detalhada.</span></p><p><span class="s" data-s="b7-p2-s0">A difusão bloqueada intra-block melhora latência, mas pode introduzir instabilidades em sequências longas ou complexas, não exploradas no paper.</span> <span class="s" data-s="b7-p2-s1">A integração com ferramentas externas requer acoplamento específico, não sendo plug-and-play universal.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.44721/table4.webp" alt="Tabela de benchmarks: LLaDA3.0-Live (destaque) vs. bases open-source (laranja) e proprietárias (azul). CoVoST2 em BLEU; maior é melhor. Dashes indicam resultados ausentes." loading="lazy">
+          <figcaption>
+            Tabela de benchmarks: LLaDA3.0-Live (destaque) vs. bases open-source (laranja) e proprietárias (azul). CoVoST2 em BLEU; maior é melhor. Dashes indicam resultados ausentes.
+            <span class="source">Tabela 4 do paper · Chen et al., arXiv:2612.44721</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b9-h">Conclusão: Um Passo em Direção à Conversação Natural</span></h2>
+<p><span class="s" data-s="b9-p0-s0">LLaDA3.0-Live demonstra que full-duplex real é viável com arquitetura unificada e otimizações de inferência.</span> <span class="s" data-s="b9-p0-s1">A combinação de MoE eficiente, BiKDA para difusão e Talker de baixa latência resolve gargalos de interação.</span></p><p><span class="s" data-s="b9-p1-s0">O modelo não é uma revolução, mas uma refinamento técnico significativo: alinhar percepção, geração e delegação em uma timeline causal permite que agentes de voz se aproximem da fluidez humana.</span></p><p><span class="s" data-s="b9-p2-s0">Para desenvolvedores, o código aberto e a arquitetura modular oferecem base para experimentos em latência e controle de fala.</span> <span class="s" data-s="b9-p2-s1">As limitações em robustez e generalização indicam áreas para pesquisa futura, mas o paper estabelece um novo baseline para agentes de voz em tempo real.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Arquitetura Thinker-Talker unificada: encoder streaming, LLM MoE (1.3B ativo) e decoder expressivo.</span></li><li><span class="s" data-s="k1">Full-duplex real: timeline causal única coordena escuta, fala e delegação sem estágios sequenciais.</span></li><li><span class="s" data-s="k2">Inferência acelerada: otimização conjunta de autoregressão e difusão bloqueada para self-speculative decoding.</span></li><li><span class="s" data-s="k3">Latência de ~10ms no Talker e 600ms de interrupção, superando GPT-Realtime-2 em síntese streaming.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.44721" rel="noopener">LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.44721" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

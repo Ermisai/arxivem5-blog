@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESPA: Execução Local de Modelos Trilionários em Hardware de Consumo — arXiv em 5</title>
+<meta name="description" content="O paper apresenta ESPA, um sistema que permite rodar modelos de linguagem de até 1.6T parâmetros em laptops e celulares comuns, eliminando a necessidade de nuvem e reduzindo drasticamente o movimento de dados.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ESPA: Execução Local de Modelos Trilionários em Hardware de Consumo">
+<meta property="og:description" content="O paper apresenta ESPA, um sistema que permite rodar modelos de linguagem de até 1.6T parâmetros em laptops e celulares comuns, eliminando a necessidade de nuvem e reduzindo drasticamente o movimento de dados.">
+<meta property="og:image" content="../../assets/papers/2612.29160/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.29160" rel="noopener">arXiv:2612.29160</a>
+    </div>
+    <h1><span class="s" data-s="t">ESPA: Execução Local de Modelos Trilionários em Hardware de Consumo</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper apresenta ESPA, um sistema que permite rodar modelos de linguagem de até 1.6T parâmetros em laptops e celulares comuns, eliminando a necessidade de nuvem e reduzindo drasticamente o movimento de dados.</span></p>
+    <p class="byline">
+      <span>Liu et al.</span>
+      <span>9 min de leitura</span>
+<span>17/12/2026</span>    </p>
+    <div class="listen" data-article="2612.29160" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=-NL3xIe5qRk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da privacidade e da memória</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A promessa da Inteligência Artificial pessoal é clara: assistentes que gerenciam e-mails, calendários e mensagens, aumentando a produtividade individual.</span> <span class="s" data-s="b0-p0-s1">No entanto, a implementação atual depende quase exclusivamente de inferência em nuvem.</span> <span class="s" data-s="b0-p0-s2">Isso expõe dados sensíveis do usuário aos provedores de modelos a cada solicitação, criando um conflito fundamental entre utilidade e privacidade.</span></p><p><span class="s" data-s="b0-p1-s0">Executar modelos de fronteira localmente em dispositivos de consumo, como laptops e smartphones, permanece um desafio técnico significativo.</span> <span class="s" data-s="b0-p1-s1">A limitação principal não é apenas a capacidade de computação, mas a escassez de memória.</span> <span class="s" data-s="b0-p1-s2">Modelos modernos possuem trilhões de parâmetros, exigindo gigabytes ou terabytes de RAM, recursos que hardware de consumo típico não oferece nativamente para a carga completa do modelo.</span></p><p><span class="s" data-s="b0-p2-s0">Neste contexto, o paper &#39;ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices&#39;, de pesquisadores da DAGroup (Peking University), Monash University e UCSB, propõe uma abordagem diferente.</span> <span class="s" data-s="b0-p2-s1">Em vez de apenas tentar compactar modelos ou depender de hardware mais potente, os autores focam na otimização do movimento de dados dentro da hierarquia de memória do dispositivo.</span></p><p><span class="s" data-s="b0-p3-s0">A hipótese central é que a capacidade de inferência local pode ser amplificada substancialmente ao particionar tokens de entrada e distribuir pesos do modelo por toda a hierarquia de memória, em vez de alocar recursos de memória de forma convencional.</span> <span class="s" data-s="b0-p3-s1">O ESPA integra três inovações complementares para alcançar isso: LUMI, Log-Structured Context e FusedSearch.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.29160/figure3.webp" alt="Ilustração do LUMI, o motor de cache hierárquico que divide pesos de especialistas entre GPU e memória RAM host, permitindo a execução de modelos massivos." loading="lazy">
+          <figcaption>
+            Ilustração do LUMI, o motor de cache hierárquico que divide pesos de especialistas entre GPU e memória RAM host, permitindo a execução de modelos massivos.
+            <span class="source">Figura 3 do paper · Liu et al., arXiv:2612.29160</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">LUMI: Cache Hierárquico de Especialistas</span></h2>
+<p><span class="s" data-s="b2-p0-s0">A primeira inovação do ESPA é o LUMI (Local Unified Memory Inference), um mecanismo de inferência projetado para modelos MoE (Mixture of Experts).</span> <span class="s" data-s="b2-p0-s1">Em modelos MoE, apenas um subconjunto de &#39;especialistas&#39; é ativado para cada token de entrada, o que oferece uma oportunidade única para otimização de memória.</span> <span class="s" data-s="b2-p0-s2">O LUMI trata a memória do dispositivo como uma estrutura em camadas.</span></p><p><span class="s" data-s="b2-p1-s0">O sistema utiliza slots fixos na GPU (L1) para os pesos densos residentes e os especialistas mais frequentemente acessados.</span> <span class="s" data-s="b2-p1-s1">Para os demais especialistas, o LUMI utiliza a memória host (RAM) como um cache de nível 2 (L2).</span> <span class="s" data-s="b2-p1-s2">Diferente de sistemas anteriores que movem dados de forma reativa, o LUMI prevê padrões de reutilização de cache e pré-carrega especialistas em ondas, sobrepondo a leitura de dados com a computação.</span></p><p><span class="s" data-s="b2-p2-s0">Isso permite que o ESPA execute modelos com até 1.6T de parâmetros em um laptop com apenas 24 GB de VRAM de GPU e 192 GB de RAM host.</span> <span class="s" data-s="b2-p2-s1">O sistema mantém a exatidão bit-a-bit (lossless), ou seja, não há perda de precisão numérica ou degradação na qualidade da saída devido à quantização agressiva ou substituição de pesos.</span> <span class="s" data-s="b2-p2-s2">O throughput de decodificação é significativamente melhorado ao evitar que a GPU fique ociosa aguardando dados da RAM.</span></p><p><span class="s" data-s="b2-p3-s0">Em testes no MacBook Pro com RTX 5090, o LUMI decodificou o modelo DeepSeek-V4-Pro (1.6T) a 2.07 tokens por segundo.</span> <span class="s" data-s="b2-p3-s1">Em um dispositivo móvel com 12 GB de memória, o modelo DeepSeek-V4.1-Flash (748B) alcançou 1.5 tokens por segundo.</span> <span class="s" data-s="b2-p3-s2">Esses tamanhos de modelo são 2.1 vezes e 16 vezes maiores, respectivamente, do que os maiores modelos suportados por sistemas locais anteriores no mesmo hardware.</span></p>        <h2><span class="s" data-s="b3-h">Log-Structured Context: Reúso Incremental</span></h2>
+<p><span class="s" data-s="b3-p0-s0">O segundo desafio é o processamento do contexto.</span> <span class="s" data-s="b3-p0-s1">Em assistentes pessoais, as conversas podem ser longas e o histórico de tokens pode exceder a janela de atenção do modelo.</span> <span class="s" data-s="b3-p0-s2">Sistemas tradicionais reprocessam todo o histórico ou utilizam técnicas de resumo que podem perder detalhes importantes, além de gerar latência alta nas interações subsequentes.</span></p><p><span class="s" data-s="b3-p1-s0">O ESPA introduz o Log-Structured Context (LSC), uma abordagem que elimina o processamento redundante do contexto.</span> <span class="s" data-s="b3-p1-s1">O LSC mantém um cache de KV (Key-Value) incremental.</span> <span class="s" data-s="b3-p1-s2">Para turnos recentes, os tokens são mantidos verbatim (literalmente), enquanto o histórico antigo é resumido de forma eficiente.</span> <span class="s" data-s="b3-p1-s3">Isso permite que o sistema reutilize o cache de atenção de turnos anteriores sem precisar recalculá-lo do zero.</span></p><p><span class="s" data-s="b3-p2-s0">A estrutura log-estruturada organiza o contexto de forma que os dados mais relevantes sejam acessados rapidamente.</span> <span class="s" data-s="b3-p2-s1">Isso reduz drasticamente o tempo até o primeiro token (TTFT) em interações de acompanhamento.</span> <span class="s" data-s="b3-p2-s2">Nos testes, o TTFT para o modelo Qwen3.6 caiu de aproximadamente 3 segundos (sem reúso) para entre 0.05 e 0.08 segundos.</span> <span class="s" data-s="b3-p2-s3">Para entradas massivas de 214.724 tokens, o tempo de pré-processamento caiu de 84.28 segundos para 5.00 segundos.</span></p><p><span class="s" data-s="b3-p3-s0">Essa otimização é crucial para a experiência do usuário em tempo real.</span> <span class="s" data-s="b3-p3-s1">Ao reduzir a latência de follow-up, o ESPA torna a interação com modelos grandes localmente viável para uso contínuo, onde a resposta deve ser quase instantânea.</span> <span class="s" data-s="b3-p3-s2">O sistema não perde a capacidade de resposta ao lidar com contextos longos, mantendo a precisão através do reúso inteligente do estado interno do modelo.</span></p>        <h2><span class="s" data-s="b4-h">FusedSearch: Ferramentas Otimizadas</span></h2>
+<p><span class="s" data-s="b4-p0-s0">Assistentes pessoais frequentemente precisam buscar informações externas.</span> <span class="s" data-s="b4-p0-s1">O padrão atual envolve um loop &#39;search-then-fetch&#39;: o modelo gera uma consulta, busca resultados, lê as páginas e depois gera outra consulta.</span> <span class="s" data-s="b4-p0-s2">Esse processo multiplica o número de rodadas de inferência e o volume de texto retornado ao modelo, aumentando a latência e o custo computacional.</span></p><p><span class="s" data-s="b4-p1-s0">O ESPA propõe o FusedSearch, que consolida múltiplas rodadas de recuperação de informações em uma única operação limitada.</span> <span class="s" data-s="b4-p1-s1">Em vez de várias chamadas de ferramenta e leituras de página completas, o FusedSearch realiza uma única chamada de busca e retorna um bloco de texto compacto e relevante (até 900 caracteres por página, em média).</span></p><p><span class="s" data-s="b4-p2-s0">Essa abordagem reduz o número de rodadas do modelo por solicitação de ferramenta.</span> <span class="s" data-s="b4-p2-s1">Nos testes, o FusedSearch reduziu o número de chamadas de ferramenta para lookup na web de 4 para 1.</span> <span class="s" data-s="b4-p2-s2">O volume de texto retornado ao modelo caiu em 84%, de uma mediana de 18.779 caracteres para 3.087 caracteres.</span> <span class="s" data-s="b4-p2-s3">O tempo de wall-clock para a lookup caiu 45%, de 12.4 segundos para 6.8 segundos.</span></p><p><span class="s" data-s="b4-p3-s0">Ao reduzir a sobrecarga de contexto e o movimento de dados associado às ferramentas, o ESPA mantém a eficiência do sistema mesmo quando o assistente precisa acessar o mundo externo.</span> <span class="s" data-s="b4-p3-s1">A operação é desenhada para ser bounded (limitada), evitando que o modelo seja inundado com dados irrelevantes que poderiam degradar sua performance ou aumentar o tempo de resposta.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.29160/figure5.webp" alt="Controles de segurança do ESPA que detectam e ocultam dados sensíveis, garantindo que o processamento seja local e que apenas dados autorizados saiam do dispositivo." loading="lazy">
+          <figcaption>
+            Controles de segurança do ESPA que detectam e ocultam dados sensíveis, garantindo que o processamento seja local e que apenas dados autorizados saiam do dispositivo.
+            <span class="source">Figura 5 do paper · Liu et al., arXiv:2612.29160</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b6-h">Segurança e Execução Isolada</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Além da eficiência, o ESPA enfatiza a segurança.</span> <span class="s" data-s="b6-p0-s1">O sistema é projetado para executar em um ambiente sandboxed (isolado), onde o modelo tem acesso autorizado apenas aos dados do usuário que foram explicitamente permitidos.</span> <span class="s" data-s="b6-p0-s2">Dados sensíveis, como números de telefone, identidades e chaves de API, são detectados e ocultados do modelo durante o processamento.</span></p><p><span class="s" data-s="b6-p1-s0">O sistema impõe um controle rigoroso sobre a saída de dados.</span> <span class="s" data-s="b6-p1-s1">Apenas operações autorizadas pelo usuário podem acessar a rede ou recursos externos.</span> <span class="s" data-s="b6-p1-s2">Isso garante que, mesmo que o modelo seja executado localmente, ele não vaze inadvertidamente informações confidenciais.</span> <span class="s" data-s="b6-p1-s3">A arquitetura do ESPA separa claramente o processamento de inferência do acesso a dados sensíveis.</span></p><p><span class="s" data-s="b6-p2-s0">Os autores demonstram que é possível manter a privacidade sem sacrificar a funcionalidade.</span> <span class="s" data-s="b6-p2-s1">O modelo opera localmente, processando o contexto do usuário sem enviar dados brutos para a nuvem.</span> <span class="s" data-s="b6-p2-s2">As únicas comunicações externas são as ferramentas de busca autorizadas, que são filtradas e limitadas pelo FusedSearch.</span> <span class="s" data-s="b6-p2-s3">Isso coloca o controle dos dados nas mãos do usuário, alinhando-se com a promessa de IA pessoal verdadeiramente privada.</span></p>        <h2><span class="s" data-s="b7-h">Resultados de Desempenho</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Os experimentos do ESPA foram conduzidos em hardware de consumo variado, incluindo laptops com RTX 5090 (24 GB VRAM), RTX 5070 Ti (12 GB VRAM), MacBook Pro com M5 Max e iPhone 18 Pro Max (12 GB RAM).</span> <span class="s" data-s="b7-p0-s1">Os modelos avaliados variam de 2B a 1.6T parâmetros, incluindo DeepSeek-V4, Qwen3 e GLM-5.3.</span></p><p><span class="s" data-s="b7-p1-s0">Em termos de throughput de decodificação, o ESPA superou significativamente as alternativas existentes.</span> <span class="s" data-s="b7-p1-s1">No MacBook Pro, o LUMI alcançou 8.30 tokens/s com o DeepSeek-V4.1-Flash FP8, contra 0.55 tokens/s do oMLX, uma melhoria de 15.1 vezes.</span> <span class="s" data-s="b7-p1-s2">No iPhone, o sistema alcançou 11.66 tokens/s com o MiniCPM-V 4.7, superando o LES em 1.26 vezes.</span></p><p><span class="s" data-s="b7-p2-s0">A capacidade de escala é impressionante.</span> <span class="s" data-s="b7-p2-s1">O ESPA rodou modelos 2.1 vezes maiores que os suportados por sistemas locais anteriores em laptops e 16 vezes maiores em celulares.</span> <span class="s" data-s="b7-p2-s2">Isso demonstra que a barreira de memória não é mais um impedimento absoluto para modelos de fronteira em dispositivos de consumo, desde que a gestão de dados seja otimizada.</span></p><p><span class="s" data-s="b7-p3-s0">Os resultados mostram que a eliminação de movimento redundante de dados é a chave para viabilizar a IA local em larga escala.</span> <span class="s" data-s="b7-p3-s1">O ESPA não apenas roda modelos maiores, mas o faz com latência competitiva e precisão mantida, oferecendo uma alternativa viável à inferência em nuvem para aplicações sensíveis à privacidade.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.29160/figure7.webp" alt="Gráfico de throughput de decodificação versus tamanho do modelo, mostrando a faixa de operação do ESPA em diferentes dispositivos de consumo." loading="lazy">
+          <figcaption>
+            Gráfico de throughput de decodificação versus tamanho do modelo, mostrando a faixa de operação do ESPA em diferentes dispositivos de consumo.
+            <span class="source">Figura 7 do paper · Liu et al., arXiv:2612.29160</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b9-h">Limitações e Considerações</span></h2>
+<p><span class="s" data-s="b9-p0-s0">Apesar dos avanços, o ESPA apresenta limitações.</span> <span class="s" data-s="b9-p0-s1">A latência de decodificação para modelos extremamente grandes (como o 1.6T) ainda é baixa em termos absolutos (aproximadamente 2 tokens/s em laptops), o que pode não ser suficiente para interações em tempo real muito exigentes.</span> <span class="s" data-s="b9-p0-s2">A performance depende fortemente da largura de banda da memória host e da GPU, variando entre dispositivos.</span></p><p><span class="s" data-s="b9-p1-s0">O sistema requer hardware com memória unificada ou alta capacidade de RAM host para funcionar efetivamente.</span> <span class="s" data-s="b9-p1-s1">Dispositivos com restrições severas de memória ou largura de banda podem não beneficiar-se plenamente das otimizações do LUMI.</span> <span class="s" data-s="b9-p1-s2">Além disso, a complexidade do software e a necessidade de co-otimização entre computação e acesso à memória podem dificultar a implementação em outros frameworks de inferência.</span></p><p><span class="s" data-s="b9-p2-s0">Os testes foram conduzidos em um conjunto específico de modelos e hardware.</span> <span class="s" data-s="b9-p2-s1">A generalização para arquiteturas de modelos diferentes ou para hardware de fabricantes terceiros não foi totalmente explorada.</span> <span class="s" data-s="b9-p2-s2">A segurança, embora robusta, depende da correta configuração do sandbox e da autorização do usuário, o que introduz uma camada de complexidade operacional.</span></p><p><span class="s" data-s="b9-p3-s0">O ESPA não resolve todos os problemas de eficiência energética.</span> <span class="s" data-s="b9-p3-s1">A execução de modelos grandes em hardware de consumo ainda consome significativamente mais energia do que modelos menores ou inferência em nuvem, o que pode impactar a bateria de dispositivos móveis.</span> <span class="s" data-s="b9-p3-s2">A otimização foca em throughput e latência, não necessariamente em eficiência energética por token.</span></p>        <h2><span class="s" data-s="b10-h">Conclusão</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O ESPA demonstra que a execução local de modelos de linguagem de escala frontier é viável em dispositivos de consumo, desafiando a noção de que a nuvem é indispensável para IA pessoal.</span> <span class="s" data-s="b10-p0-s1">Ao focar na eliminação de movimento redundante de dados através do LUMI, Log-Structured Context e FusedSearch, os autores alcançam eficiência e privacidade sem sacrificar a capacidade do modelo.</span></p><p><span class="s" data-s="b10-p1-s0">Os resultados mostram que é possível rodar modelos 1.6T em laptops e 748B em celulares, com latências competitivas e precisão mantida.</span> <span class="s" data-s="b10-p1-s1">Isso abre caminho para assistentes pessoais que operam totalmente offline, dando aos usuários controle total sobre seus dados sensíveis.</span></p><p><span class="s" data-s="b10-p2-s0">O trabalho destaca a importância da otimização de sistema, não apenas de modelos.</span> <span class="s" data-s="b10-p2-s1">A co-otimização de computação e memória acessível pode desbloquear capacidades que parecem impossíveis sob restrições de hardware rígidas.</span> <span class="s" data-s="b10-p2-s2">O ESPA serve como um marco para a próxima geração de IA local, priorizando a privacidade e a eficiência.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b11-t">Números Chave do ESPA</span></h3>
+          <p><span class="s" data-s="b11-c-s0">ESPA roda modelos 2.1x maiores em laptops e 16x maiores em celulares que sistemas anteriores.</span> <span class="s" data-s="b11-c-s1">O throughput de decodificação é até 15x mais rápido que o oMLX.</span> <span class="s" data-s="b11-c-s2">O tempo de resposta para follow-ups cai de 3s para &lt;0.1s.</span> <span class="s" data-s="b11-c-s3">O volume de texto retornado por buscas é reduzido em 6.3x.</span></p>
+        </aside>
+
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">ESPA permite rodar modelos de 1.6T parâmetros em laptops com 24GB VRAM e 748B em celulares com 12GB RAM, usando cache hierárquico (LUMI) para gerenciar memória.</span></li><li><span class="s" data-s="k1">O Log-Structured Context reduz o tempo de resposta para interações subsequentes de ~3s para &lt;0.1s através de reúso incremental de cache de atenção.</span></li><li><span class="s" data-s="k2">O FusedSearch consolida buscas em uma única chamada, reduzindo o volume de texto enviado ao modelo em 84% e a latência de ferramentas em 45%.</span></li><li><span class="s" data-s="k3">O sistema mantém exatidão bit-a-bit (lossless) e executa localmente, garantindo que dados sensíveis não saiam do dispositivo, diferentemente de soluções baseadas em nuvem.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.29160" rel="noopener">ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.29160" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

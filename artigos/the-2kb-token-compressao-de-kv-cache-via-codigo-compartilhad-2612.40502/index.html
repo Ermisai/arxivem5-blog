@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2KB Token: Compressão de KV Cache via Código Compartilhado Int4 — arXiv em 5</title>
+<meta name="description" content="Os autores propõem comprimir as chaves e valores de todos os layers de um token em um único código int4 de 2 KB, permitindo atenção direta sem reconstrução em bf16, reduzindo o uso de memória em até 72x com perda de precisão mínima.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The 2KB Token: Compressão de KV Cache via Código Compartilhado Int4">
+<meta property="og:description" content="Os autores propõem comprimir as chaves e valores de todos os layers de um token em um único código int4 de 2 KB, permitindo atenção direta sem reconstrução em bf16, reduzindo o uso de memória em até 72x com perda de precisão mínima.">
+<meta property="og:image" content="../../assets/papers/2612.40502/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.40502" rel="noopener">arXiv:2612.40502</a>
+    </div>
+    <h1><span class="s" data-s="t">The 2KB Token: Compressão de KV Cache via Código Compartilhado Int4</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Os autores propõem comprimir as chaves e valores de todos os layers de um token em um único código int4 de 2 KB, permitindo atenção direta sem reconstrução em bf16, reduzindo o uso de memória em até 72x com perda de precisão mínima.</span></p>
+    <p class="byline">
+      <span>Bicsi</span>
+      <span>8 min de leitura</span>
+<span>24/12/2026</span>    </p>
+    <div class="listen" data-article="2612.40502" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=tcYx66BkVPc" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Gargalo da Memória em Contextos Longos</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A inferência de modelos de linguagem grandes (LLMs) com contextos longos enfrenta um limite físico claro: a memória da GPU.</span> <span class="s" data-s="b0-p0-s1">O cache KV (Key-Value), que armazena as representações intermediárias de cada token gerado, cresce linearmente com o número de tokens e a profundidade do modelo.</span> <span class="s" data-s="b0-p0-s2">Em modelos modernos, esse cache consome gigabytes de memória mesmo para um único prompt, limitando severamente o tamanho do lote (batch size) que pode ser processado simultaneamente.</span></p><p><span class="s" data-s="b0-p1-s0">Para ilustrar a gravidade, considere o Qwen3-4B.</span> <span class="s" data-s="b0-p1-s1">Armazenar as chaves e valores de um único token em precisão bf16 (16 bits) requer aproximadamente 147 KB.</span> <span class="s" data-s="b0-p1-s2">Isso significa que um prompt de 32.000 tokens ocupa cerca de 4,7 GB de memória apenas para o cache.</span> <span class="s" data-s="b0-p1-s3">Em uma GPU de 24 GB, como a NVIDIA L4, é impossível servir mais de quatro sequências concorrentes desse tamanho.</span> <span class="s" data-s="b0-p1-s4">O hardware fica ocioso, esperando dados da memória HBM (High Bandwidth Memory), enquanto o compute fica subutilizado.</span></p><p><span class="s" data-s="b0-p2-s0">As soluções existentes tentam mitigar isso através de quantização por layer ou evicção de tokens.</span> <span class="s" data-s="b0-p2-s1">A quantização por layer (como KIVI ou KVQuant) reduz o tamanho por layer, mas ignora a redundância significativa que existe entre diferentes camadas do modelo.</span> <span class="s" data-s="b0-p2-s2">A evicção (como StreamingLLM ou SnapKV) descarta tokens antigos para economizar espaço, o que é arriscado se o modelo precisar recuperar informações específicas desses tokens descartados posteriormente.</span></p><p><span class="s" data-s="b0-p3-s0">Este paper introduz uma abordagem híbrida e radical: em vez de descartar tokens ou comprimi-los independentemente por layer, os autores propõem comprimir todos os dados KV de um token em um único vetor int4 de 2 KB compartilhado entre todas as camadas.</span> <span class="s" data-s="b0-p3-s1">Essa técnica, chamada KVBits, permite que o modelo atenda diretamente a esse código comprimido, sem nunca precisar descompactá-lo para bf16, quebrando a barreira de largura de banda de memória.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.40502/figure1.webp" alt="Diagrama do processo de decodificação sem materialização. O token é armazenado como um código int4 compartilhado. Cada layer acessa apenas uma fatia cíclica desse código, permitindo que as atenções sejam calculadas diretamente sobre o código comprimido, sem reconstruir os tensores K e V originais." loading="lazy">
+          <figcaption>
+            Diagrama do processo de decodificação sem materialização. O token é armazenado como um código int4 compartilhado. Cada layer acessa apenas uma fatia cíclica desse código, permitindo que as atenções sejam calculadas diretamente sobre o código comprimido, sem reconstruir os tensores K e V originais.
+            <span class="source">Figura 1 do paper · Bicsi, arXiv:2612.40502</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">A Ideia Central: Código Compartilhado e Acesso Direto</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O cerne da proposta é a existência de uma forte correlação entre as representações de chaves e valores em diferentes camadas para o mesmo token.</span> <span class="s" data-s="b2-p0-s1">Em vez de armazenar esses dados separadamente, os autores criam um &#39;código&#39; único de 2 KB (4.096 valores int4) que representa a informação essencial de todos os layers simultaneamente.</span> <span class="s" data-s="b2-p0-s2">Isso resulta em uma compressão bruta de 72x no Qwen3-4B.</span></p><p><span class="s" data-s="b2-p1-s0">No entanto, apenas armazenar o código não é suficiente.</span> <span class="s" data-s="b2-p1-s1">Se cada layer precisasse ler os 2 KB completos duas vezes (uma vez para calcular os scores de atenção e outra para calcular a saída ponderada), o tráfego de memória seria equivalente ao do bf16, anulando qualquer ganho de velocidade.</span> <span class="s" data-s="b2-p1-s2">Para resolver isso, o paper introduz um esquema de particionamento inteligente.</span></p><p><span class="s" data-s="b2-p2-s0">Cada layer não acessa o código inteiro.</span> <span class="s" data-s="b2-p2-s1">Em vez disso, o código é dividido em uma parte global compartilhada e setores locais cíclicos.</span> <span class="s" data-s="b2-p2-s2">Cada layer lê apenas uma fatia específica (cerca de 768 bytes) desse código global.</span> <span class="s" data-s="b2-p2-s3">Essa fatia é lida duas vezes durante a atenção: uma para projetar a query e calcular os scores, e outra para acumular os valores ponderados.</span> <span class="s" data-s="b2-p2-s4">Como cada layer lê menos dados, o tráfego de memória por layer cai para 1,5 KB, 2,67 vezes menos que o bf16.</span></p><p><span class="s" data-s="b2-p3-s0">A grande inovação é que o decodificador (que mapeia o código int4 de volta para o espaço de features do layer) é &#39;dobrado&#39; (folded) diretamente no kernel de atenção.</span> <span class="s" data-s="b2-p3-s1">Isso significa que o modelo nunca materializa os tensores K e V em bf16.</span> <span class="s" data-s="b2-p3-s2">O cálculo de atenção ocorre diretamente sobre o código compacto, usando operações matriciais otimizadas em Triton.</span> <span class="s" data-s="b2-p3-s3">Isso elimina a latência e o custo de memória da descompressão.</span></p>        <h2><span class="s" data-s="b3-h">Preparação e Normalização dos Dados</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Antes da compressão, os dados KV precisam ser preparados para garantir que a informação seja preservada de forma eficiente no espaço int4.</span> <span class="s" data-s="b3-p0-s1">Os autores identificam que as chaves e valores de diferentes layers operam em escalas muito diferentes e que as chaves frequentemente carregam um viés constante que é rotacionado pelas embeddings posicionais (RoPE).</span></p><p><span class="s" data-s="b3-p1-s0">O primeiro passo é remover a média rotacionada das chaves.</span> <span class="s" data-s="b3-p1-s1">Como a RoPE transforma um vetor constante em uma função previsível da posição, os autores estimam esse viés durante uma fase de calibração e o subtraem antes da codificação.</span> <span class="s" data-s="b3-p1-s2">Isso evita que bits preciosos do código int4 sejam desperdiçados representando uma informação que já é conhecida pelo modelo durante a decodificação.</span></p><p><span class="s" data-s="b3-p2-s0">Em seguida, é realizada uma whitening (branqueamento) direcionada.</span> <span class="s" data-s="b3-p2-s1">Nem todas as dimensões das chaves e valores são igualmente importantes para a atenção.</span> <span class="s" data-s="b3-p2-s2">Os autores ponderam as direções dos dados com base nos momentos de segunda ordem das queries (para chaves) e das saídas (para valores).</span> <span class="s" data-s="b3-p2-s3">Isso transforma os erros de aproximação em distâncias euclidianas ordinárias, garantindo que a compressão minimize o impacto na qualidade da atenção.</span></p><p><span class="s" data-s="b3-p3-s0">Por fim, a energia de cada layer é equalizada.</span> <span class="s" data-s="b3-p3-s1">Cada bloco de chave e valor é escalonado para ter variância unitária.</span> <span class="s" data-s="b3-p3-s2">Isso cria um alvo de normalização comum para todos os layers, permitindo que um único código int4 de 2 KB seja eficaz para representar a informação de todas as 36 camadas do Qwen3-4B, sem que uma camada domine a representação em detrimento das outras.</span></p>        <h2><span class="s" data-s="b4-h">Treinamento Offline via Distilação KL</span></h2>
+<p><span class="s" data-s="b4-p0-s0">A compressão e o esquema de acesso cíclico introduzem uma aproximação.</span> <span class="s" data-s="b4-p0-s1">Para garantir que o modelo mantenha sua precisão, os autores treinam um codificador e um decodificador leves.</span> <span class="s" data-s="b4-p0-s2">Crucialmente, os pesos do modelo de linguagem original permanecem congelados.</span> <span class="s" data-s="b4-p0-s3">O treinamento é feito offline, em poucas horas em uma única GPU.</span></p><p><span class="s" data-s="b4-p1-s0">O método de treinamento usa distilação de divergência de KL (Kullback-Leibler).</span> <span class="s" data-s="b4-p1-s1">Os autores alimentam sequências de texto com passagens repetidas e saltos grandes de posição para o modelo original e capturam a distribuição de saída exata.</span> <span class="s" data-s="b4-p1-s2">Em seguida, ajustam os parâmetros do codificador/decodificador para que a saída do modelo comprimido minimize a divergência KL em relação a essa distribuição alvo.</span></p><p><span class="s" data-s="b4-p2-s0">Essa abordagem é superior ao uso de apenas erro quadrático médio (MSE).</span> <span class="s" data-s="b4-p2-s1">Enquanto o MSE pode parecer bom em métricas de perplexidade geral, ele falha em capturar a capacidade do modelo de copiar e rastrear informações em longas sequências.</span> <span class="s" data-s="b4-p2-s2">A distilação KL foca na distribuição de probabilidade final, garantindo que o modelo comprimido tome as mesmas decisões de geração que o modelo original.</span></p><p><span class="s" data-s="b4-p3-s0">O treinamento é feito em batches de sequências longas (até 36.864 tokens) para expor o codificador a padrões de longo alcance.</span> <span class="s" data-s="b4-p3-s1">Isso resulta em um sistema que, uma vez treinado, pode ser implantado como um backend de cache drop-in no Hugging Face, sem necessidade de qualquer busca heurística ou ajuste em tempo de inferência.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b5-t">Precisão Quase Perfeita</span></h3>
+          <p><span class="s" data-s="b5-c-s0">No benchmark LongBench com 8 tarefas de contexto longo, o Qwen3-4B comprimido a 2 KB/token atingiu 56,92 de pontuação, contra 57,31 do modelo bf16 exato.</span> <span class="s" data-s="b5-c-s1">Isso representa 99,32% da precisão original.</span> <span class="s" data-s="b5-c-s2">Em comparação, métodos de evicção como SnapKV caíram para 54,87, e o StreamingLLM para 40,19, demonstrando a superioridade da compressão cruzada sobre a descarte de tokens.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b6-h">Resultados de Sistema e Desempenho</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Os testes foram realizados em três modelos: Qwen3-0.6B, Qwen3-4B e Llama-3.1-8B, em uma GPU NVIDIA L4 de 24 GB.</span> <span class="s" data-s="b6-p0-s1">O ganho de eficiência de memória é drástico.</span> <span class="s" data-s="b6-p0-s2">No Qwen3-4B, o cache de 32k tokens cai de 4,72 GB para apenas 84,7 MB (uma redução total de 56x, considerando os tokens exatos mantidos).</span> <span class="s" data-s="b6-p0-s3">Isso permite que uma única GPU sirva até 64 sequências concorrentes de 32k tokens, armazenando mais de 2 milhões de tokens em cache simultaneamente.</span></p><p><span class="s" data-s="b6-p1-s0">Em termos de velocidade, o método supera o FlashDecoding em bf16 para tamanhos de lote pequenos a médios.</span> <span class="s" data-s="b6-p1-s1">Para batch sizes de 1 a 3, o KVBits é mais rápido porque o ganho de redução de largura de banda supera o overhead da atenção direta.</span> <span class="s" data-s="b6-p1-s2">Para batch sizes maiores, o throughput do KVBits escala linearmente e atinge 2,01x o throughput de pico do bf16, graças à capacidade de manter muitos mais tokens na memória.</span></p><p><span class="s" data-s="b6-p2-s0">A latência de atenção também melhora significativamente.</span> <span class="s" data-s="b6-p2-s1">Como o tráfego de memória por layer é reduzido em 2,67x, o tempo gasto esperando dados da HBM diminui.</span> <span class="s" data-s="b6-p2-s2">Em cenários de geração contínua (free-running), o método mantém a precisão de recuperação de agulhas (needle retrieval) em 100% para buscas simples e múltiplas, rivalizando com o bf16 exato.</span></p><p><span class="s" data-s="b6-p3-s0">Além disso, a técnica é ortogonal a métodos de evicção.</span> <span class="s" data-s="b6-p3-s1">Ao combinar o KVBits com o SnapKV (que descarta tokens menos importantes antes da compressão), os autores alcançaram uma compressão de 144x (1 KB/token) sem queda adicional de precisão.</span> <span class="s" data-s="b6-p3-s2">Isso abre caminho para contextos ainda mais longos em hardware de consumo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.40502/figure2.webp" alt="Gráficos de desempenho no Qwen3-4B. O gráfico (a) mostra o throughput de inferência, onde o KVBits supera o FlashDecoding bf16 em batch sizes baixos e escala para 64 sequências concorrentes, dobrando o throughput de pico. O gráfico (b) mostra a latência de atenção reduzida." loading="lazy">
+          <figcaption>
+            Gráficos de desempenho no Qwen3-4B. O gráfico (a) mostra o throughput de inferência, onde o KVBits supera o FlashDecoding bf16 em batch sizes baixos e escala para 64 sequências concorrentes, dobrando o throughput de pico. O gráfico (b) mostra a latência de atenção reduzida.
+            <span class="source">Figura 2 do paper · Bicsi, arXiv:2612.40502</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Limitações e Considerações Finais</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Apesar dos resultados impressionantes, a abordagem tem limitações.</span> <span class="s" data-s="b8-p0-s1">O treinamento offline requer um período de calibração e ajuste fino dos codecs, o que adiciona complexidade ao pipeline de implantação se os pesos do modelo mudarem frequentemente.</span> <span class="s" data-s="b8-p0-s2">Além disso, a técnica assume que a redundância entre layers é suficientemente alta para ser codificada eficientemente, o que pode variar entre arquiteturas de modelos.</span></p><p><span class="s" data-s="b8-p1-s0">Outro ponto é a precisão dos tokens exatos.</span> <span class="s" data-s="b8-p1-s1">Os autores mantêm os primeiros 4 tokens (sink tokens) e os últimos 128 tokens em bf16 exato.</span> <span class="s" data-s="b8-p1-s2">Isso significa que o ganho de compressão é máximo para tokens intermediários.</span> <span class="s" data-s="b8-p1-s3">Para prompts extremamente curtos, o overhead fixo do esquema de código pode não valer a pena, embora o impacto seja marginal em contextos longos.</span></p><p><span class="s" data-s="b8-p2-s0">O paper também destaca que, embora a compressão seja eficaz, a qualidade depende da fase de treinamento.</span> <span class="s" data-s="b8-p2-s1">Se o modelo for fine-tunado para uma tarefa específica após a compressão, os codecs podem precisar ser re-treinados ou ajustados para capturar as novas distribuições de features, caso contrário, a precisão pode degradar.</span></p><p><span class="s" data-s="b8-p3-s0">Em resumo, o &#39;2KB Token&#39; representa um avanço significativo na otimização de inferência de LLMs.</span> <span class="s" data-s="b8-p3-s1">Ao explorar a redundância cruzada entre layers e eliminar a materialização de tensores, os autores demonstram que é possível servir contextos massivos em GPUs de consumo, mantendo a precisão do modelo original.</span> <span class="s" data-s="b8-p3-s2">Isso torna viável a aplicação de LLMs de contexto longo em cenários onde o custo de hardware era anteriormente proibitivo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.40502/table1.webp" alt="Tabela de resultados no LongBench. Confirma que a compressão a 2 KB/token mantém 99,32% da precisão do bf16, superando métodos de evicção como SnapKV e StreamingLLM em múltiplas tarefas de QA e recuperação." loading="lazy">
+          <figcaption>
+            Tabela de resultados no LongBench. Confirma que a compressão a 2 KB/token mantém 99,32% da precisão do bf16, superando métodos de evicção como SnapKV e StreamingLLM em múltiplas tarefas de QA e recuperação.
+            <span class="source">Tabela 1 do paper · Bicsi, arXiv:2612.40502</span>
+          </figcaption>
+        </figure>
+
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Substitui o cache KV por um código int4 de 2 KB compartilhado entre todos os layers, eliminando a redundância inter-layer.</span></li><li><span class="s" data-s="k1">O kernel de atenção opera diretamente sobre o código comprimido, sem materializar os tensores bf16, reduzindo o tráfego de memória.</span></li><li><span class="s" data-s="k2">A técnica mantém 99,3% da precisão do modelo original em benchmarks de contexto longo e acelera o throughput em até 2x.</span></li><li><span class="s" data-s="k3">O treinamento do codificador/decodificador é offline e leve, usando distilação KL, sem alterar os pesos do modelo base.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.40502" rel="noopener">The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.40502" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebsiteBench: Agentes de IA ainda falham em reconstruir sites complexos — arXiv em 5</title>
+<meta name="description" content="Um benchmark de 70 sites testa se agentes de IA podem aprender a funcionalidade de um website apenas navegando e reconstruí-lo offline. Os resultados mostram que, mesmo os melhores modelos, falham em 74% dos testes.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WebsiteBench: Agentes de IA ainda falham em reconstruir sites complexos">
+<meta property="og:description" content="Um benchmark de 70 sites testa se agentes de IA podem aprender a funcionalidade de um website apenas navegando e reconstruí-lo offline. Os resultados mostram que, mesmo os melhores modelos, falham em 74% dos testes.">
+<meta property="og:image" content="../../assets/papers/2612.39766/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Agentes</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.39766" rel="noopener">arXiv:2612.39766</a>
+    </div>
+    <h1><span class="s" data-s="t">WebsiteBench: Agentes de IA ainda falham em reconstruir sites complexos</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um benchmark de 70 sites testa se agentes de IA podem aprender a funcionalidade de um website apenas navegando e reconstruí-lo offline.</span> <span class="s" data-s="d-s1">Os resultados mostram que, mesmo os melhores modelos, falham em 74% dos testes.</span></p>
+    <p class="byline">
+      <span>Zhang et al.</span>
+      <span>9 min de leitura</span>
+<span>23/12/2026</span>    </p>
+    <div class="listen" data-article="2612.39766" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=FgTx2VWnemg" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O desafio da reconstrução cega</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Richard Feynman disse: &#34;O que não posso criar, não entendo&#34;.</span> <span class="s" data-s="b0-p0-s1">Essa frase resume um problema fundamental na inteligência artificial atual: a capacidade de observar um sistema e reproduzi-lo funcionalmente.</span> <span class="s" data-s="b0-p0-s2">Enquanto os modelos de linguagem (LLMs) brilham em gerar texto ou código a partir de especificações, sua habilidade de inferir regras subjacentes a partir de interações obscuras permanece limitada.</span> <span class="s" data-s="b0-p0-s3">O paper &#34;WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?&#34; propõe um teste rigoroso para essa hipótese, questionando se agentes de IA podem aprender a funcionalidade de um website desconhecido apenas navegando nele e, em seguida, reconstruir uma réplica offline funcional.</span></p><p><span class="s" data-s="b0-p1-s0">A premissa é simples, mas o ambiente é traiçoeiro.</span> <span class="s" data-s="b0-p1-s1">Em tarefas típicas de geração de sites, o agente recebe screenshots, esboços ou especificações detalhadas.</span> <span class="s" data-s="b0-p1-s2">No WebsiteBench, essas facilidades são proibidas.</span> <span class="s" data-s="b0-p1-s3">O agente é colocado diante de um website de referência local, onde não tem acesso ao código-fonte, HTML, JavaScript ou APIs.</span> <span class="s" data-s="b0-p1-s4">Sua única janela para o mundo é um navegador.</span> <span class="s" data-s="b0-p1-s5">Ele tem 16 horas para explorar, entender a lógica de negócios, os fluxos de dados e a persistência de estado, e então construir uma aplicação offline que se comporte idêntica ao original.</span></p><p><span class="s" data-s="b0-p2-s0">Por que isso é difícil?</span> <span class="s" data-s="b0-p2-s1">Websites modernos não são apenas páginas estáticas; são sistemas de estado.</span> <span class="s" data-s="b0-p2-s2">O que você vê depende de ações anteriores, de sessões ativas e de lógica no servidor que não é visível.</span> <span class="s" data-s="b0-p2-s3">Um formulário de cadastro pode parecer simples, mas sua validação, a criação de um usuário no banco de dados e a persistência dessa sessão após um reinício do navegador são comportamentos ocultos.</span> <span class="s" data-s="b0-p2-s4">O agente precisa descobrir essas regras por tentativa e erro, sem feedback imediato sobre se sua compreensão está correta.</span></p><p><span class="s" data-s="b0-p3-s0">Este benchmark preenche uma lacuna importante.</span> <span class="s" data-s="b0-p3-s1">Avaliações anteriores de agentes web focam em completar tarefas específicas em sites existentes (como &#34;compre este livro&#34;), enquanto benchmarks de geração de sites fornecem o design pronto.</span> <span class="s" data-s="b0-p3-s2">O WebsiteBench exige que o agente descubra o comportamento através da interação ativa e o traduza em código executável, testando tanto a percepção quanto a engenharia de software do agente.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.39766/figure1.webp" alt="A analogia com o aprendizado natural: assim como observar uma maçã caindo leva a inferir leis físicas, o agente deve observar a interface do site para inferir regras lógicas e implementar uma réplica funcional." loading="lazy">
+          <figcaption>
+            A analogia com o aprendizado natural: assim como observar uma maçã caindo leva a inferir leis físicas, o agente deve observar a interface do site para inferir regras lógicas e implementar uma réplica funcional.
+            <span class="source">Figura 1 do paper · Zhang et al., arXiv:2612.39766</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Metodologia: O laboratório selado</span></h2>
+<p><span class="s" data-s="b2-p0-s0">A construção do WebsiteBench é meticulosa para evitar vazamentos de informação.</span> <span class="s" data-s="b2-p0-s1">Os autores selecionaram 70 websites full-stack, cobrindo nove categorias diferentes, incluindo e-commerce, redes sociais e ferramentas de produtividade.</span> <span class="s" data-s="b2-p0-s2">Cada um desses sites foi construído do zero por especialistas em desenvolvimento web, seguindo especificações rigorosas.</span> <span class="s" data-s="b2-p0-s3">O código-fonte desses sites de referência é mantido selado; o agente nunca o vê.</span></p><p><span class="s" data-s="b2-p1-s0">O processo de avaliação é dividido em duas fases distintas.</span> <span class="s" data-s="b2-p1-s1">Na primeira, o agente interage com o site de referência através de um navegador isolado.</span> <span class="s" data-s="b2-p1-s2">Ele pode clicar, digitar, rolar, enviar formulários e navegar entre páginas.</span> <span class="s" data-s="b2-p1-s3">Durante as 16 horas de orçamento, o agente pode voltar ao site de referência quantas vezes quiser para verificar se sua compreensão está correta.</span> <span class="s" data-s="b2-p1-s4">No entanto, ele não recebe feedback sobre se suas tentativas de reconstrução estão certas ou erradas; ele deve confiar em testes locais autônomos.</span></p><p><span class="s" data-s="b2-p2-s0">Na segunda fase, o agente submete sua réplica offline.</span> <span class="s" data-s="b2-p2-s1">Esta réplica é avaliada por um conjunto de 46.916 testes ocultos.</span> <span class="s" data-s="b2-p2-s2">Esses testes não avaliam apenas a aparência visual (pixel-perfect), mas principalmente a funcionalidade.</span> <span class="s" data-s="b2-p2-s3">Eles verificam respostas de página, fidelidade visual, interações multi-etapa e, crucialmente, a persistência de estado.</span> <span class="s" data-s="b2-p2-s4">Por exemplo, se o agente cria uma conta, o teste verifica se essa conta ainda existe após um reinício do navegador simulado.</span> <span class="s" data-s="b2-p2-s5">Se o agente preenche um formulário, o teste verifica se os dados são salvos corretamente e refletem em outras partes do site.</span></p><p><span class="s" data-s="b2-p3-s0">Os testes são projetados para serem justos e cegos.</span> <span class="s" data-s="b2-p3-s1">As asserções verificam apenas comportamentos que poderiam ser descobertos através da interface do navegador ou de instruções públicas.</span> <span class="s" data-s="b2-p3-s2">Detalhes internos de implementação, como chaves de armazenamento privado ou headers não expostos, não são testados.</span> <span class="s" data-s="b2-p3-s3">Isso garante que o agente não esteja apenas memorizando detalhes técnicos, mas realmente compreendendo a lógica do sistema.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.39766/figure2.webp" alt="Arquitetura da tarefa: o agente tem acesso apenas ao navegador para explorar o site de referência e deve gerar uma aplicação offline que é avaliada isoladamente por verificadores ocultos." loading="lazy">
+          <figcaption>
+            Arquitetura da tarefa: o agente tem acesso apenas ao navegador para explorar o site de referência e deve gerar uma aplicação offline que é avaliada isoladamente por verificadores ocultos.
+            <span class="source">Figura 2 do paper · Zhang et al., arXiv:2612.39766</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b4-h">Resultados: A realidade dos modelos de ponta</span></h2>
+<p><span class="s" data-s="b4-p0-s0">O WebsiteBench foi executado em oito modelos de fronteira, incluindo Claude Opus 5.5, GPT-6.1 Sol, Claude Opus 5, GLM-5.3-Flash, DeepSeek-V4.1-Flash, Grok 4.6, Kimi K3 e Qwen3.8-Max.</span> <span class="s" data-s="b4-p0-s1">Os resultados são contundentes e revelam uma lacuna significativa nas capacidades atuais dos agentes de IA.</span> <span class="s" data-s="b4-p0-s2">As taxas de aprovação geral variam de 7,3% a 26,1%.</span> <span class="s" data-s="b4-p0-s3">Isso significa que, mesmo o melhor modelo, falha em mais de três quartos dos testes propostos.</span></p><p><span class="s" data-s="b4-p1-s0">Ao analisar o desempenho por categoria de teste, surgem padrões claros.</span> <span class="s" data-s="b4-p1-s1">No teste de &#34;Request&#34; (respostas individuais de página), o Claude Opus 5.5 alcançou 71,2% de aprovação.</span> <span class="s" data-s="b4-p1-s2">Isso indica que o modelo é capaz de gerar código HTML/CSS básico que se parece com o original e responde a requisições simples.</span> <span class="s" data-s="b4-p1-s3">No entanto, quando a complexidade aumenta para &#34;Browser&#34; (interações diretas) e, principalmente, para fluxos interativos completos, a queda é drástica.</span> <span class="s" data-s="b4-p1-s4">O mesmo modelo cai para 21,8% de aprovação em fluxos de trabalho interativos.</span></p><p><span class="s" data-s="b4-p2-s0">Essa disparidade sugere que os agentes podem copiar a superfície do site, mas falham em capturar a lógica subjacente.</span> <span class="s" data-s="b4-p2-s1">A capacidade de navegar e clicar é distinta da capacidade de entender e replicar o estado do sistema.</span> <span class="s" data-s="b4-p2-s2">O agente pode saber que um botão &#34;Salvar&#34; existe, mas não necessariamente entender que ele atualiza um banco de dados, valida entradas específicas e persiste essas informações para sessões futuras.</span></p><p><span class="s" data-s="b4-p3-s0">Os autores também analisaram o desempenho em diferentes categorias de sites.</span> <span class="s" data-s="b4-p3-s1">Não houve uma correlação forte entre a complexidade percebida do site e o desempenho, mas sites que exigiam maior persistência de estado e lógica de backend complexa apresentaram taxas de falha ainda mais altas.</span> <span class="s" data-s="b4-p3-s2">Isso reforça a ideia de que o desafio não é apenas visual, mas computacional e de estado.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.39766/figure3.webp" alt="Ranking dos modelos: Claude Opus 5.5 lidera com 26,1%, mas a maioria dos modelos fica abaixo de 20%, mostrando que a reconstrução de sites completos é um problema não resolvido." loading="lazy">
+          <figcaption>
+            Ranking dos modelos: Claude Opus 5.5 lidera com 26,1%, mas a maioria dos modelos fica abaixo de 20%, mostrando que a reconstrução de sites completos é um problema não resolvido.
+            <span class="source">Figura 3 do paper · Zhang et al., arXiv:2612.39766</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b6-h">Análise de Falhas: Por que os agentes falham?</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Para entender as causas raiz das falhas, os autores realizaram uma análise detalhada dos trajetórios dos agentes.</span> <span class="s" data-s="b6-p0-s1">Eles identificaram três modos de falha principais.</span> <span class="s" data-s="b6-p0-s2">O primeiro é a &#34;sub-exploração&#34;.</span> <span class="s" data-s="b6-p0-s3">Os agentes frequentemente falham em visitar todas as páginas ou interagir com todos os elementos críticos do site de referência.</span> <span class="s" data-s="b6-p0-s4">Eles podem perder comportamentos importantes simplesmente porque não exploraram profundamente o espaço de estados do site.</span></p><p><span class="s" data-s="b6-p1-s0">O segundo modo de falha, e o mais crítico, é a &#34;falha na implementação do comportamento observado&#34;.</span> <span class="s" data-s="b6-p1-s1">Os dados mostram que os agentes exploram comportamentos, mas falham em codificá-los corretamente.</span> <span class="s" data-s="b6-p1-s2">Especificamente, os agentes falham em reproduzir 89,7% dos fluxos de trabalho com estado que eles conseguem observar no site de referência.</span> <span class="s" data-s="b6-p1-s3">Isso significa que, mesmo quando o agente &#34;vê&#34; como uma funcionalidade funciona, ele não consegue traduzir essa observação em código funcional que mantenha o estado correto.</span></p><p><span class="s" data-s="b6-p2-s0">O terceiro modo é o &#34;parada antecipada&#34;.</span> <span class="s" data-s="b6-p2-s1">Muitos agentes param de trabalhar antes do fim das 16 horas, mesmo com tarefas não concluídas.</span> <span class="s" data-s="b6-p2-s2">Isso pode indicar uma incapacidade de avaliar o progresso real ou uma tendência a confiar em soluções parciais que parecem suficientes, mas falham nos testes rigorosos de persistência.</span></p><p><span class="s" data-s="b6-p3-s0">A análise de trajetórias revela uma desconexão entre percepção e ação.</span> <span class="s" data-s="b6-p3-s1">O agente pode ter a informação correta (o que o site faz), mas a estrutura de código gerada não suporta essa lógica.</span> <span class="s" data-s="b6-p3-s2">Isso é particularmente evidente em fluxos que exigem atualizações cruzadas entre páginas ou validações complexas de formulário.</span> <span class="s" data-s="b6-p3-s3">O agente não está apenas esquecendo de implementar uma funcionalidade; ele está falhando em manter a coerência do estado do sistema ao longo do tempo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.39766/figure5.webp" alt="Gap entre exploração e implementação: Os modelos exploram fluxos, mas falham em implementá-los, com uma taxa de falha de 89,7% em fluxos de trabalho com estado." loading="lazy">
+          <figcaption>
+            Gap entre exploração e implementação: Os modelos exploram fluxos, mas falham em implementá-los, com uma taxa de falha de 89,7% em fluxos de trabalho com estado.
+            <span class="source">Figura 5 do paper · Zhang et al., arXiv:2612.39766</span>
+          </figcaption>
+        </figure>
+        <aside class="callout">
+          <h3><span class="s" data-s="b8-t">O efeito do conhecimento humano</span></h3>
+          <p><span class="s" data-s="b8-c-s0">Para testar se o problema é a exploração ou a implementação, os autores forneceram rastros de exploração humana para o modelo Grok 4.6 em 18 sites.</span> <span class="s" data-s="b8-c-s1">Isso significa que o modelo sabia quais páginas visitar e como interagir, mas ainda precisava gerar o código.</span> <span class="s" data-s="b8-c-s2">O resultado?</span> <span class="s" data-s="b8-c-s3">A pontuação média por site aumentou de 2,8% para 9,8%.</span> <span class="s" data-s="b8-c-s4">Embora haja uma melhoria, o ganho é modesto.</span> <span class="s" data-s="b8-c-s5">Isso sugere que o gargalo principal não é descobrir o que o site faz, mas sim a capacidade do modelo de implementar essa lógica complexa em código robusto.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b9-h">Limitações e implicações</span></h2>
+<p><span class="s" data-s="b9-p0-s0">É importante notar as limitações do WebsiteBench.</span> <span class="s" data-s="b9-p0-s1">O benchmark foca em websites que podem ser hospedados localmente e testados offline.</span> <span class="s" data-s="b9-p0-s2">Isso exclui sites que dependem de integrações externas em tempo real, como APIs de pagamento ou serviços de terceiros que não podem ser simulados.</span> <span class="s" data-s="b9-p0-s3">No entanto, os autores argumentam que a maioria da lógica de negócios e do estado do usuário pode ser isolada e testada localmente, tornando o benchmark relevante para a maioria das aplicações web.</span></p><p><span class="s" data-s="b9-p1-s0">Outra limitação é o orçamento de 16 horas.</span> <span class="s" data-s="b9-p1-s1">Embora longo, pode não ser suficiente para agentes que demoram muito para planejar ou que têm dificuldades de memória de contexto.</span> <span class="s" data-s="b9-p1-s2">Além disso, o benchmark avalia a reconstrução de sites específicos, não a generalização para qualquer site novo.</span> <span class="s" data-s="b9-p1-s3">Os resultados podem variar dependendo da complexidade e do tipo de site.</span></p><p><span class="s" data-s="b9-p2-s0">Apesar dessas limitações, os resultados do WebsiteBench têm implicações profundas para o desenvolvimento de agentes de IA.</span> <span class="s" data-s="b9-p2-s1">Eles mostram que, embora os LLMs tenham avançado muito na geração de código, eles ainda têm dificuldades significativas em sistemas complexos de estado e lógica de backend.</span> <span class="s" data-s="b9-p2-s2">A capacidade de &#34;entender&#34; um sistema através da interação e reproduzi-lo permanece um desafio aberto.</span></p><p><span class="s" data-s="b9-p3-s0">Para avançar, os próximos passos requerem melhorias no planejamento de longo prazo, rastreamento de estado e auto-verificação.</span> <span class="s" data-s="b9-p3-s1">Os agentes precisam ser capazes de manter um modelo mental consistente do estado do sistema enquanto exploram e implementam.</span> <span class="s" data-s="b9-p3-s2">Além disso, avaliações mais amplas, incluindo múltiplas tentativas e modelos diversos, serão necessárias para entender a confiabilidade dos agentes em tarefas reais de engenharia de software.</span></p>        <h2><span class="s" data-s="b10-h">Conclusão</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O WebsiteBench oferece uma visão nítida e, em muitos aspectos, desiludidora do estado atual da inteligência artificial aplicada à engenharia de software web.</span> <span class="s" data-s="b10-p0-s1">A ideia de que um agente pode simplesmente &#34;olhar&#34; para um site e reconstruí-lo é sedutora, mas a realidade é mais complexa.</span> <span class="s" data-s="b10-p0-s2">Os agentes atuais falham em capturar a essência funcional dos sites, especialmente em fluxos que envolvem estado e persistência.</span></p><p><span class="s" data-s="b10-p1-s0">Os resultados não são um fracasso absoluto, mas um ponto de partida claro.</span> <span class="s" data-s="b10-p1-s1">Eles identificam onde os modelos estão fracos e onde a pesquisa precisa focar.</span> <span class="s" data-s="b10-p1-s2">A reconstrução de websites através da exploração do navegador é um problema difícil que exige não apenas geração de código, mas compreensão profunda de sistemas distribuídos e estado.</span></p><p><span class="s" data-s="b10-p2-s0">Para desenvolvedores e cientistas de dados, o WebsiteBench serve como um lembrete de que a automação total de tarefas complexas de engenharia ainda está distante.</span> <span class="s" data-s="b10-p2-s1">Os agentes podem ser ferramentas auxiliares poderosas, mas a supervisão humana e a compreensão lógica continuam sendo essenciais para construir sistemas robustos e funcionais.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">O WebsiteBench exige que agentes reconstruam sites completos sem acesso ao código-fonte, apenas via navegador.</span></li><li><span class="s" data-s="k1">O melhor modelo, Claude Opus 5.5, atingiu apenas 26,1% de taxa de aprovação geral nos testes.</span></li><li><span class="s" data-s="k2">A principal falha não é a exploração, mas a implementação: 89,7% dos fluxos de estado observados não são reproduzidos.</span></li><li><span class="s" data-s="k3">Incluir rastros de exploração humana melhora pouco o desempenho, indicando limitações profundas de planejamento de longo prazo.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.39766" rel="noopener">WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.39766" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

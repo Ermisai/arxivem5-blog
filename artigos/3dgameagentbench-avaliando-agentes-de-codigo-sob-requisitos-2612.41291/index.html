@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3DGameAgentBench: Avaliando agentes de código sob requisitos mutáveis — arXiv em 5</title>
+<meta name="description" content="Um novo benchmark que expõe como agentes de codificação perdem funcionalidades antigas ao implementar novas solicitações em jogos 3D, desafiando a avaliação baseada apenas no estado final.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3DGameAgentBench: Avaliando agentes de código sob requisitos mutáveis">
+<meta property="og:description" content="Um novo benchmark que expõe como agentes de codificação perdem funcionalidades antigas ao implementar novas solicitações em jogos 3D, desafiando a avaliação baseada apenas no estado final.">
+<meta property="og:image" content="../../assets/papers/2612.41291/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Agentes</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.41291" rel="noopener">arXiv:2612.41291</a>
+    </div>
+    <h1><span class="s" data-s="t">3DGameAgentBench: Avaliando agentes de código sob requisitos mutáveis</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um novo benchmark que expõe como agentes de codificação perdem funcionalidades antigas ao implementar novas solicitações em jogos 3D, desafiando a avaliação baseada apenas no estado final.</span></p>
+    <p class="byline">
+      <span>Xiao et al.</span>
+      <span>8 min de leitura</span>
+<span>24/12/2026</span>    </p>
+    <div class="listen" data-article="2612.41291" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=R2uzNYP814Y" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da memória de longo prazo em agentes de codificação</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Os agentes de codificação baseados em grandes modelos de linguagem (LLMs) evoluíram rapidamente.</span> <span class="s" data-s="b0-p0-s1">Eles agora conseguem gerar aplicações interativas completas a partir de descrições em linguagem natural.</span> <span class="s" data-s="b0-p0-s2">No entanto, a maioria dos benchmarks existentes avalia o agente em um cenário estático: o agente recebe um prompt inicial e entrega um produto final.</span> <span class="s" data-s="b0-p0-s3">Essa abordagem ignora a realidade do desenvolvimento de software, onde os requisitos mudam ao longo do tempo.</span> <span class="s" data-s="b0-p0-s4">Usuários adicionam novas funcionalidades, revisam especificações anteriores ou desistem de características que antes eram consideradas essenciais.</span></p><p><span class="s" data-s="b0-p1-s0">O problema central é a estabilidade regressiva.</span> <span class="s" data-s="b0-p1-s1">Quando um agente implementa uma nova solicitação, ele deve garantir que as funcionalidades já entregadas e ainda desejadas pelo usuário permaneçam intactas.</span> <span class="s" data-s="b0-p1-s2">Testar apenas o pedido mais recente pode mascarar a quebra de features anteriores.</span> <span class="s" data-s="b0-p1-s3">Por outro lado, reutilizar todos os testes antigos sem considerar o contexto histórico pode penalizar injustamente o agente por mudanças intencionais solicitadas pelo usuário.</span> <span class="s" data-s="b0-p1-s4">Existe uma lacuna metodológica em como avaliar a capacidade de um agente de manter a coerência do sistema ao longo de múltiplas iterações de diálogo.</span></p><p><span class="s" data-s="b0-p2-s0">Para abordar essa lacuna, os pesquisadores introduziram o 3DGameAgentBench.</span> <span class="s" data-s="b0-p2-s1">Este benchmark foi projetado especificamente para avaliar agentes de codificação em cenários de requisitos mutáveis.</span> <span class="s" data-s="b0-p2-s2">Diferente de benchmarks anteriores como GameDevBench ou GameCraft-Bench, que utilizam requisitos fixos, ou GameXpert-Bench, que foca na otimização final, este novo framework acompanha a evolução de 65 jogos baseados em navegador.</span> <span class="s" data-s="b0-p2-s3">O objetivo é medir não apenas a capacidade de gerar código funcional, mas a habilidade de gerenciar a complexidade acumulada de um projeto em desenvolvimento contínuo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41291/figure4.webp" alt="Fluxo do benchmark: o agente gera builds e o sistema avalia requisitos passados e atuais para detectar falhas regressivas. Apenas a build final entra no ranking principal, mas builds salvas são usadas para diagnóstico." loading="lazy">
+          <figcaption>
+            Fluxo do benchmark: o agente gera builds e o sistema avalia requisitos passados e atuais para detectar falhas regressivas. Apenas a build final entra no ranking principal, mas builds salvas são usadas para diagnóstico.
+            <span class="source">Figura 4 do paper · Xiao et al., arXiv:2612.41291</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Metodologia: Rastreabilidade e Avaliação Longitudinal</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O cerne do 3DGameAgentBench é a estruturação dos testes em função do histórico de solicitações.</span> <span class="s" data-s="b2-p0-s1">O benchmark consiste em 65 jogos 3D baseados em navegador, construídos através de 5 a 11 turnos de diálogo.</span> <span class="s" data-s="b2-p0-s2">Em cada turno, o usuário pode adicionar, revisar ou retirar requisitos.</span> <span class="s" data-s="b2-p0-s3">Para cada jogo salvo, o histórico de solicitações determina quais comportamentos devem ser testados e qual é a expectativa para cada teste.</span> <span class="s" data-s="b2-p0-s4">Isso cria um conjunto de 1.071 testes distribuídos em 443 módulos funcionais.</span></p><p><span class="s" data-s="b2-p1-s0">A avaliação é dividida em dois conjuntos de testes cruciais.</span> <span class="s" data-s="b2-p1-s1">O primeiro conjunto, composto por 580 testes, cobre apenas o turno final, verificando se a solicitação mais recente foi implementada corretamente.</span> <span class="s" data-s="b2-p1-s2">O segundo conjunto, com 491 testes, verifica requisitos de turnos anteriores que ainda estão vigentes.</span> <span class="s" data-s="b2-p1-s3">Essa distinção permite que os pesquisadores respondam perguntas específicas sobre a estabilidade do código.</span> <span class="s" data-s="b2-p1-s4">Por exemplo, é possível identificar exatamente em qual turno uma funcionalidade quebrou e se a falha persistiu até a entrega final.</span></p><p><span class="s" data-s="b2-p2-s0">O processo de avaliação envolve a execução de 25 configurações diferentes de agentes, combinando doze provedores de modelos com doze harnesses de codificação.</span> <span class="s" data-s="b2-p2-s1">Cada configuração produz uma build para cada um dos 65 jogos, totalizando 1.625 entregas.</span> <span class="s" data-s="b2-p2-s2">Os resultados são calculados usando um modelo de resposta ao item (IRT) de um parâmetro regularizado.</span> <span class="s" data-s="b2-p2-s3">O score principal, chamado Module Score, multiplica as probabilidades de aprovação dentro de cada módulo e faz a média entre os módulos.</span> <span class="s" data-s="b2-p2-s4">Isso penaliza fortemente a inconsistência, pois uma única falha pode zerar a pontuação de um jogo inteiro no score de Game Pass.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b3-t">A armadilha do teste final</span></h3>
+          <p><span class="s" data-s="b3-c-s0">Passar em todos os testes do turno final não garante a qualidade do projeto.</span> <span class="s" data-s="b3-c-s1">Dos 53 builds que passaram em todos os testes finais, 25 falharam em pelo menos um teste de requisito anterior ainda vigente.</span> <span class="s" data-s="b3-c-s2">Isso significa que quase metade dos &#39;sucessos&#39; finais esconde regressões significativas.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b4-h">Resultados: A Ilusão da Convergência</span></h2>
+<p><span class="s" data-s="b4-p0-s0">Os resultados iniciais revelam uma discrepância alarmante entre a performance percebida e a realidade do código.</span> <span class="s" data-s="b4-p0-s1">Ao comparar os rankings baseados apenas nos testes do turno final com os rankings que incluem os testes de requisitos anteriores, observa-se que os dois líderes trocam de lugar.</span> <span class="s" data-s="b4-p0-s2">O GPT-6.3-Astra, que lidera quando se consideram todos os testes, fica em segundo lugar quando se avalia apenas a capacidade de atender ao pedido final.</span> <span class="s" data-s="b4-p0-s3">Essa inversão demonstra que a métrica tradicional de &#39;atender ao prompt atual&#39; é insuficiente para classificar a robustez de um agente.</span></p><p><span class="s" data-s="b4-p1-s0">A análise detalhada mostra que a maioria dos agentes luta para manter a consistência.</span> <span class="s" data-s="b4-p1-s1">Em um estudo separado sobre 19 mudanças de regras, 72 das 76 execuções atenderam à nova regra quando ela foi aplicada pela primeira vez.</span> <span class="s" data-s="b4-p1-s2">No entanto, a verdadeira medida de sucesso é a persistência.</span> <span class="s" data-s="b4-p1-s3">Felizmente, todas essas 72 execuções mantiveram o cumprimento da regra em todas as verificações subsequentes até a entrega.</span> <span class="s" data-s="b4-p1-s4">Isso sugere que, quando o agente acerta, ele tende a manter o acerto, mas o risco de erro durante a implementação é alto.</span></p><p><span class="s" data-s="b4-p2-s0">Outro ponto crítico identificado foi a existência de falhas intermediárias.</span> <span class="s" data-s="b4-p2-s1">Em uma avaliação de nove configurações, analisaram-se 2.417 trajetórias onde o ponto de partida e o ponto final eram considerados aprovados.</span> <span class="s" data-s="b4-p2-s2">Surpreendentemente, 196 dessas trajetórias apresentaram falhas em pontos intermediários.</span> <span class="s" data-s="b4-p2-s3">No ponto médio da análise, 84 casos falharam, 91 passaram e 21 permaneceram não resolvidos.</span> <span class="s" data-s="b4-p2-s4">Isso indica que um agente pode entregar um produto final funcional mesmo que o caminho para lá tenha sido instável, o que é um risco operacional para desenvolvedores que confiam cegamente na saída do agente.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41291/table5.webp" alt="Ranking de 25 agentes mostrando que muitos falham em requisitos antigos mesmo passando nos testes finais. O GPT-6.3-Astra lidera no Overall, mas perde para o GPT-6.2-Astra nos testes finais." loading="lazy">
+          <figcaption>
+            Ranking de 25 agentes mostrando que muitos falham em requisitos antigos mesmo passando nos testes finais. O GPT-6.3-Astra lidera no Overall, mas perde para o GPT-6.2-Astra nos testes finais.
+            <span class="source">Tabela 5 do paper · Xiao et al., arXiv:2612.41291</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b6-h">Análise de Casos: O que quebra e por quê</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Para entender a natureza das falhas, os pesquisadores examinaram casos específicos de jogos.</span> <span class="s" data-s="b6-p0-s1">No jogo &#39;Vertical Limit&#39;, um agente removeu corretamente um bônus de resistência (stamina) conforme solicitado, demonstrando capacidade de seguir instruções de remoção.</span> <span class="s" data-s="b6-p0-s2">No entanto, em outra execução para o mesmo jogo, ao adicionar uma seleção de rotas, o agente perdeu as instruções de escalada que eram obrigatórias.</span> <span class="s" data-s="b6-p0-s3">As instruções de início permaneceram, mas a funcionalidade crítica desapareceu.</span> <span class="s" data-s="b6-p0-s4">Isso ilustra a dificuldade dos modelos em rastrear dependências implícitas entre módulos de código.</span></p><p><span class="s" data-s="b6-p1-s0">Outros exemplos visuais mostram falhas em comportamentos que não são imediatamente óbvios na interface.</span> <span class="s" data-s="b6-p1-s1">Em um teste, houve uma diferença sutil no movimento da cena atrás da tela inicial que foi perdida.</span> <span class="s" data-s="b6-p1-s2">Em outro, um contador de socos superiores (uppercuts) apresentou comportamento incorreto.</span> <span class="s" data-s="b6-p1-s3">Esses erros não são falhas de sintaxe ou de compilação, mas falhas semânticas e lógicas.</span> <span class="s" data-s="b6-p1-s4">O agente gera código que roda, mas o comportamento observado não corresponde à expectativa definida pelo usuário nos turnos anteriores.</span></p><p><span class="s" data-s="b6-p2-s0">A tabela de resultados principais (Tabela 5) detalha o desempenho das 25 configurações.</span> <span class="s" data-s="b6-p2-s1">O GPT-6.3-Astra com Astra Codex lidera o Module Score Geral com 68,27%, seguido pelo GPT-6.2-Astra com 67,75%.</span> <span class="s" data-s="b6-p2-s2">No entanto, ao olhar apenas para os testes finais, o GPT-6.2-Astra tem uma pontuação de 55,13%, enquanto o GPT-6.3-Astra tem 53,28%.</span> <span class="s" data-s="b6-p2-s3">Essa diferença não é trivial.</span> <span class="s" data-s="b6-p2-s4">Ela mostra que o modelo mais recente e com melhor performance geral é mais propenso a negligenciar requisitos antigos do que seu predecessor mais antigo, pelo menos no contexto deste benchmark.</span> <span class="s" data-s="b6-p2-s5">Isso questiona a suposição de que modelos maiores ou mais novos são inerentemente melhores em manutenção de código.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41291/figure7.webp" alt="Exemplos visuais de falhas: requisitos antigos quebrados ou comportamentos não intencionais em builds aprovadas. Diferenças sutis em movimento de cena e contadores de interação." loading="lazy">
+          <figcaption>
+            Exemplos visuais de falhas: requisitos antigos quebrados ou comportamentos não intencionais em builds aprovadas. Diferenças sutis em movimento de cena e contadores de interação.
+            <span class="source">Figura 7 do paper · Xiao et al., arXiv:2612.41291</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Correlação com Preferências de Jogadores</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Uma preocupação comum em benchmarks automatizados é se as métricas técnicas refletem a experiência real do usuário.</span> <span class="s" data-s="b8-p0-s1">Os autores realizaram testes cegos de jogabilidade para investigar essa correlação.</span> <span class="s" data-s="b8-p0-s2">Eles compararam as classificações dos agentes com as preferências de jogadores humanos que não sabiam qual agente havia gerado qual jogo.</span> <span class="s" data-s="b8-p0-s3">Os resultados mostraram uma concordância forte: as classificações gerais e de turno final favoreceram a mesma configuração em 2.009 de 2.056 comparações decisivas.</span></p><p><span class="s" data-s="b8-p1-s0">Isso é um sinal positivo para a validade do benchmark.</span> <span class="s" data-s="b8-p1-s1">Significa que, embora a métrica de &#39;requisitos anteriores&#39; possa parecer excessivamente rigorosa ou técnica, ela está alinhada com o que os usuários finais valorizam.</span> <span class="s" data-s="b8-p1-s2">Jogos que mantêm a consistência e não quebram funcionalidades existentes são preferidos pelos jogadores, mesmo que a nova funcionalidade seja implementada corretamente.</span> <span class="s" data-s="b8-p1-s3">A estabilidade percebida é um componente chave da qualidade percebida.</span></p><p><span class="s" data-s="b8-p2-s0">No entanto, a correlação não é perfeita.</span> <span class="s" data-s="b8-p2-s1">Os testes cegos revelam nuances que os testes automatizados podem perder.</span> <span class="s" data-s="b8-p2-s2">Por exemplo, a performance visual, a fluidez das animações e a responsividade do input são difíceis de capturar apenas com testes funcionais de &#39;pass/fail&#39;.</span> <span class="s" data-s="b8-p2-s3">O benchmark se concentra na lógica e nas regras, que são a espinha dorsal da jogabilidade, mas deixa de lado aspectos estéticos e de usabilidade que também influenciam a preferência humana.</span> <span class="s" data-s="b8-p2-s4">Ainda assim, a alta concordância sugere que a integridade lógica é o fator dominante na qualidade de jogos gerados por IA.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b9-t">Limitações do Benchmark</span></h3>
+          <p><span class="s" data-s="b9-c-s0">O 3DGameAgentBench foca em jogos baseados em navegador.</span> <span class="s" data-s="b9-c-s1">A complexidade de engines 3D mais pesadas ou jogos com física realista pode exigir capacidades diferentes das avaliadas aqui.</span> <span class="s" data-s="b9-c-s2">Além disso, os testes são automatizados e baseados em regras explícitas, podendo não capturar toda a riqueza da experiência de jogo subjetiva.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b10-h">Conclusão: A necessidade de avaliação contínua</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O 3DGameAgentBench estabelece um novo padrão para a avaliação de agentes de codificação.</span> <span class="s" data-s="b10-p0-s1">Ao demonstrar que a maioria dos agentes falha em manter requisitos antigos, o paper expõe uma fraqueza fundamental na arquitetura atual de LLMs para desenvolvimento de software: a falta de memória de longo prazo confiável e a dificuldade de isolamento de mudanças.</span> <span class="s" data-s="b10-p0-s2">A troca de liderança entre os modelos ao incluir testes antigos mostra que a métrica de sucesso precisa ser holística.</span></p><p><span class="s" data-s="b10-p1-s0">Para desenvolvedores e cientistas de dados, a lição é clara.</span> <span class="s" data-s="b10-p1-s1">Não basta confiar na saída final de um agente de codificação.</span> <span class="s" data-s="b10-p1-s2">É necessário implementar verificações contínuas e replay de testes ao longo do ciclo de desenvolvimento.</span> <span class="s" data-s="b10-p1-s3">A capacidade de um agente de iterar sem destruir o que já foi construído é tão importante quanto a capacidade de construir algo novo.</span> <span class="s" data-s="b10-p1-s4">O benchmark fornece as ferramentas e a metodologia para medir essa habilidade crítica.</span></p><p><span class="s" data-s="b10-p2-s0">Futuros trabalhos podem explorar técnicas de mitigação para essas regressões, como melhor gestão de contexto ou mecanismos de verificação em tempo real.</span> <span class="s" data-s="b10-p2-s1">Até lá, o 3DGameAgentBench serve como um alerta: a geração de código por IA é poderosa, mas ainda frágil frente à complexidade de projetos em evolução.</span> <span class="s" data-s="b10-p2-s2">A avaliação rigorosa e contínua é o único caminho para transformar esses agentes de curiosidades experimentais em ferramentas de produção confiáveis.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Agentes frequentemente quebram regras anteriores ao atender novas demandas, um problema de regressão ignorado por benchmarks estáticos.</span></li><li><span class="s" data-s="k1">O benchmark rastreia 65 jogos com 529 solicitações, testando builds intermediárias para detectar falhas que surgem e persistem.</span></li><li><span class="s" data-s="k2">A classificação dos agentes muda significativamente quando se inclui testes de requisitos antigos, revelando fragilidades ocultas.</span></li><li><span class="s" data-s="k3">Apenas 25 dos 53 builds que passaram em todos os testes finais mantiveram a consistência com regras anteriores ainda vigentes.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.41291" rel="noopener">3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.41291" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

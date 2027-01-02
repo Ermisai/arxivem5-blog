@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixVerse-Omni: Arquitetura unificada para vídeo 2K de 90 segundos — arXiv em 5</title>
+<meta name="description" content="Análise técnica do PixVerse-Omni, modelo que gera vídeos longos em alta resolução usando atenção esparsa adaptativa e MoE condicional, sem roteamento por tarefa.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PixVerse-Omni: Arquitetura unificada para vídeo 2K de 90 segundos">
+<meta property="og:description" content="Análise técnica do PixVerse-Omni, modelo que gera vídeos longos em alta resolução usando atenção esparsa adaptativa e MoE condicional, sem roteamento por tarefa.">
+<meta property="og:image" content="../../assets/papers/2612.25958/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Vídeo</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.25958" rel="noopener">arXiv:2612.25958</a>
+    </div>
+    <h1><span class="s" data-s="t">PixVerse-Omni: Arquitetura unificada para vídeo 2K de 90 segundos</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Análise técnica do PixVerse-Omni, modelo que gera vídeos longos em alta resolução usando atenção esparsa adaptativa e MoE condicional, sem roteamento por tarefa.</span></p>
+    <p class="byline">
+      <span>Deng et al.</span>
+      <span>7 min de leitura</span>
+<span>16/12/2026</span>    </p>
+    <div class="listen" data-article="2612.25958" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=LuFGUofVlTE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da fragmentação em geração multimodal</span></h2>
+<p><span class="s" data-s="b0-p0-s0">O campo de geração de vídeo tem evoluído rapidamente, saindo de clipes curtos condicionados apenas por texto para cenas audiovisuais complexas com controle criativo detalhado.</span> <span class="s" data-s="b0-p0-s1">Modelos iniciais, como CogVideo e Make-A-Video, estabeleceram bases importantes para geração em larga escala.</span> <span class="s" data-s="b0-p0-s2">Posteriormente, abordagens baseadas em difusão latente, como Stable Video Diffusion, melhoraram a qualidade visual e a acessibilidade prática.</span> <span class="s" data-s="b0-p0-s3">Modelos fundamentais recentes, incluindo Sora, CogVideoX, HunyuanVideo e Wan, demonstraram cobertura mais ampla de cenas e capacidades de geração mais robustas.</span> <span class="s" data-s="b0-p0-s4">Sistemas atuais, como Veo 3.1, Runway Gen-4.5 e Sora 2, continuam essa progressão, integrando a geração generativa em fluxos de trabalho de filmmaking, publicidade e entretenimento.</span></p><p><span class="s" data-s="b0-p1-s0">À medida que esses sistemas entram em workflows criativos reais, a entrada deixa de ser apenas uma descrição textual.</span> <span class="s" data-s="b0-p1-s1">Um cineasta pode fornecer fotografias de um personagem, um vídeo demonstrando um movimento específico e uma gravação de áudio definindo uma voz.</span> <span class="s" data-s="b0-p1-s2">Uma peça publicitária pode exigir que um produto mantenha sua aparência através de novos ambientes, movimentos de câmera e idiomas falados.</span> <span class="s" data-s="b0-p1-s3">Métodos de animação de imagem e controle de movimento, como DynamiCrafter, CameraCtrl e MotionCtrl, fornecem formas complementares de orientação visual.</span> <span class="s" data-s="b0-p1-s4">O Movie Gen expande o escopo para geração personalizada e edição baseada em instruções.</span> <span class="s" data-s="b0-p1-s5">Modelos como Seedance 2.0/2.5, Kling 4.0 e MiniMax H3 refletem a importância crescente da criação baseada em referências, audiovisual e interativa.</span></p><p><span class="s" data-s="b0-p2-s0">Para geração de vídeo guiada por referências, o requisito central é combinar esses controles de forma coerente: preservar a identidade correta, transferir o movimento ou estilo pretendido e alterar apenas o conteúdo solicitado.</span> <span class="s" data-s="b0-p2-s1">A tendência atual é mover-se além da tentativa e erro, buscando um paradigma de geração confiável e onimodal.</span> <span class="s" data-s="b0-p2-s2">O paper apresentado por Lionel Deng e colegas introduz o PixVerse-Omni, alegando ser o primeiro modelo de vídeo a gerar nativamente vídeos de 90 segundos em resolução 2K.</span> <span class="s" data-s="b0-p2-s3">O modelo utiliza uma única arquitetura de backbone que suporta geração e edição a partir de texto, imagens e referências multimodais, sem roteamento baseado em tarefa ou modalidade para modelos especialistas separados.</span></p>        <h2><span class="s" data-s="b1-h">A arquitetura PixVerse Omni-One e o motor OmniCore</span></h2>
+<p><span class="s" data-s="b1-p0-s0">A proposta central do PixVerse-Omni é a unificação de modalidades heterogêneas em um único substrato de modelagem.</span> <span class="s" data-s="b1-p0-s1">O sistema, denominado PixVerse Omni-One, conecta codificadores específicos de modalidade a um backbone generativo compartilhado.</span> <span class="s" data-s="b1-p0-s2">Texto, imagens, vídeos de referência e áudio são mapeados para representações específicas antes de entrar no backbone.</span> <span class="s" data-s="b1-p0-s3">Seus papéis são complementares: a linguagem especifica a intenção, as referências visuais restringem a aparência e o conteúdo da cena, e as referências temporais e acústicas fornecem contexto de movimento e som.</span> <span class="s" data-s="b1-p0-s4">A geração e a edição usam esse substrato comum, permitindo que condições heterogêneas informem a mesma saída, em vez de rotear cada tarefa para um gerador separado.</span></p><p><span class="s" data-s="b1-p1-s0">Para suportar contextos espaciotemporais que excedem um milhão de tokens, o sistema utiliza o motor computacional OmniCore.</span> <span class="s" data-s="b1-p1-s1">Este motor toma duas decisões complementares para gerenciar a complexidade computacional e a qualidade visual.</span> <span class="s" data-s="b1-p1-s2">Primeiro, a Flow-Adaptive Sparse Attention determina quais blocos espaciotemporais trocam informações em cada estágio de geração.</span> <span class="s" data-s="b1-p1-s3">Segundo, o Pix-MoE seleciona quais especialistas processam cada token visual.</span> <span class="s" data-s="b1-p1-s4">Essa abordagem separa a capacidade armazenada do cálculo ativo, complementando a esparsidade da atenção.</span> <span class="s" data-s="b1-p1-s5">Os especialistas são componentes computacionais internos, não modelos independentes atribuídos a tarefas visíveis ao usuário.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.25958/figure2.webp" alt="Arquitetura PixVerse Omni-One. Encoders de texto, vídeo e áudio mapeiam entradas para uma sequência de tokens compartilhada. O backbone utiliza OmniCore, combinando Flow-Adaptive Sparse Attention com Pix-MoE, seguido por um refiner." loading="lazy">
+          <figcaption>
+            Arquitetura PixVerse Omni-One. Encoders de texto, vídeo e áudio mapeiam entradas para uma sequência de tokens compartilhada. O backbone utiliza OmniCore, combinando Flow-Adaptive Sparse Attention com Pix-MoE, seguido por um refiner.
+            <span class="source">Figura 2 do paper · Deng et al., arXiv:2612.25958</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b3-h">Atenção Esparsa Adaptativa ao Fluxo</span></h2>
+<p><span class="s" data-s="b3-p0-s0">A estrutura do vídeo é tridimensional, mas achatá-la em uma sequência unidimensional obscurece os limites espaciais e as vizinhanças temporais.</span> <span class="s" data-s="b3-p0-s1">Por outro lado, descartar agressivamente conexões de atenção pode descartar informações distribuídas do fundo e destabilizar a aparência geral da cena.</span> <span class="s" data-s="b3-p0-s2">O OmniCore utiliza um design de esparsidade de blocos 3D dual-branch.</span> <span class="s" data-s="b3-p0-s3">Uma branch fina avalia blocos espaciotemporais selecionados, enquanto uma branch global comprimida retém o acesso a um contexto mais amplo.</span> <span class="s" data-s="b3-p0-s4">As branches fornecem caminhos complementares para interações detalhadas e informações de nível de cena.</span></p><p><span class="s" data-s="b3-p1-s0">A alocação de atenção também segue o processo de geração.</span> <span class="s" data-s="b3-p1-s1">Nos estados iniciais, com alto ruído, é necessário contexto suficiente para estabelecer a composição, as relações entre sujeitos e as trajetórias de câmera.</span> <span class="s" data-s="b3-p1-s2">Nos estados finais, a ênfase aumenta no refinamento local.</span> <span class="s" data-s="b3-p1-s3">A adaptação ao fluxo-tempo varia o orçamento de atenção ao longo dessa trajetória, guiada pela sensibilidade audiovisual end-to-end.</span> <span class="s" data-s="b3-p1-s4">Este design suporta até 99% de esparsidade na atenção de vídeo enquanto retém um caminho explícito de informação global.</span> <span class="s" data-s="b3-p1-s5">Isso permite que o modelo mantenha a coerência da cena global sem sobrecarregar a computação com interações desnecessárias entre tokens distantes.</span></p>        <h2><span class="s" data-s="b4-h">Pix-MoE: Capacidade Condicional em Granularidade de Token</span></h2>
+<p><span class="s" data-s="b4-p0-s0">Enquanto a atenção esparsa determina quais informações podem interagir, o Pix-MoE determina quais transformações de especialista são aplicadas aos tokens visuais.</span> <span class="s" data-s="b4-p0-s1">Sua estrutura de escolha de token ativa um subconjunto selecionado de especialistas roteados e combina o cálculo roteado com um pathway de especialista compartilhado.</span> <span class="s" data-s="b4-p0-s2">A capacidade total de especialistas pode crescer sem exigir que cada token atravesse todos os especialistas.</span> <span class="s" data-s="b4-p0-s3">Esta separação de capacidade armazenada e cálculo ativo complementa a esparsidade da atenção, abordando diferentes fontes de custo dentro do mesmo backbone multimodal.</span></p><p><span class="s" data-s="b4-p1-s0">O Pix-MoE opera em granularidade fina, permitindo que o modelo adapte sua complexidade computacional dinamicamente.</span> <span class="s" data-s="b4-p1-s1">Tokens que requerem processamento complexo, como detalhes texturais ou movimentos intricados, podem ser roteados para especialistas mais capazes, enquanto tokens de fundo ou regiões estáveis podem ser processados por especialistas mais simples ou pelo pathway compartilhado.</span> <span class="s" data-s="b4-p1-s2">Isso otimiza o uso de recursos computacionais, permitindo que o modelo lide com vídeos de alta resolução e longa duração sem exigir uma capacidade fixa máxima para todos os tokens.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b5-t">Eficiência Computacional e Inference Stack</span></h3>
+          <p><span class="s" data-s="b5-c-s0">O stack de inferência co-projetado integra kernels esparsos nativos de hardware, execução de especialistas NVFP4 calibrada estatisticamente e paralelismo de sequência sobreposto.</span> <span class="s" data-s="b5-c-s1">Isso reduz o custo computacional de serviço em aproximadamente 60% em relação à linha de base de precisão completa, mantendo a qualidade audiovisual.</span> <span class="s" data-s="b5-c-s2">A esparsidade de até 99% na atenção é viabilizada por essa otimização de baixo nível.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b6-h">Treinamento Progressivo Multimodal</span></h2>
+<p><span class="s" data-s="b6-p0-s0">O modelo passa por um treinamento progressivo multimodal que melhora o controle composicional, a fidelidade perceptiva e o alinhamento de preferências.</span> <span class="s" data-s="b6-p0-s1">Esse processo desenvolve priors multimodais amplos em controle composicional refinado.</span> <span class="s" data-s="b6-p0-s2">O treinamento não se limita à geração de pixels, mas inclui o alinhamento com preferências humanas e a precisão na execução de instruções complexas.</span> <span class="s" data-s="b6-p0-s3">A integração de áudio e vídeo é tratada de forma conjunta, permitindo a geração audiovisual com fala multilíngue, essencial para criações cinematográficas e comerciais.</span></p><p><span class="s" data-s="b6-p1-s0">O sistema suporta até 40 tomadas com controle temporal sub-segundo e aceita até 30 imagens, 5 clipes de vídeo e 5 clipes de áudio como referências.</span> <span class="s" data-s="b6-p1-s1">Esses controles combinam obediência detalhada a instruções, consistência de personagens e produtos, renderização de texto e geração audiovisual conjunta.</span> <span class="s" data-s="b6-p1-s2">A capacidade de lidar com múltiplas referências simultaneamente é um diferencial significativo, permitindo que usuários integrem diversos elementos de entrada em uma saída coerente.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.25958/figure21.webp" alt="Exemplo visual de uma sequência de 30 segundos gerada, demonstrando consistência e resolução 2K. A sequência progride de uma avenida cerimonial para a elevação de uma estrutura esférica." loading="lazy">
+          <figcaption>
+            Exemplo visual de uma sequência de 30 segundos gerada, demonstrando consistência e resolução 2K. A sequência progride de uma avenida cerimonial para a elevação de uma estrutura esférica.
+            <span class="source">Figura 21 do paper · Deng et al., arXiv:2612.25958</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Avaliação e Benchmarks</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Os autores introduzem o V-Pitfalls para avaliar a plausibilidade física e a progressão causal de eventos.</span> <span class="s" data-s="b8-p0-s1">O PixVerse-Omni ocupa o primeiro lugar em todas as seis dimensões do V-Pitfalls sob o agregado de três juízes e alcança a pontuação geral mais alta na comparação RBench relatada.</span> <span class="s" data-s="b8-p0-s2">No leaderboard da Artificial Analysis de 15 de dezembro de 2026, o PixVerse-Omni, listado como PixVerse V7, ocupa o primeiro lugar em ambas as faixas de texto-para-vídeo e está entre os dois primeiros em todas as quatro faixas de vídeo.</span></p><p><span class="s" data-s="b8-p1-s0">O benchmark RBench compara o modelo com 22 outros modelos avaliados, utilizando o avaliador Qwen.</span> <span class="s" data-s="b8-p1-s1">Os resultados mostram uma liderança significativa em métricas de qualidade geral.</span> <span class="s" data-s="b8-p1-s2">A capacidade do modelo de manter a consistência visual e temporal ao longo de vídeos longos é um ponto forte destacado nos resultados.</span> <span class="s" data-s="b8-p1-s3">A geração de vídeos de 90 segundos em resolução 2K é um marco técnico, exigindo não apenas qualidade por frame, mas também coerência temporal prolongada.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.25958/figure10.webp" alt="Comparativo de desempenho no RBench. O PixVerse-Omni lidera entre 22 modelos, destacado pelo gradiente roxo-laranja, enquanto outros modelos usam lavanda pálido." loading="lazy">
+          <figcaption>
+            Comparativo de desempenho no RBench. O PixVerse-Omni lidera entre 22 modelos, destacado pelo gradiente roxo-laranja, enquanto outros modelos usam lavanda pálido.
+            <span class="source">Figura 10 do paper · Deng et al., arXiv:2612.25958</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b10-h">Limitações e Considerações</span></h2>
+<p><span class="s" data-s="b10-p0-s0">Embora o paper apresente resultados impressionantes, é importante notar que a eficiência computacional é alcançada através de otimizações específicas de hardware e algoritmos de esparsidade.</span> <span class="s" data-s="b10-p0-s1">A sparsity de 99% na atenção pode introduzir artefatos em cenas com movimentos extremamente complexos ou texturas altamente detalhadas, embora o design dual-branch vise mitigar isso.</span> <span class="s" data-s="b10-p0-s2">A qualidade da geração de áudio e fala multilíngue, embora integrada, depende da qualidade dos clipes de referência de áudio fornecidos pelo usuário.</span></p><p><span class="s" data-s="b10-p1-s0">O modelo foi avaliado em benchmarks específicos, como V-Pitfalls e RBench, que podem não cobrir todos os cenários de uso real.</span> <span class="s" data-s="b10-p1-s1">A consistência de personagens e produtos é um ponto forte, mas a fidelidade fotográfica absoluta em condições de iluminação extremas ou ângulos de câmera não vistos durante o treinamento pode variar.</span> <span class="s" data-s="b10-p1-s2">Além disso, a complexidade do modelo e a necessidade de um stack de inferência co-projetado podem limitar o acesso a recursos locais, dependendo da disponibilidade de hardware otimizado para kernels esparsos.</span></p>        <h2><span class="s" data-s="b11-h">Conclusão</span></h2>
+<p><span class="s" data-s="b11-p0-s0">O PixVerse-Omni representa um passo significativo em direção à geração de vídeo onimodal e de longa duração.</span> <span class="s" data-s="b11-p0-s1">Ao unificar texto, imagem, vídeo e áudio em uma única arquitetura com mecanismos de atenção esparsa adaptativa e MoE condicional, os autores demonstram que é possível alcançar alta qualidade e longo contexto sem a fragmentação de modelos especialistas.</span> <span class="s" data-s="b11-p0-s2">A redução de 60% no custo computacional de serviço, mantendo a qualidade, torna a tecnologia mais viável para aplicações em escala.</span> <span class="s" data-s="b11-p0-s3">O modelo estabelece um novo padrão para geração audiovisual, combinando controle composicional preciso com eficiência computacional.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">PixVerse-Omni gera vídeos de 90s em 2K com uma única arquitetura, unificando texto, imagem, vídeo e áudio sem roteamento por tarefa.</span></li><li><span class="s" data-s="k1">O motor OmniCore usa Flow-Adaptive Sparse Attention (até 99% de esparsidade) e Pix-MoE para gerenciar contextos de &gt;1M tokens.</span></li><li><span class="s" data-s="k2">A inferência otimizada reduz o custo computacional em ~60% vs. baseline de precisão completa, mantendo qualidade audiovisual.</span></li><li><span class="s" data-s="k3">O modelo lidera benchmarks RBench e V-Pitfalls, demonstrando forte controle composicional, consistência e plausibilidade física.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.25958" rel="noopener">Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.25958" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

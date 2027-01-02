@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes Reescrevendo Pesos: Controle Direto sem Gradientes — arXiv em 5</title>
+<meta name="description" content="Estudo avalia se LLMs podem editar pesos de outros modelos sem gradientes, mostrando avanço recente no controle de comportamento e reparo de falhas, mas questionando ganhos de raciocínio puro.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agentes Reescrevendo Pesos: Controle Direto sem Gradientes">
+<meta property="og:description" content="Estudo avalia se LLMs podem editar pesos de outros modelos sem gradientes, mostrando avanço recente no controle de comportamento e reparo de falhas, mas questionando ganhos de raciocínio puro.">
+<meta property="og:image" content="../../assets/papers/2612.44245/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Agentes</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.44245" rel="noopener">arXiv:2612.44245</a>
+    </div>
+    <h1><span class="s" data-s="t">Agentes Reescrevendo Pesos: Controle Direto sem Gradientes</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Estudo avalia se LLMs podem editar pesos de outros modelos sem gradientes, mostrando avanço recente no controle de comportamento e reparo de falhas, mas questionando ganhos de raciocínio puro.</span></p>
+    <p class="byline">
+      <span>Sun et al.</span>
+      <span>7 min de leitura</span>
+<span>28/12/2026</span>    </p>
+    <div class="listen" data-article="2612.44245" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=9fqbVreAjY4" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Debate sobre Programação no Espaço de Pesos</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Estudos recentes sugerem que agentes de linguagem podem melhorar o desempenho de modelos editando diretamente seus pesos, uma técnica chamada programação no espaço de pesos (WSP).</span> <span class="s" data-s="b0-p0-s1">Um caso notável envolveu a edição de duas camadas do Qwen3.5-0.8B sem uso de gradientes, elevando a precisão no MATH-500 de 7,9% para 48,1%.</span> <span class="s" data-s="b0-p0-s2">Isso gerou duas interpretações opostas: alguns veem isso como um salto real na capacidade de raciocínio, enquanto outros argumentam que o agente apenas corrigiu um bug de geração, como repetições excessivas até o limite de tokens.</span></p><p><span class="s" data-s="b0-p1-s0">Para separar ruído de sinal, os autores reavaliaram o experimento original.</span> <span class="s" data-s="b0-p1-s1">Ao permitir que o modelo original retry (tentativa) suas respostas truncadas sem o processo de pensamento, a precisão subiu para 50,0%, próxima da edição publicada (51,1%).</span> <span class="s" data-s="b0-p1-s2">Isso indica que grande parte do ganho no MATH-500 veio de um ajuste comportamental de superfície, não de uma nova habilidade cognitiva.</span> <span class="s" data-s="b0-p1-s3">No entanto, isso não descarta a utilidade do WSP.</span> <span class="s" data-s="b0-p1-s4">A questão central passa a ser: quando e até que ponto agentes podem controlar pesos para tarefas específicas, mantendo o comportamento desejado?</span></p><p><span class="s" data-s="b0-p2-s0">Este artigo explora a capacidade emergente de agentes modernos de editar pesos sem gradientes.</span> <span class="s" data-s="b0-p2-s1">Ao especificar metas claras e comportamentos a preservar, os autores testam se agentes podem intervir em pontos específicos da arquitetura.</span> <span class="s" data-s="b0-p2-s2">O foco não é apenas corrigir bugs, mas entender os limites do controle direto sobre o modelo, especialmente em comparação com métodos tradicionais de fine-tuning.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.44245/figure1.webp" alt="Evolução da capacidade de edição sem gradientes: GPT-5.6 falha quase completamente, enquanto GPT-6.3 alcança alto controle em reparo de RL e regras de saída, superando scripts fixos e LoRA em certas métricas." loading="lazy">
+          <figcaption>
+            Evolução da capacidade de edição sem gradientes: GPT-5.6 falha quase completamente, enquanto GPT-6.3 alcança alto controle em reparo de RL e regras de saída, superando scripts fixos e LoRA em certas métricas.
+            <span class="source">Figura 1 do paper · Sun et al., arXiv:2612.44245</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Mecanismo: Edição Direta e Sem Gradientes</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O cerne do método é permitir que um agente editor modifique pesos específicos de um modelo alvo (checkpoint) sem calcular gradientes ou usar um modelo professor.</span> <span class="s" data-s="b2-p0-s1">O agente recebe instruções sobre o comportamento desejado e busca onde e como intervir.</span> <span class="s" data-s="b2-p0-s2">Isso difere do fine-tuning tradicional, que atualiza todos os pesos via descida de gradiente, e do LoRA, que adiciona camadas baixas.</span> <span class="s" data-s="b2-p0-s3">Aqui, a edição é pontual e direta, potencialmente afetando apenas centenas ou milhares de parâmetros.</span></p><p><span class="s" data-s="b2-p1-s0">Os autores testam essa abordagem em diferentes modelos e escalas, desde o Qwen3.5-0.8B até versões maiores.</span> <span class="s" data-s="b2-p1-s1">O agente atua como um programador que inspeciona o modelo, identifica falhas ou oportunidades de melhoria e propõe alterações nos pesos.</span> <span class="s" data-s="b2-p1-s2">A chave é que o agente não tem acesso ao fluxo de treinamento contínuo; ele opera em checkpoints estáticos ou durante pausas no treinamento.</span> <span class="s" data-s="b2-p1-s3">Isso exige que a edição seja robusta o suficiente para não colapsar o modelo ou degradar outras capacidades.</span></p><p><span class="s" data-s="b2-p2-s0">A técnica revela uma distinção importante entre corrigir erros de geração e melhorar o raciocínio.</span> <span class="s" data-s="b2-p2-s1">Enquanto editar a linha de parada (EOS) pode prevenir truncamentos e repetições, melhorar a matemática ou lógica requer mudanças mais profundas na representação interna.</span> <span class="s" data-s="b2-p2-s2">O estudo mostra que, embora agentes recentes tenham melhorado drasticamente na edição de pesos, eles ainda lutam para impor ganhos de raciocínio puro sem gradientes, sugerindo que a maioria dos sucessos anteriores pode ter sido sobre controle de formato.</span></p>        <h2><span class="s" data-s="b3-h">Resultados: Controle de Comportamento e Reparo</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Os experimentos mostram que agentes com modelos mais recentes (GPT-6.3) são significativamente mais eficazes do que versões anteriores (GPT-5.6).</span> <span class="s" data-s="b3-p0-s1">Em tarefas de controle de saída, o GPT-6.3 alcançou 95,6% de conformidade média em cinco regras de formato, enquanto o GPT-5.6 falhou quase completamente.</span> <span class="s" data-s="b3-p0-s2">Isso indica uma evolução recente nas capacidades de agentes para entender e manipular a estrutura do modelo alvo.</span></p><p><span class="s" data-s="b3-p1-s0">No reparo de falhas de treinamento por reforço (RL), agentes editaram pesos para recuperar desempenho perdido.</span> <span class="s" data-s="b3-p1-s1">Em doze execuções de RL danificadas, os agentes recuperaram 78,2% da pontuação perdida, comparado a apenas 23,5% para um script fixo.</span> <span class="s" data-s="b3-p1-s2">Isso demonstra que a edição direta pode ser uma ferramenta poderosa para corrigir desvios de treinamento sem precisar retreinar do zero ou fazer rollback para checkpoints anteriores, preservando aprendizados recentes.</span></p><p><span class="s" data-s="b3-p2-s0">Em um modelo de 800M, editar cerca de mil pesos eliminou quase completamente as reinicializações de resposta (restarts), um problema comum em gerações longas.</span> <span class="s" data-s="b3-p2-s1">A edição focou na linha EOS, provando que pequenas alterações estratégicas podem ter grandes impactos no comportamento de saída.</span> <span class="s" data-s="b3-p2-s2">No entanto, esses ganhos estão mais alinhados com a estabilidade da geração do que com a complexidade do raciocínio.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.44245/figure2.webp" alt="Paradigma de intervenção multiagente: um agente detecta falhas, outro propõe a edição de pesos no checkpoint e um terceiro verifica regressões, permitindo reparo contínuo durante o treinamento." loading="lazy">
+          <figcaption>
+            Paradigma de intervenção multiagente: um agente detecta falhas, outro propõe a edição de pesos no checkpoint e um terceiro verifica regressões, permitindo reparo contínuo durante o treinamento.
+            <span class="source">Figura 2 do paper · Sun et al., arXiv:2612.44245</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b5-h">Limitações e o que o Paper Não Mostra</span></h2>
+<p><span class="s" data-s="b5-p0-s0">É crucial entender o que este estudo não afirma.</span> <span class="s" data-s="b5-p0-s1">A edição direta de pesos não instila novas capacidades de raciocínio em um checkpoint estático.</span> <span class="s" data-s="b5-p0-s2">Os ganhos observados no MATH-500 foram desmontados para mostrar que grande parte veio de correções de bugs de geração, não de uma melhoria na lógica matemática.</span> <span class="s" data-s="b5-p0-s3">O paper não demonstra autoaperfeiçoamento, onde o modelo edita a si mesmo; os agentes são externos ao modelo alvo.</span></p><p><span class="s" data-s="b5-p1-s0">As comparações entre versões de agentes (GPT-5.6 vs. GPT-6.3) são descritivas dos sistemas testados e não isolam o efeito de mudar apenas o editor.</span> <span class="s" data-s="b5-p1-s1">Não é possível prever o ritmo de progresso futuro com base nesses dados.</span> <span class="s" data-s="b5-p1-s2">Além disso, os experimentos foram limitados a uma família de modelos e duas escalas, o que restringe a generalização dos resultados para arquiteturas muito diferentes ou escalas maiores.</span></p><p><span class="s" data-s="b5-p2-s0">Outra limitação é a estabilidade das edições durante o treinamento contínuo.</span> <span class="s" data-s="b5-p2-s1">As experiências testam checkpoints salvos; atualizações de gradiente subsequentes podem desfazer as correções ou interferir com edições propostas independentemente.</span> <span class="s" data-s="b5-p2-s2">O paper sugere testes prospectivos para comparar edição, rollback e treinamento contínuo, mas esses ainda não foram realizados.</span> <span class="s" data-s="b5-p2-s3">A eficácia a longo prazo da edição direta permanece em aberto.</span></p>        <h2><span class="s" data-s="b6-h">Extensões para Visão e Áudio</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Os autores estenderam a abordagem para multimodalidade, conectando codificadores congelados de visão (SigLIP) e áudio (Whisper) a um backbone de texto congelado.</span> <span class="s" data-s="b6-p0-s1">Sem gradientes ou modelos professores, os agentes adaptaram o sistema para legendagem de imagens e reconhecimento de fala.</span> <span class="s" data-s="b6-p0-s2">Isso mostrou que a edição de pesos pode ser usada para integrar novas modalidades a modelos existentes, embora as melhorias pertençam ao sistema ensamblado, não ao backbone de texto sozinho.</span></p><p><span class="s" data-s="b6-p1-s0">Para visão, a legendagem (CIDEr) subiu de 0,137 para 0,556 com o GPT-6.3, e para áudio, a taxa de erro de palavra (WER) caiu de 82,8% para 22,5%.</span> <span class="s" data-s="b6-p1-s1">No entanto, edições diretas nos embeddings de tokens falharam devido a mismatch de norma e anisotropia.</span> <span class="s" data-s="b6-p1-s2">Os agentes evoluíram de buscas por legendas mais próximas para alinhamento dinâmico e recuperação por consenso, eliminando loops degenerativos.</span> <span class="s" data-s="b6-p1-s3">Isso destaca a necessidade de diagnósticos sofisticados para escolher as características corretas para edição.</span></p><p><span class="s" data-s="b6-p2-s0">A escolha dos parâmetros editados é crítica.</span> <span class="s" data-s="b6-p2-s1">Editar a linha EOS preserva a sequência gerada até o ponto de parada, mas não corrige erros em passos aritméticos anteriores.</span> <span class="s" data-s="b6-p2-s2">Editar a projeção de saída final só pode ajustar uma leitura linear de características fixas.</span> <span class="s" data-s="b6-p2-s3">Agentes mais avançados aprenderam a editar camadas anteriores para intervenções mais complexas, mas ainda enfrentam restrições teóricas sobre o que é possível alterar sem gradientes.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.44245/figure4.webp" alt="Recuperação de checkpoints falhos: agentes recuperam alta precisão após colapso de RL e retêm aprendizados recentes ao editar a linha EOS, evitando a necessidade de rollback completo." loading="lazy">
+          <figcaption>
+            Recuperação de checkpoints falhos: agentes recuperam alta precisão após colapso de RL e retêm aprendizados recentes ao editar a linha EOS, evitando a necessidade de rollback completo.
+            <span class="source">Figura 4 do paper · Sun et al., arXiv:2612.44245</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Implicações para o Treinamento de Modelos</span></h2>
+<p><span class="s" data-s="b8-p0-s0">A edição direta de pesos durante o treinamento oferece uma terceira via de controle, além da engenharia de dados e do design de algoritmos.</span> <span class="s" data-s="b8-p0-s1">Quando um modelo adquire um comportamento útil, editar o checkpoint atual permite corrigir falhas sem descartar aprendizados recentes, como visto no experimento de parada onde a edição da linha EOS preservou respostas corretas.</span> <span class="s" data-s="b8-p0-s2">Isso pode encurtar o tempo de treinamento e facilitar o crescimento de capacidades ao permitir reparos precisos e localizados.</span></p><p><span class="s" data-s="b8-p1-s0">Um possível futuro envolve equipes de agentes coordenados: um detecta o aumento de repetições, outro localiza a falha e propõe a edição, e um terceiro verifica regressões antes da aceitação.</span> <span class="s" data-s="b8-p1-s1">Isso transforma o agente de um simples corretor de texto para um engenheiro de arquitetura neural em tempo real.</span> <span class="s" data-s="b8-p1-s2">No entanto, a interferência entre edições independentes e a possível reversão por gradientes subsequentes são desafios técnicos significativos a serem resolvidos.</span></p><p><span class="s" data-s="b8-p2-s0">Em resumo, o paper demonstra que agentes modernos podem realizar edições de pesos sem gradientes com precisão crescente, especialmente em controle de formato e reparo de falhas.</span> <span class="s" data-s="b8-p2-s1">Embora não provem um salto no raciocínio puro, essas capacidades abrem caminho para um controle mais fino e responsivo sobre o treinamento de LLMs, desde que limitações de estabilidade e generalização sejam consideradas.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b9-t">Ponto Crítico: Controle vs. Raciocínio</span></h3>
+          <p><span class="s" data-s="b9-c-s0">O ganho de 40% no MATH-500 foi majoritariamente devido à correção de bugs de repetição, não a uma melhoria na lógica matemática.</span> <span class="s" data-s="b9-c-s1">Agentes editam pesos para controlar o comportamento de saída, não para criar novas habilidades cognitivas em checkpoints estáticos.</span></p>
+        </aside>
+
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Agentes modernos (GPT-6.3) editam pesos sem gradientes com alta precisão, superando scripts fixos e LoRA em controle de formato e reparo de RL.</span></li><li><span class="s" data-s="k1">Ganhos de precisão em benchmarks como MATH-500 foram desmontados: grande parte vem de correção de bugs de geração, não de raciocínio aprimorado.</span></li><li><span class="s" data-s="k2">A edição direta permite reparar checkpoints falhos sem rollback, preservando aprendizados recentes e potencialmente acelerando o treinamento.</span></li><li><span class="s" data-s="k3">Edições pontuais (ex: linha EOS) têm impacto limitado a comportamentos de superfície; melhorar lógica profunda requer mudanças mais complexas ainda não totalmente resolvidas.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.44245" rel="noopener">When Agents Can Rewrite Model Weights</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.44245" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

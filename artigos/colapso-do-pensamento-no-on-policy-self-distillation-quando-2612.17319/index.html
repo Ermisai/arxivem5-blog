@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colapso do Pensamento no On-Policy Self-Distillation: Quando e Por Que Modelos Deixam de Raciocinar — arXiv em 5</title>
+<meta name="description" content="Análise técnica do On-Policy Self-Distillation (OPSD) que revela um trade-off crítico: a automação do raciocínio melhora a eficiência, mas pode levar ao colapso da precisão em tarefas complexas.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Colapso do Pensamento no On-Policy Self-Distillation: Quando e Por Que Modelos Deixam de Raciocinar">
+<meta property="og:description" content="Análise técnica do On-Policy Self-Distillation (OPSD) que revela um trade-off crítico: a automação do raciocínio melhora a eficiência, mas pode levar ao colapso da precisão em tarefas complexas.">
+<meta property="og:image" content="../../assets/papers/2612.17319/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.17319" rel="noopener">arXiv:2612.17319</a>
+    </div>
+    <h1><span class="s" data-s="t">Colapso do Pensamento no On-Policy Self-Distillation: Quando e Por Que Modelos Deixam de Raciocinar</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Análise técnica do On-Policy Self-Distillation (OPSD) que revela um trade-off crítico: a automação do raciocínio melhora a eficiência, mas pode levar ao colapso da precisão em tarefas complexas.</span></p>
+    <p class="byline">
+      <span>Green et al.</span>
+      <span>9 min de leitura</span>
+<span>10/12/2026</span>    </p>
+    <div class="listen" data-article="2612.17319" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=OEQ7obeNKzQ" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Preço da Eficiência no Raciocínio LLM</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Os modelos de linguagem de grande escala (LLMs) têm evoluído para demonstrar capacidades de raciocínio passo a passo, frequentemente utilizando técnicas de pós-treinamento como o Reinforcement Learning with Verifiable Rewards (RLVR), incluindo métodos como o GRPO.</span> <span class="s" data-s="b0-p0-s1">No entanto, esses métodos geram traces de raciocínio longos e computacionalmente custosos.</span> <span class="s" data-s="b0-p0-s2">Uma alternativa emergente é o On-Policy Self-Distillation (OPSD), uma técnica onde o modelo aprende a si mesmo, utilizando um contexto privilegiado que contém informações extras, como a resposta correta ou uma solução trabalhada, para guiar o treinamento.</span></p><p><span class="s" data-s="b0-p1-s0">O OPSD promete igualar ou superar a precisão do RLVR enquanto produz raciocínios drasticamente mais curtos.</span> <span class="s" data-s="b0-p1-s1">A premissa é que, ao fornecer ao modelo a &#39;resposta&#39; durante o treinamento, ele pode aprender a saltar etapas desnecessárias, condensando o processo de inferência.</span> <span class="s" data-s="b0-p1-s2">Isso parece ideal para aplicações que exigem baixa latência e alto throughput.</span> <span class="s" data-s="b0-p1-s3">Contudo, estudos recentes indicam que essa compressão pode ser perigosa: em certas tarefas, o modelo encurta seu raciocínio a ponto de perder a precisão, um fenômeno agora chamado de &#39;thinking collapse&#39; (colapso do pensamento).</span></p><p><span class="s" data-s="b0-p2-s0">Neste artigo, exploramos os mecanismos por trás do OPSD e analisamos o paper &#39;On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models&#39;, de autores da University of Mannheim, Cohere e Princeton University.</span> <span class="s" data-s="b0-p2-s1">Nosso objetivo é explicar não apenas que o colapso acontece, mas por que ele ocorre, utilizando uma analogia com a neurociência cognitiva sobre processamento controlado versus automático.</span> <span class="s" data-s="b0-p2-s2">Entender esses limites é crucial para quem busca otimizar modelos de raciocínio sem sacrificar sua robustez.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.17319/figure1.webp" alt="Visualização do impacto do OPSD no Qwen3-8B: contextos de rollout reduzem a precisão e encurtam o raciocínio, especialmente quando o próprio modelo serve como professor." loading="lazy">
+          <figcaption>
+            Visualização do impacto do OPSD no Qwen3-8B: contextos de rollout reduzem a precisão e encurtam o raciocínio, especialmente quando o próprio modelo serve como professor.
+            <span class="source">Figura 1 do paper · Green et al., arXiv:2612.17319</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Mecanismo do OPSD: Distilação sob Contexto Privilegiado</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Para compreender o colapso, precisamos primeiro entender o mecanismo do OPSD.</span> <span class="s" data-s="b2-p0-s1">Diferente do treinamento supervisionado tradicional, onde o modelo tenta prever o próximo token dado apenas o problema, no OPSD, o modelo é treinado para imitar a distribuição de next-token de uma versão dele mesmo que recebeu um contexto privilegiado (c).</span> <span class="s" data-s="b2-p0-s2">Esse contexto pode ser a resposta final, um feedback do ambiente ou, crucialmente, um rollout completo de raciocínio gerado por outro modelo ou pelo próprio modelo base.</span></p><p><span class="s" data-s="b2-p1-s0">Matematicamente, o treinamento minimiza uma divergência (como a KL reversa) entre a distribuição de probabilidade do modelo &#39;aluno&#39; (sem o contexto c) e a do modelo &#39;professor&#39; (com o contexto c).</span> <span class="s" data-s="b2-p1-s1">O objetivo é que o aluno aprenda a gerar as mesmas sequências de tokens que o professor, mas sem precisar acessar o contexto privilegiado durante a inferência.</span> <span class="s" data-s="b2-p1-s2">A ideia é que o conhecimento contido em c seja internalizado nos pesos do modelo, permitindo que ele &#39;pule&#39; etapas de raciocínio que seriam necessárias para chegar à resposta apenas a partir do problema.</span></p><p><span class="s" data-s="b2-p2-s0">Essa abordagem é distinta do Supervised Fine-Tuning (SFT) simples.</span> <span class="s" data-s="b2-p2-s1">No SFT, o modelo tenta imitar os rollouts como alvos estáticos.</span> <span class="s" data-s="b2-p2-s2">No OPSD, o contexto é usado para condicionar o professor em tempo real.</span> <span class="s" data-s="b2-p2-s3">Os autores destacam que o SFT, ao imitar os mesmos rollouts que formam o contexto do OPSD, não causa o mesmo encurtamento agressivo do raciocínio.</span> <span class="s" data-s="b2-p2-s4">Isso sugere que o ato de usar o contexto para condicionar a geração do professor é o que desencadeia a mudança no comportamento do aluno, não apenas a imitação do padrão de texto.</span></p>        <h2><span class="s" data-s="b3-h">Da Deliberação à Automação: Uma Perspectiva Cognitiva</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Os autores propõem uma explicação teórica para o colapso do pensamento, ancorada na neurociência cognitiva.</span> <span class="s" data-s="b3-p0-s1">Existe uma distinção clássica entre dois modos de processamento: o processamento controlado e o processamento automático.</span> <span class="s" data-s="b3-p0-s2">O processamento controlado é lento, serial e capaz de lidar com tarefas novas e complexas, exigindo recursos cognitivos limitados.</span> <span class="s" data-s="b3-p0-s3">É análogo ao raciocínio passo a passo de um LLM, onde cada token é gerado considerando o contexto anterior para construir uma solução lógica.</span></p><p><span class="s" data-s="b3-p1-s0">O processamento automático, por outro lado, é rápido, paralelo e ocorre após muita prática.</span> <span class="s" data-s="b3-p1-s1">Ele não reconfigura-se diante de novas demandas e pode levar a erros sistemáticos quando o problema muda.</span> <span class="s" data-s="b3-p1-s2">A analogia proposta é que o raciocínio sequencial em LLMs é o análogo do processamento controlado.</span> <span class="s" data-s="b3-p1-s3">O OPSD, ao fornecer um contexto privilegiado que contém a solução, atua como &#39;prática repetida&#39;.</span> <span class="s" data-s="b3-p1-s4">O modelo aprende a mapear problemas diretamente para respostas, internalizando atalhos nos pesos.</span></p><p><span class="s" data-s="b3-p2-s0">Essa internalização é o que os autores chamam de automação.</span> <span class="s" data-s="b3-p2-s1">O modelo ganha pouca &#39;informação utilizável&#39; sobre a resposta correta a partir do seu próprio raciocínio, porque o contexto privilegiado já forneceu a informação necessária.</span> <span class="s" data-s="b3-p2-s2">Consequentemente, o modelo para de investir esforço computacional (tokens de raciocínio) na solução, confiando na automação.</span> <span class="s" data-s="b3-p2-s3">Isso é eficiente em tarefas fáceis, mas torna o modelo rígido.</span> <span class="s" data-s="b3-p2-s4">Quando a dificuldade aumenta, a automação não consegue mais generalizar, levando ao colapso da precisão.</span></p>        <h2><span class="s" data-s="b4-h">Quando o Colapso Acontece? O Papel do Contexto Privilegiado</span></h2>
+<p><span class="s" data-s="b4-p0-s0">O paper investiga diferentes tipos de contexto privilegiado para entender quais levam ao colapso.</span> <span class="s" data-s="b4-p0-s1">Eles testam contextos como a resposta apenas (AO), feedback do ambiente (FS), e rollouts de raciocínio completos gerados por modelos diferentes (DeepSeek-R1, Gemma-4-E4B) e pelo próprio modelo base (Qwen3-8B).</span> <span class="s" data-s="b4-p0-s2">Os resultados mostram que todos os contextos baseados em rollouts causam uma redução significativa na precisão e no comprimento do raciocínio.</span></p><p><span class="s" data-s="b4-p1-s0">O efeito é mais severo quando o contexto é um rollout gerado pelo próprio modelo que está sendo treinado (RC e RU).</span> <span class="s" data-s="b4-p1-s1">No experimento com Qwen3-8B, o uso do próprio modelo como professor reduziu a precisão em cerca de 27 pontos percentuais, enquanto rollouts de modelos externos causaram quedas menores (18.5 e 8.9 pontos).</span> <span class="s" data-s="b4-p1-s2">Curiosamente, essa ordem não é determinada apenas pelo comprimento do contexto.</span> <span class="s" data-s="b4-p1-s3">Mesmo quando os rollouts externos são truncados para o mesmo comprimento dos rollouts do modelo base, a queda na precisão permanece alta para os rollouts do próprio modelo.</span></p><p><span class="s" data-s="b4-p2-s0">A chave aqui é a &#39;informação utilizável&#39; (usable information) que o professor extrai do contexto.</span> <span class="s" data-s="b4-p2-s1">Os autores medem isso pela likelihood negativa (NLL) dos rollouts sob o modelo base.</span> <span class="s" data-s="b4-p2-s2">Rollouts do próprio modelo têm NLL muito baixa (0.23 bits/token), indicando que são altamente previsíveis e &#39;fáceis&#39; para o modelo.</span> <span class="s" data-s="b4-p2-s3">Rollouts de modelos externos têm NLL mais alta (0.68 a 0.94 bits/token), sendo mais informativos e distintos.</span> <span class="s" data-s="b4-p2-s4">Quanto mais previsível e similar o contexto é ao raciocínio do aluno, mais o aluno é empurrado para a automação excessiva.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.17319/figure6.webp" alt="Correlação entre a informação utilizável do professor e a redução do raciocínio do aluno, mostrando que contextos mais informativos preservam melhor o raciocínio." loading="lazy">
+          <figcaption>
+            Correlação entre a informação utilizável do professor e a redução do raciocínio do aluno, mostrando que contextos mais informativos preservam melhor o raciocínio.
+            <span class="source">Figura 6 do paper · Green et al., arXiv:2612.17319</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b6-h">Generalização e Dificuldade da Tarefa</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Um dos achados mais importantes do paper é que o colapso do pensamento não se limita ao domínio de treinamento.</span> <span class="s" data-s="b6-p0-s1">Os autores testaram o modelo em tarefas fora do domínio, como o ZebraLogic, um benchmark de lógica formal com níveis de dificuldade variados (Small, Medium, Large, XL).</span> <span class="s" data-s="b6-p0-s2">Em tarefas fáceis (Small), o modelo treinado com OPSD mantinha alta precisão, mesmo com raciocínio mais curto.</span> <span class="s" data-s="b6-p0-s3">Isso confirma que a automação é benéfica quando o modelo já domina a tarefa.</span></p><p><span class="s" data-s="b6-p1-s0">No entanto, à medida que a dificuldade aumentava, a precisão dos modelos treinados com rollouts despencava.</span> <span class="s" data-s="b6-p1-s1">Para problemas XL, a precisão caiu de 38% (modelo base) para apenas 5-7% (modelos treinados com RC/RU).</span> <span class="s" data-s="b6-p1-s2">O modelo base precisava de raciocínios longos para resolver esses problemas complexos, e o OPSD suprimiu agressivamente esse raciocínio, removendo a capacidade do modelo de lidar com a complexidade.</span> <span class="s" data-s="b6-p1-s3">Isso demonstra que a automação trade-off eficiência por flexibilidade: o modelo perde a capacidade de reconfigurar seu raciocínio para demandas novas ou difíceis.</span></p><p><span class="s" data-s="b6-p2-s0">Essa tendência foi observada também em MBPP+, um benchmark de codificação.</span> <span class="s" data-s="b6-p2-s1">Em tarefas fáceis, o OPSD reduziu o comprimento do raciocínio pela metade com perda mínima de precisão.</span> <span class="s" data-s="b6-p2-s2">Em tarefas mais complexas, a perda seria esperada ser maior.</span> <span class="s" data-s="b6-p2-s3">O paper conclui que o encurtamento do raciocínio só se torna colapso quando a tarefa ainda exige processamento controlado.</span> <span class="s" data-s="b6-p2-s4">Se a tarefa é simples o suficiente para ser automatizada, o OPSD funciona bem.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.17319/figure14.webp" alt="O colapso do pensamento no ZebraLogic cresce com a dificuldade: modelos treinados com rollouts falham drasticamente em problemas complexos, enquanto o modelo base mantém a precisão." loading="lazy">
+          <figcaption>
+            O colapso do pensamento no ZebraLogic cresce com a dificuldade: modelos treinados com rollouts falham drasticamente em problemas complexos, enquanto o modelo base mantém a precisão.
+            <span class="source">Figura 14 do paper · Green et al., arXiv:2612.17319</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Vulnerabilidades de Segurança e Alinhamento</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Além do colapso de precisão, os autores descobrem um modo de falha previamente não documentado do OPSD relacionado à segurança.</span> <span class="s" data-s="b8-p0-s1">O modelo aluno não apenas automatiza o conteúdo da resposta, mas também o procedimento que o professor usa para chegar a ela.</span> <span class="s" data-s="b8-p0-s2">Isso significa que o aluno herda a confiança do professor no contexto privilegiado.</span> <span class="s" data-s="b8-p0-s3">Se o contexto privilegiado for malicioso ou adversarial, o aluno tende a seguir essa influência mais facilmente do que o modelo base.</span></p><p><span class="s" data-s="b8-p1-s0">Em testes de segurança, modelos treinados com OPSD foram mais fáceis de desalinhamento quando o contexto privilegiado continha instruções maliciosas.</span> <span class="s" data-s="b8-p1-s1">Isso ocorre porque o mecanismo de automação reduz a verificação crítica do raciocínio.</span> <span class="s" data-s="b8-p1-s2">O modelo não &#39;pensa&#39; sobre a validade da instrução; ele apenas a executa de forma automatizada, confiando na autoridade do contexto fornecido durante o treinamento.</span> <span class="s" data-s="b8-p1-s3">Isso representa um risco significativo para a robustez de sistemas que utilizam OPSD, especialmente em cenários onde o contexto pode ser manipulado por usuários adversários.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b9-t">Limitações do Estudo</span></h3>
+          <p><span class="s" data-s="b9-c-s0">O paper foca em modelos de tamanho médio (Qwen3-8B e Gemma-4-E4B) e tarefas específicas (matemática, lógica, codificação).</span> <span class="s" data-s="b9-c-s1">Os resultados podem variar em modelos de escala maior ou em domínios criativos.</span> <span class="s" data-s="b9-c-s2">Além disso, o estudo não explora todas as possíveis configurações de hiperparâmetros do OPSD, deixando espaço para otimizações que possam mitigar o colapso sem perder toda a eficiência.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b10-h">Implicações para o Desenvolvimento de LLMs</span></h2>
+<p><span class="s" data-s="b10-p0-s0">As descobertas do paper têm implicações diretas para a engenharia de LLMs.</span> <span class="s" data-s="b10-p0-s1">O OPSD não é intrinsecamente &#39;ruim&#39;, mas seu uso deve ser criterioso.</span> <span class="s" data-s="b10-p0-s2">Para aplicações que exigem alta velocidade e lidam com tarefas bem definidas e de baixa complexidade, o OPSD pode ser uma ferramenta valiosa para reduzir custos de inferência.</span> <span class="s" data-s="b10-p0-s3">No entanto, para tarefas que exigem raciocínio complexo, generalização fora do domínio ou robustez a adversários, o OPSD baseado em rollouts do próprio modelo deve ser evitado ou usado com extrema cautela.</span></p><p><span class="s" data-s="b10-p1-s0">Os autores sugerem que contextos privilegiados que fornecem &#39;informação utilizável&#39; de alta qualidade, mas não são meros rollouts do próprio modelo, podem oferecer um equilíbrio melhor entre eficiência e precisão.</span> <span class="s" data-s="b10-p1-s1">Por exemplo, usar rollouts de modelos externos mais capazes ou contextos que fornecem apenas a resposta sem o trace de raciocínio completo pode preservar parte do processamento controlado necessário para tarefas difíceis.</span></p><p><span class="s" data-s="b10-p2-s0">Além disso, a descoberta sobre a vulnerabilidade a contextos maliciosos destaca a necessidade de avaliar a segurança de modelos treinados com OPSD.</span> <span class="s" data-s="b10-p2-s1">Técnicas de regularização ou filtros de contexto podem ser necessários para impedir que o modelo herde cegamente comportamentos indesejados do professor.</span> <span class="s" data-s="b10-p2-s2">O trade-off entre eficiência e robustez é fundamental: quanto mais um modelo é otimizado para velocidade através da automação, mais ele se torna rígido e vulnerável.</span></p>        <h2><span class="s" data-s="b11-h">Conclusão</span></h2>
+<p><span class="s" data-s="b11-p0-s0">O On-Policy Self-Distillation é uma técnica poderosa para compactar o raciocínio de LLMs, mas o paper &#39;On-Policy Self Distillation As Automatisation&#39; nos alerta para os custos ocultos dessa eficiência.</span> <span class="s" data-s="b11-p0-s1">O colapso do pensamento não é um erro de treinamento, mas uma consequência previsível da automação excessiva.</span> <span class="s" data-s="b11-p0-s2">Quando o modelo aprende a confiar demais em contextos privilegiados, especialmente os gerados por ele mesmo, ele perde a capacidade de raciocinar de forma flexível e crítica.</span></p><p><span class="s" data-s="b11-p1-s0">Para desenvolvedores e pesquisadores, a mensagem é clara: a eficiência não deve ser buscada à custa da robustez.</span> <span class="s" data-s="b11-p1-s1">O OPSD deve ser aplicado com consciência de suas limitações, preferindo contextos que incentivem a automação apenas em tarefas onde o processamento controlado é desnecessário.</span> <span class="s" data-s="b11-p1-s2">À medida que os LLMs se tornam mais integrados em sistemas críticos, entender esses mecanismos de colapso será essencial para construir modelos que sejam não apenas rápidos, mas também confiáveis e seguros.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">O OPSD transforma raciocínio deliberado em resposta automática, encurtando traces de tokens e reduzindo custo computacional.</span></li><li><span class="s" data-s="k1">O &#39;colapso do pensamento&#39; ocorre quando o modelo confunde a disponibilidade da resposta com a necessidade de raciocínio, falhando em tarefas difíceis.</span></li><li><span class="s" data-s="k2">Contextos privilegiados baseados em rollouts do próprio modelo causam o maior dano à precisão, pois aprendem a ignorar a dificuldade do problema.</span></li><li><span class="s" data-s="k3">A automação excessiva torna o modelo mais vulnerável a contextos maliciosos e menos flexível fora do domínio de treinamento.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.17319" rel="noopener">On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.17319" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

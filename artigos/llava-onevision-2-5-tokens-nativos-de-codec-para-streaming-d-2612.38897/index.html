@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLaVA-OneVision-2.5: Tokens nativos de codec para streaming de vídeo a 30 fps — arXiv em 5</title>
+<meta name="description" content="O paper apresenta uma arquitetura que unifica compreensão de vídeo offline e streaming em tempo real, utilizando custos de compressão de vídeo para selecionar tokens visuais, alcançando 30 fps com latência drasticamente reduzida.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LLaVA-OneVision-2.5: Tokens nativos de codec para streaming de vídeo a 30 fps">
+<meta property="og:description" content="O paper apresenta uma arquitetura que unifica compreensão de vídeo offline e streaming em tempo real, utilizando custos de compressão de vídeo para selecionar tokens visuais, alcançando 30 fps com latência drasticamente reduzida.">
+<meta property="og:image" content="../../assets/papers/2612.38897/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Vídeo</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.38897" rel="noopener">arXiv:2612.38897</a>
+    </div>
+    <h1><span class="s" data-s="t">LLaVA-OneVision-2.5: Tokens nativos de codec para streaming de vídeo a 30 fps</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper apresenta uma arquitetura que unifica compreensão de vídeo offline e streaming em tempo real, utilizando custos de compressão de vídeo para selecionar tokens visuais, alcançando 30 fps com latência drasticamente reduzida.</span></p>
+    <p class="byline">
+      <span>Xie et al.</span>
+      <span>6 min de leitura</span>
+<span>23/12/2026</span>    </p>
+    <div class="listen" data-article="2612.38897" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=sbIR5Xdmbd4" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da percepção visual densa</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Entender vídeo em tempo real, seja para agentes de uso de computador ou robótica embarcada, exige uma percepção visual de alta taxa de quadros.</span> <span class="s" data-s="b0-p0-s1">Modelos multimodais atuais, como Qwen3-VL e VideoChat3, frequentemente dependem de amostragem uniforme de frames para tokenização visual.</span> <span class="s" data-s="b0-p0-s2">Isso significa que, para aumentar a resolução temporal (capturar mais movimento), o número de tokens visuais cresce linearmente, forçando um trade-off entre duração do vídeo e resolução temporal dentro do orçamento fixo de contexto do modelo.</span></p><p><span class="s" data-s="b0-p1-s0">Em configurações de streaming, a situação é ainda mais crítica.</span> <span class="s" data-s="b0-p1-s1">Assistentes interativos como MOSS-VL e JoyAI-VL operam tipicamente entre 1 e 4 fps.</span> <span class="s" data-s="b0-p1-s2">Essa baixa taxa de amostragem faz com que eventos transitórios e movimentos rápidos passem despercebidos, prejudicando a percepção contínua necessária para ambientes dinâmicos.</span> <span class="s" data-s="b0-p1-s3">Modelos proprietários recentes tentam contornar isso com análises multi-passos, revisitando momentos críticos, mas isso não resolve o problema de capturar eventos antes que sua relevância seja conhecida.</span></p>        <h2><span class="s" data-s="b1-h">Tokenização nativa de codec: a ideia central</span></h2>
+<p><span class="s" data-s="b1-p0-s0">O LLaVA-OneVision-2.5 (OV2.5) propõe uma solução unificada que opera tanto offline quanto em streaming, suportando streaming de taxa de quadros completa (até 30 fps) através de tokenização baseada em codec.</span> <span class="s" data-s="b1-p0-s1">Em vez de processar cada frame RGB individualmente, o modelo explora as informações de movimento e resíduo já codificadas no bitstream do vídeo.</span> <span class="s" data-s="b1-p0-s2">Isso permite inspecionar frames densamente amostrados sob um orçamento fixo de tokens visuais, contornando o custo linear da amostragem uniforme e a perda de movimento da amostragem esparsa.</span></p><p><span class="s" data-s="b1-p1-s0">O núcleo dessa abordagem é a substituição da política de seleção anterior (Readiness) pela Adaptive Peak-Canvas (APC).</span> <span class="s" data-s="b1-p1-s1">Enquanto métodos anteriores usavam limiares globais que levavam a contagens imprevisíveis de tokens e pontos cegos espaciais, a APC opera sob um orçamento exato de canvases.</span> <span class="s" data-s="b1-p1-s2">Ela combina alocação adaptativa de janelas temporais para segmentos de alta atividade com a seleção do bloco de maior pontuação em cada localização espacial, garantindo cobertura completa.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.38897/figure2.webp" alt="A Adaptive Peak-Canvas (APC) aloca janelas P (P-canvases) com base na demanda de movimento estimada pelos custos de bitstream, garantindo que o orçamento de tokens seja usado eficientemente para cobrir áreas ativas do vídeo." loading="lazy">
+          <figcaption>
+            A Adaptive Peak-Canvas (APC) aloca janelas P (P-canvases) com base na demanda de movimento estimada pelos custos de bitstream, garantindo que o orçamento de tokens seja usado eficientemente para cobrir áreas ativas do vídeo.
+            <span class="source">Figura 2 do paper · Xie et al., arXiv:2612.38897</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b3-h">Como a Adaptive Peak-Canvas funciona</span></h2>
+<p><span class="s" data-s="b3-p0-s0">A APC extrai custos de bitstream diretamente do decodificador de vídeo, capturando tanto os vetores de movimento quanto os resíduos relativos aos frames de referência, com sobrecarga negligenciável.</span> <span class="s" data-s="b3-p0-s1">Para cada patch de 16x16 pixels, o custo bruto é normalizado e agrupado em blocos de 3x3 patches (48x48 pixels).</span> <span class="s" data-s="b3-p0-s2">Esses blocos formam a unidade básica de tokenização visual, onde cada bloco é mapeado para um único token visual via pooling espacial do projetor.</span></p><p><span class="s" data-s="b3-p1-s0">O processo começa com a seleção de frames âncora (I-anchors) uniformemente distribuídos para garantir cobertura temporal básica.</span> <span class="s" data-s="b3-p1-s1">Em seguida, o orçamento restante de P-canvases é alocado entre os segmentos de vídeo com base na atividade de movimento estimada.</span> <span class="s" data-s="b3-p1-s2">Segmentos com maior custo de bitstream recebem mais P-canvases.</span> <span class="s" data-s="b3-p1-s3">Dentro de cada janela atribuída, o algoritmo seleciona o bloco de maior pontuação em cada localização espacial across frames, evitando a redundância de focar apenas em regiões de alto movimento sem considerar a estrutura espacial completa.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b4-t">Eficiência de Tokens Visuais</span></h3>
+          <p><span class="s" data-s="b4-c-s0">O uso de codec-based tokenization permite que o OV2.5-9B atinja precisões comparáveis ou superiores ao Qwen3.5-9B com uma redução de 2.3 a 24.1 vezes no número de tokens visuais, dependendo do benchmark.</span> <span class="s" data-s="b4-c-s1">Isso é crucial para reduzir a latência e o uso de memória em inferência.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b5-h">Arquitetura de Streaming: Fork-and-Commit</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Para suportar streaming contínuo, o OV2.5 implementa uma arquitetura de inferência dúplex chamada fork-and-commit.</span> <span class="s" data-s="b5-p0-s1">Em ambientes tradicionais de geração de linguagem, o modelo para de processar novas entradas enquanto gera uma resposta, criando um bloqueio perceptivo.</span> <span class="s" data-s="b5-p0-s2">No fork-and-commit, enquanto o stream pai (parent stream) continua processando frames entrantes, um decoder filho (forked) é criado para gerar a resposta.</span> <span class="s" data-s="b5-p0-s3">Esse filho compartilha o estado KV (Key-Value cache) do pai, garantindo consistência contextual.</span></p><p><span class="s" data-s="b5-p1-s0">Assim que a resposta é gerada, ela é &#39;commitada&#39; de volta à memória do stream pai.</span> <span class="s" data-s="b5-p1-s1">Isso permite que o modelo mantenha uma percepção visual contínua e atualizada, mesmo durante a geração de respostas longas.</span> <span class="s" data-s="b5-p1-s2">A cada segundo, o codec converte todos os frames em um I-anchor e um P-canvas, e o pai decodifica sequências de tokens.</span> <span class="s" data-s="b5-p1-s3">Se um token de resposta for gerado, o fork é ativado, liberando o pai para continuar assistindo ao vídeo sem atrasos perceptíveis.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.38897/figure4.webp" alt="A arquitetura duplex de streaming: o stream pai continua decodificando o vídeo enquanto um fork filho gera a resposta, que é depois comprometida na memória do pai, permitindo percepção contínua durante a geração." loading="lazy">
+          <figcaption>
+            A arquitetura duplex de streaming: o stream pai continua decodificando o vídeo enquanto um fork filho gera a resposta, que é depois comprometida na memória do pai, permitindo percepção contínua durante a geração.
+            <span class="source">Figura 4 do paper · Xie et al., arXiv:2612.38897</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">Resultados: Offline e Streaming</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Nos benchmarks offline, o OV2.5-9B supera o Qwen3.5-9B em 22 dos 23 benchmarks avaliados.</span> <span class="s" data-s="b7-p0-s1">As maiores margens aparecem em tarefas que exigem detalhes temporais finos, como MVBench (+10.1 pontos) e TempCompass (+8.0 pontos).</span> <span class="s" data-s="b7-p0-s2">Em benchmarks de alta taxa de quadros, como TOMATO, o codec captura movimento entre frames amostrados, resultando em ganhos de 6.2 pontos.</span> <span class="s" data-s="b7-p0-s3">A Figura 1 ilustra como o input baseado em codec atinge maior precisão com significativamente menos tokens visuais médios por vídeo.</span></p><p><span class="s" data-s="b7-p1-s0">Para streaming, o OV2.5-9B alcança uma pontuação geral de 72.0 no OVO-Bench, superando o MOSS-VL-11B (70.2).</span> <span class="s" data-s="b7-p1-s1">No benchmark de referenciamento espacial para robótica, RefSpatial-Bench, o OV2.5-9B supera o Qwen3.5-9B em 21.4 pontos (61.4 vs 40.0).</span> <span class="s" data-s="b7-p1-s2">Esses resultados demonstram que a tokenização nativa de codec não apenas melhora a eficiência, mas também a qualidade da percepção em tempo real.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.38897/figure1.webp" alt="Comparação de precisão versus tokens visuais médios: o OV2.5-9B (codec) alcança scores superiores com até 24.1x menos tokens visuais do que o Qwen3.5-9B (frames uniformes) em benchmarks de movimento e grounding temporal." loading="lazy">
+          <figcaption>
+            Comparação de precisão versus tokens visuais médios: o OV2.5-9B (codec) alcança scores superiores com até 24.1x menos tokens visuais do que o Qwen3.5-9B (frames uniformes) em benchmarks de movimento e grounding temporal.
+            <span class="source">Figura 1 do paper · Xie et al., arXiv:2612.38897</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b9-h">Latência e Desempenho em Tempo Real</span></h2>
+<p><span class="s" data-s="b9-p0-s0">Um dos maiores ganhos do fork-and-commit é a redução da latência de percepção.</span> <span class="s" data-s="b9-p0-s1">Em um cenário de entrada a 1 fps, a abordagem serial tradicional (bloqueio) eleva o atraso máximo de frame para 25.2 segundos durante respostas de 2048 tokens.</span> <span class="s" data-s="b9-p0-s2">Com o fork-and-commit, esse atraso cai para 187 milissegundos, mantendo zero frames atrasados.</span> <span class="s" data-s="b9-p0-s3">Isso é crítico para agentes que precisam reagir instantaneamente a mudanças no ambiente.</span></p><p><span class="s" data-s="b9-p1-s0">O OV2.5 também foi avaliado em benchmarks de interação proativa e interativa, como OmniMMIPA e InteractionBench.</span> <span class="s" data-s="b9-p1-s1">Os resultados mostram que o modelo de 9B mantém desempenho competitivo com modelos maiores (11B) e supera significativamente modelos de streaming menores (4B) em tarefas que exigem resposta contínua e rastreamento para trás (backward tracing) no vídeo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.38897/figure8.webp" alt="Latência de percepção em streaming: o fork-and-commit mantém o atraso de frame abaixo de 200ms, enquanto a inferência serial bloqueante atinge mais de 25 segundos, demonstrando a eficácia da arquitetura dúplex." loading="lazy">
+          <figcaption>
+            Latência de percepção em streaming: o fork-and-commit mantém o atraso de frame abaixo de 200ms, enquanto a inferência serial bloqueante atinge mais de 25 segundos, demonstrando a eficácia da arquitetura dúplex.
+            <span class="source">Figura 8 do paper · Xie et al., arXiv:2612.38897</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b11-h">Limitações e Escopo</span></h2>
+<p><span class="s" data-s="b11-p0-s0">Apesar dos avanços, o paper reconhece limitações.</span> <span class="s" data-s="b11-p0-s1">A eficiência da APC depende da qualidade e disponibilidade do bitstream do codec.</span> <span class="s" data-s="b11-p0-s2">Em cenários onde o acesso ao bitstream é restrito ou onde codecs não padrão são utilizados, a extração de custos pode ser inviável.</span> <span class="s" data-s="b11-p0-s3">Além disso, a alocação adaptativa, embora eficiente, introduz complexidade computacional na etapa de pré-processamento para determinar a prioridade dos segmentos.</span></p><p><span class="s" data-s="b11-p1-s0">Os experimentos focam em modelos de 4B e 9B.</span> <span class="s" data-s="b11-p1-s1">A escalabilidade para modelos muito maiores (ex: 70B+) não foi extensivamente avaliada neste trabalho, embora a arquitetura seja conceitualmente escalável.</span> <span class="s" data-s="b11-p1-s2">Também, a avaliação de streaming foi feita em hardware específico (A800-80GB), e a latência pode variar em dispositivos edge com recursos limitados.</span> <span class="s" data-s="b11-p1-s3">O paper não aborda a robustez do modelo a corrupções de bitstream ou erros de decodificação.</span></p>        <h2><span class="s" data-s="b12-h">Conclusão</span></h2>
+<p><span class="s" data-s="b12-p0-s0">O LLaVA-OneVision-2.5 representa um passo significativo em direção à inteligência multimodal que percebe continuamente um mundo em mudança.</span> <span class="s" data-s="b12-p0-s1">Ao unificar a tokenização visual nativa de codec com uma arquitetura de inferência dúplex, o modelo suporta streaming a 30 fps e mantém a percepção visual ininterrupta durante a geração de respostas.</span> <span class="s" data-s="b12-p0-s2">Os resultados demonstram que modelos compactos (4B e 9B) podem alcançar desempenho de estado da arte em benchmarks offline e de streaming, com eficiência de tokens drasticamente melhorada.</span></p><p><span class="s" data-s="b12-p1-s0">Os autores liberam o código, dados e pesos do modelo para facilitar a pesquisa futura.</span> <span class="s" data-s="b12-p1-s1">Este trabalho sugere que a percepção contínua e de alta taxa de quadros será fundamental para a próxima geração de agentes multimodais que interagem com ambientes digitais e físicos dinâmicos.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Substitui amostragem uniforme de frames por &#39;canvases&#39; baseadas em custos de bitstream do codec, reduzindo tokens visuais em até 24x sem perda de precisão.</span></li><li><span class="s" data-s="k1">Arquitetura &#39;fork-and-commit&#39; permite que o modelo continue processando vídeo enquanto gera resposta, eliminando o bloqueio tradicional de inferência.</span></li><li><span class="s" data-s="k2">Modelos de 4B e 9B superam baselines como Qwen3.5-9B e MOSS-VL-11B em benchmarks de vídeo offline e streaming, respectivamente.</span></li><li><span class="s" data-s="k3">O método garante cobertura espacial completa e causalidade temporal, resolvendo pontos cegos espaciais de abordagens anteriores.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.38897" rel="noopener">LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.38897" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

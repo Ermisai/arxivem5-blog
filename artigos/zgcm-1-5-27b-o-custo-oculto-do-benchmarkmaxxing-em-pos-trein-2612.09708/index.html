@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZGCM-1.5-27B: O custo oculto do benchmarkmaxxing em pós-treinamento — arXiv em 5</title>
+<meta name="description" content="Um estudo aberto sobre como usar falhas em benchmarks para guiar o pós-treinamento de modelos de 27B, revelando ganhos significativos mas também trade-offs críticos na experiência do usuário.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ZGCM-1.5-27B: O custo oculto do benchmarkmaxxing em pós-treinamento">
+<meta property="og:description" content="Um estudo aberto sobre como usar falhas em benchmarks para guiar o pós-treinamento de modelos de 27B, revelando ganhos significativos mas também trade-offs críticos na experiência do usuário.">
+<meta property="og:image" content="../../assets/papers/2612.09708/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.09708" rel="noopener">arXiv:2612.09708</a>
+    </div>
+    <h1><span class="s" data-s="t">ZGCM-1.5-27B: O custo oculto do benchmarkmaxxing em pós-treinamento</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um estudo aberto sobre como usar falhas em benchmarks para guiar o pós-treinamento de modelos de 27B, revelando ganhos significativos mas também trade-offs críticos na experiência do usuário.</span></p>
+    <p class="byline">
+      <span>Team et al.</span>
+      <span>9 min de leitura</span>
+<span>06/12/2026</span>    </p>
+    <div class="listen" data-article="2612.09708" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=87onMwKpxnE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema do benchmarkmaxxing</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Em inteligência artificial, existe uma prática comum chamada benchmarkmaxxing: ajustar modelos para maximizar pontuações em benchmarks públicos.</span> <span class="s" data-s="b0-p0-s1">A premissa é que, ao superar esses testes, o modelo se torna mais capaz em tarefas gerais.</span> <span class="s" data-s="b0-p0-s2">No entanto, essa abordagem tem um ponto cego: um agente pode pontuar alto em um benchmark e ainda assim ser frustrante para o usuário.</span> <span class="s" data-s="b0-p0-s3">Ele pode realizar mais chamadas de ferramenta do que o necessário, revisar decisões já tomadas ou exaurir a janela de contexto antes de entregar o resultado final.</span></p><p><span class="s" data-s="b0-p1-s0">O paper ZGCM-1.5-27B, da Zhongguancun Academy e do Zhongguancun Institute of Artificial Intelligence, investiga essa tensão.</span> <span class="s" data-s="b0-p1-s1">Os autores propõem um estudo aberto sobre os ganhos e limites do benchmarkmaxxing guiado por falhas.</span> <span class="s" data-s="b0-p1-s2">Em vez de apenas ajustar hiperparâmetros, eles usam as falhas do modelo em benchmarks públicos para diagnosticar lacunas de capacidade e construir novas tarefas de treinamento, filtradas para evitar contaminação dos dados.</span></p><p><span class="s" data-s="b0-p2-s0">O modelo resultante, ZGCM-1.5-27B, é construído a partir do Qwen3.8-27B.</span> <span class="s" data-s="b0-p2-s1">A abordagem não é apenas sobre obter números altos, mas entender quando e por que o pós-treinamento baseado em benchmarks melhora a utilidade prática do agente, e quando ele introduz ineficiências.</span> <span class="s" data-s="b0-p2-s2">O estudo oferece uma visão técnica densa sobre como transformar erros em dados de treinamento estruturados.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.09708/figure1.webp" alt="Fluxo do método Environment-Task RSI: falhas em benchmarks geram novas tarefas executáveis, cujos rollouts bem-sucedidos são usados para SFT iterativo." loading="lazy">
+          <figcaption>
+            Fluxo do método Environment-Task RSI: falhas em benchmarks geram novas tarefas executáveis, cujos rollouts bem-sucedidos são usados para SFT iterativo.
+            <span class="source">Figura 1 do paper · Team et al., arXiv:2612.09708</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">O método Environment-Task RSI</span></h2>
+<p><span class="s" data-s="b2-p0-s0">A inovação central deste trabalho é o pipeline Environment-Task RSI, onde RSI significa Recursive Self-Improvement (Autoaperfeiçoamento Recursivo).</span> <span class="s" data-s="b2-p0-s1">O processo é iterativo e guiado por falhas.</span> <span class="s" data-s="b2-p0-s2">Para cada benchmark alvo, os autores analisam as tarefas de referência e suas exigências de execução.</span> <span class="s" data-s="b2-p0-s3">Eles decompõem essas tarefas em capacidades atômicas e passos dependentes, criando variantes através de mudanças preservadoras de fluxo ou expansão de etapas.</span></p><p><span class="s" data-s="b2-p1-s0">Essas novas tarefas são empacotadas com ambientes executáveis e mecanismos de verificação.</span> <span class="s" data-s="b2-p1-s1">Antes de serem usadas para treinamento, passam por validação de qualidade e verificações rigorosas de contaminação, garantindo que o modelo não esteja apenas memorizando respostas de benchmarks públicos.</span> <span class="s" data-s="b2-p1-s2">As falhas do modelo em uma rodada informam a construção da próxima rodada de dados.</span></p><p><span class="s" data-s="b2-p2-s0">Os rollouts (trajetórias de execução) são gerados usando três métodos: distilação direta de professor, distilação de professor assistida por habilidades e auto-distilação assistida por habilidades.</span> <span class="s" data-s="b2-p2-s1">As habilidades procedurais, otimizadas via SkillOpt-Lite, são usadas durante a geração dos rollouts, mas são excluídas dos inputs de treinamento do aluno e não fornecidas durante a avaliação.</span> <span class="s" data-s="b2-p2-s2">Isso permite que o modelo aprenda a lógica da habilidade sem depender dela explicitamente na inferência.</span></p>        <h2><span class="s" data-s="b3-h">Da falha ao dado de treinamento</span></h2>
+<p><span class="s" data-s="b3-p0-s0">O ciclo de melhoria funciona da seguinte forma: o modelo é avaliado em um benchmark específico.</span> <span class="s" data-s="b3-p0-s1">As falhas são analisadas para identificar passos ausentes ou incorretos.</span> <span class="s" data-s="b3-p0-s2">Com base nisso, novas tarefas são construídas para preencher essas lacunas.</span> <span class="s" data-s="b3-p0-s3">Rollouts bem-sucedidos dessas novas tarefas são coletados e usados para Supervised Fine-Tuning (SFT).</span> <span class="s" data-s="b3-p0-s4">O modelo é retreinado do checkpoint original do Qwen3.8-27B, e o processo se repete até que o desempenho no benchmark sature ou o tempo de desenvolvimento se esgote.</span></p><p><span class="s" data-s="b3-p1-s0">Após o desenvolvimento específico para cada benchmark, os conjuntos de dados acumulados são mesclados.</span> <span class="s" data-s="b3-p1-s1">Conjuntos de dados menores são upsampling (sobreamostrados) para garantir exposição comparável ao treinamento.</span> <span class="s" data-s="b3-p1-s2">O modelo final, ZGCM-1.5-27B, é treinado em conjunto a partir do mesmo checkpoint original.</span> <span class="s" data-s="b3-p1-s3">Essa etapa de joint SFT permite que habilidades de diferentes domínios se complementem, melhorando a robustez geral.</span></p><p><span class="s" data-s="b3-p2-s0">Os autores comparam três abordagens de geração de rollouts: distilação direta, distilação assistida por habilidades e auto-distilação assistida.</span> <span class="s" data-s="b3-p2-s1">Em alguns testes preliminares, o fine-tuning apenas em trajetórias de professores bem-sucedidos reduziu o desempenho do aluno.</span> <span class="s" data-s="b3-p2-s2">Isso destaca a importância de selecionar demonstrações que o aluno possa realmente aprender e replicar, em vez de apenas copiar.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.09708/table4.webp" alt="Desempenho in-distribution: ZGCM-1.5-27B supera modelos muito maiores como Ornith-1.5-122B e Nex-N2.5-397B em benchmarks específicos." loading="lazy">
+          <figcaption>
+            Desempenho in-distribution: ZGCM-1.5-27B supera modelos muito maiores como Ornith-1.5-122B e Nex-N2.5-397B em benchmarks específicos.
+            <span class="source">Tabela 4 do paper · Team et al., arXiv:2612.09708</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b5-h">Resultados de desempenho</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Os resultados in-distribution (dentro da distribuição dos benchmarks alvo) são impressionantes.</span> <span class="s" data-s="b5-p0-s1">O ZGCM-1.5-27B supera modelos significativamente maiores, como Ornith-1.5-122B e Nex-N2.5-397B, e excede as pontuações publicamente relatadas do GLM-5.2 na maioria dos benchmarks.</span> <span class="s" data-s="b5-p0-s2">Especificamente, a pontuação no DeepSWE aumenta de 42.20 para 57.50, o Terminal-Bench 2.1 sobe de 70.79 para 83.15, e o GDPval-AA v2 passa de 1427 para 1602 Elo.</span></p><p><span class="s" data-s="b5-p1-s0">Esses ganhos demonstram a eficácia do método Environment-Task RSI em especializar o modelo para tarefas de engenharia de software, operação de terminal e fluxos de trabalho científicos.</span> <span class="s" data-s="b5-p1-s1">A mescla de dados de diferentes domínios permite que habilidades compartilhadas, como localização de informações, verificação de resultados e recuperação de erros, se transfiram entre tarefas.</span></p><p><span class="s" data-s="b5-p2-s0">No entanto, a especialização tem um custo.</span> <span class="s" data-s="b5-p2-s1">Modelos treinados apenas para benchmarks específicos podem perder generalização.</span> <span class="s" data-s="b5-p2-s2">Os autores comparam especialistas de benchmark, misturas de domínio e o modelo completo, mostrando que os ganhos variam dependendo da tarefa.</span> <span class="s" data-s="b5-p2-s3">A especialização excessiva pode levar a quedas de desempenho em versões atualizadas ou variantes dos benchmarks.</span></p>        <h2><span class="s" data-s="b6-h">Transferência e generalização</span></h2>
+<p><span class="s" data-s="b6-p0-s0">A verdadeira prova de utilidade de um modelo é sua capacidade de generalizar para tarefas não vistas durante o treinamento.</span> <span class="s" data-s="b6-p0-s1">Os autores avaliam o ZGCM-1.5-27B em benchmarks held-out (não vistos), como ALE, OfficeQA-Pro V2, HLE e SWE-bench Pro.</span> <span class="s" data-s="b6-p0-s2">O modelo melhora em ALE, OfficeQA-Pro V2, HLE e SWE-bench Pro, mantendo-se competitivo com o GLM-5.2.</span></p><p><span class="s" data-s="b6-p1-s0">Por outro lado, o modelo cai abaixo do modelo base em TerminalWorld e BankerToolBench.</span> <span class="s" data-s="b6-p1-s1">Essa contradição entre Terminal-Bench (onde melhora) e TerminalWorld (onde piora) sugere que a transferência depende das operações específicas exigidas pela tarefa, mesmo dentro do mesmo domínio.</span> <span class="s" data-s="b6-p1-s2">Isso indica que o pós-treinamento guiado por benchmarks pode criar viéses que prejudicam a performance em tarefas semelhantes, mas com nuances diferentes.</span></p><p><span class="s" data-s="b6-p2-s0">O caso do APEX-Agents ilustra ainda mais esse limite.</span> <span class="s" data-s="b6-p2-s1">O especialista de benchmark melhora na versão 1.0, mas cai abaixo do modelo base na versão 1.1.</span> <span class="s" data-s="b6-p2-s2">Já as versões mistas de domínio mantêm melhorias em ambas as versões.</span> <span class="s" data-s="b6-p2-s3">Isso reforça a lição de que tarefas em domínios diferentes podem reforçar habilidades compartilhadas, enquanto a especialização rígida pode ser frágil frente a mudanças nos avaliadores.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.09708/figure5.webp" alt="Inferência otimizada: redução de 75% no tempo do primeiro token e 3.16x mais velocidade com quantização MXFP4." loading="lazy">
+          <figcaption>
+            Inferência otimizada: redução de 75% no tempo do primeiro token e 3.16x mais velocidade com quantização MXFP4.
+            <span class="source">Figura 5 do paper · Team et al., arXiv:2612.09708</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Otimização de infraestrutura e inferência</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Além do desempenho, o paper aborda a eficiência computacional.</span> <span class="s" data-s="b8-p0-s1">Os autores utilizam otimização de infraestrutura AI4AI e pós-treinamento consciente de quantização para melhorar a velocidade.</span> <span class="s" data-s="b8-p0-s2">O modelo treinado com quantização MXFP4 oferece 3.23x mais velocidade no treinamento e 3.16x mais velocidade na inferência em comparação com a versão base.</span></p><p><span class="s" data-s="b8-p1-s0">Os gráficos de inferência mostram uma redução de 75% no tempo P95 para o primeiro token em uma GPU de 80 GB.</span> <span class="s" data-s="b8-p1-s1">A taxa de throughput de saída também é significativa, mantendo-se estável mesmo com solicitações concorrentes.</span> <span class="s" data-s="b8-p1-s2">Essas otimizações tornam o modelo mais viável para implantação em escala, equilibrando a complexidade do pós-treinamento com a necessidade de latência baixa.</span></p><p><span class="s" data-s="b8-p2-s0">Esses resultados de inferência são cruciais para demonstrar que o aumento de capacidade não precisa vir necessariamente com um custo proibitivo de recursos.</span> <span class="s" data-s="b8-p2-s1">A quantização consciente do pós-treinamento permite que o modelo mantenha a precisão aprendida durante o processo de compressão, um avanço técnico relevante para a indústria.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b9-t">O trade-off silencioso: pontuação vs. experiência</span></h3>
+          <p><span class="s" data-s="b9-c-s0">Pontuações mais altas em benchmarks podem vir à custa da experiência do usuário.</span> <span class="s" data-s="b9-c-s1">No FrontierFinance, pontuações de rubrica mais altas vêm com mais do que o dobro de chamadas de ferramenta em média.</span> <span class="s" data-s="b9-c-s2">Em algumas tarefas held-out, o raciocínio longo e as chamadas repetidas consomem o orçamento de contexto antes que o agente entregue o resultado.</span> <span class="s" data-s="b9-c-s3">Otimizar para benchmarks não garante um agente mais eficiente.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b10-h">Limitações e trade-offs de eficiência</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O paper é honesto sobre os limites do benchmarkmaxxing.</span> <span class="s" data-s="b10-p0-s1">Um dos principais achados é que a melhoria nas pontuações pode vir à custa da eficiência do agente.</span> <span class="s" data-s="b10-p0-s2">Em tarefas como FrontierFinance, os agentes treinados com o método Environment-Task RSI realizam mais de duas vezes mais chamadas de ferramenta em média para obter pontuações mais altas.</span> <span class="s" data-s="b10-p0-s3">Isso indica que o modelo está aprendendo a ser mais verbose ou redundante para garantir a correção, em vez de ser direto.</span></p><p><span class="s" data-s="b10-p1-s0">Além disso, o raciocínio prolongado e as chamadas de ferramenta repetidas podem exaurir a janela de contexto do modelo antes que ele entregue o trabalho final.</span> <span class="s" data-s="b10-p1-s1">Isso é particularmente problemático em tarefas complexas onde o contexto é limitado.</span> <span class="s" data-s="b10-p1-s2">O estudo sugere que a avaliação do pós-treinamento guiado por benchmarks deve medir não apenas o sucesso da tarefa, mas também o custo computacional e a eficiência do processo.</span></p><p><span class="s" data-s="b10-p2-s0">Esses trade-offs são fundamentais para entender a utilidade prática dos modelos.</span> <span class="s" data-s="b10-p2-s1">Um modelo que pontua 100% em um benchmark, mas leva 10 minutos e 50 chamadas de API para entregar uma resposta simples, pode ser menos útil do que um modelo que pontua 80% em 10 segundos.</span> <span class="s" data-s="b10-p2-s2">Os autores destacam que a experiência do usuário deve ser uma métrica tão importante quanto a precisão.</span></p>        <h2><span class="s" data-s="b11-h">Lições sobre ganhos e limites</span></h2>
+<p><span class="s" data-s="b11-p0-s0">O paper extrai sete achados que se resumem em três lições principais.</span> <span class="s" data-s="b11-p0-s1">Primeiro, habilidades no tempo de rollout (geração de trajetórias) melhoram tanto a distilação de professor quanto a auto-distilação, sem serem necessárias na inferência.</span> <span class="s" data-s="b11-p0-s2">Isso significa que o modelo aprende padrões complexos mesmo sem instruções explícitas durante o uso.</span></p><p><span class="s" data-s="b11-p1-s0">Segundo, o treinamento em tarefas complementares pode melhorar o desempenho em benchmarks específicos e transferir para tarefas que exigem capacidades similares.</span> <span class="s" data-s="b11-p1-s1">A mescla de dados de diferentes domínios é mais robusta do que a especialização isolada.</span></p><p><span class="s" data-s="b11-p2-s0">Terceiro, pontuações mais altas podem vir à custa da experiência do usuário, com raciocínio mais longo, chamadas de ferramenta redundantes e falhas em entregar antes do fim da janela de contexto.</span> <span class="s" data-s="b11-p2-s1">Essa é a lição mais crítica: benchmarkmaxxing tem limites claros que não são capturados pelas métricas de precisão.</span></p>        <h2><span class="s" data-s="b12-h">Limitações do pipeline atual</span></h2>
+<p><span class="s" data-s="b12-p0-s0">O ZGCM-1.5 depende principalmente do SFT guiado por benchmarks.</span> <span class="s" data-s="b12-p0-s1">Isso significa que o escopo do que o modelo aprende é determinado pelo que os benchmarks perguntam e pelo que seus ambientes podem verificar.</span> <span class="s" data-s="b12-p0-s2">Em uso real, os usuários trazem combinações novas de tarefas, ferramentas e restrições.</span> <span class="s" data-s="b12-p0-s3">Eles também clarificam requisitos, corrigem decisões intermediárias e pedem revisões.</span></p><p><span class="s" data-s="b12-p1-s0">O pipeline atual de treinamento não tem um mecanismo contínuo para aprender com essas interações.</span> <span class="s" data-s="b12-p1-s1">Ele é estático, baseado em dados coletados durante o desenvolvimento.</span> <span class="s" data-s="b12-p1-s2">Isso limita a capacidade do modelo de se adaptar a novos padrões de uso ou a erros que não foram antecipados durante a construção das tarefas de treinamento.</span></p><p><span class="s" data-s="b12-p2-s0">Os autores reconhecem que a avaliação baseada em benchmarks não captura a dinâmica de interação humana.</span> <span class="s" data-s="b12-p2-s1">O modelo pode ser excelente em seguir instruções estruturadas, mas falhar em lidar com ambiguidades ou erros de usuário comuns em cenários reais.</span> <span class="s" data-s="b12-p2-s2">Essa lacuna entre o ambiente controlado do benchmark e o caos do uso real é um desafio fundamental.</span></p>        <h2><span class="s" data-s="b13-h">Direções futuras e conclusão</span></h2>
+<p><span class="s" data-s="b13-p0-s0">Os autores propõem que o próximo passo para o ZGCM é escalar o pós-treinamento para o uso real.</span> <span class="s" data-s="b13-p0-s1">Falhas recorrentes em interações de usuários podem guiar a construção de novas tarefas e ambientes.</span> <span class="s" data-s="b13-p0-s2">Correções de usuários e resultados verificáveis de tarefas podem informar recompensas para reinforcement learning (RL).</span> <span class="s" data-s="b13-p0-s3">Cada rodada de implantação pode revelar novos modos de falha e fornecer feedback para a próxima rodada de treinamento.</span></p><p><span class="s" data-s="b13-p1-s0">Um desafio central é projetar recompensas que reflitam se o agente entregou o que o usuário realmente precisava.</span> <span class="s" data-s="b13-p1-s1">Verificações de tarefa podem confirmar alguns resultados, mas correções de usuários podem revelar requisitos que uma verificação automática perdeu.</span> <span class="s" data-s="b13-p1-s2">Tarefas held-out do mundo real podem testar se cada rodada de treinamento melhora a conclusão de tarefas e reduz chamadas de ferramenta desnecessárias, uso de contexto e retrabalho.</span></p><p><span class="s" data-s="b13-p2-s0">Em resumo, o ZGCM-1.5-27B oferece uma visão valiosa e honesta sobre os limites do benchmarkmaxxing.</span> <span class="s" data-s="b13-p2-s1">Ele demonstra que é possível obter ganhos significativos de desempenho em tarefas específicas através de um pipeline iterativo de construção de tarefas baseada em falhas.</span> <span class="s" data-s="b13-p2-s2">No entanto, também expõe os trade-offs em eficiência e experiência do usuário, lembrando-nos que pontuações altas não são sinônimo de utilidade real.</span> <span class="s" data-s="b13-p2-s3">O estudo é um chamado para avaliar modelos não apenas pelo que eles acertam, mas por como eles o fazem.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">O método Environment-Task RSI converte falhas em benchmarks em novas tarefas executáveis, criando um ciclo iterativo de melhoria.</span></li><li><span class="s" data-s="k1">O modelo ZGCM-1.5-27B supera modelos muito maiores em benchmarks específicos, mas perde generalização em tarefas fora da distribuição.</span></li><li><span class="s" data-s="k2">Há um trade-off direto: pontuações mais altas podem exigir mais chamadas de ferramenta e raciocínio, exaurindo a janela de contexto.</span></li><li><span class="s" data-s="k3">O estudo destaca que otimizar para benchmarks não garante um agente mais útil ou eficiente em cenários reais.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.09708" rel="noopener">ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.09708" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

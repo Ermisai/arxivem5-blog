@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>360°-JEPA: Predição de Latentes para Geometria Panorâmica sem Arquitetura Especializada — arXiv em 5</title>
+<meta name="description" content="O paper propõe adaptar encoders visuais padrão a panoramas 360° usando predição de latentes alinhada por raios físicos, eliminando a necessidade de operadores esféricos ou pseudo-rótulos.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="360°-JEPA: Predição de Latentes para Geometria Panorâmica sem Arquitetura Especializada">
+<meta property="og:description" content="O paper propõe adaptar encoders visuais padrão a panoramas 360° usando predição de latentes alinhada por raios físicos, eliminando a necessidade de operadores esféricos ou pseudo-rótulos.">
+<meta property="og:image" content="../../assets/papers/2612.22573/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Imagem</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.22573" rel="noopener">arXiv:2612.22573</a>
+    </div>
+    <h1><span class="s" data-s="t">360°-JEPA: Predição de Latentes para Geometria Panorâmica sem Arquitetura Especializada</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper propõe adaptar encoders visuais padrão a panoramas 360° usando predição de latentes alinhada por raios físicos, eliminando a necessidade de operadores esféricos ou pseudo-rótulos.</span></p>
+    <p class="byline">
+      <span>Zhang et al.</span>
+      <span>8 min de leitura</span>
+<span>14/12/2026</span>    </p>
+    <div class="listen" data-article="2612.22573" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=pqNUeXS6sLA" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Problema da Geometria Esférica em Encoders Planares</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Modelos de fundação visual, como os Vision Transformers (ViTs) pré-treinados em grandes conjuntos de dados da web, aprendem representações poderosas para imagens de perspectiva.</span> <span class="s" data-s="b0-p0-s1">No entanto, estender essa capacidade para a percepção omnidirecional (360°) enfrenta um obstáculo fundamental: o conflito entre a parametrização plana da imagem e a geometria esférica real do mundo.</span></p><p><span class="s" data-s="b0-p1-s0">Um panorama 360° registra todas as direções de visualização a partir de um único centro óptico.</span> <span class="s" data-s="b0-p1-s1">No domínio esférico contínuo, uma rotação de câmera 3D (elemento do grupo SO(3)) não revela superfícies invisíveis nem remove raios existentes; cada direção de visualização mantém sua identidade física e ângulo sólido.</span> <span class="s" data-s="b0-p1-s2">O problema surge quando essa esfera é desembrulhada em uma grade 2D equiretangular (ERP).</span></p><p><span class="s" data-s="b0-p2-s0">Nessa projeção, uma rotação de câmera traduz o conteúdo através da costura longitudinal sob yaw e estica as estruturas equatoriais em regiões polares distorcidas sob inclinação.</span> <span class="s" data-s="b0-p2-s1">Consequentemente, encoders planares degradam substancialmente quando a orientação da câmera se afasta do horizonte ereto (upright).</span> <span class="s" data-s="b0-p2-s2">Métodos existentes tentam corrigir isso com convoluções esféricas ou atenção gauge-equitativa em malhas icosaédricas, mas isso exige substituir o grid do ViT, perdendo a inicialização de modelos web-scale.</span> <span class="s" data-s="b0-p2-s3">Alternativas usam ViTs planos com pseudo-rótulos de especialistas, o que é custoso e herda o viés de orientação desses professores.</span></p><p><span class="s" data-s="b0-p3-s0">Os autores questionam: é possível que um encoder visual comum domine a geometria panorâmica apenas através da predição de latentes?</span> <span class="s" data-s="b0-p3-s1">A resposta é sim, explorando a correspondência exata de raios físicos que a esfera oferece.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.22573/figure1.webp" alt="Visão geral das aplicações do 360°-JEPA: detecção, segmentação, profundidade e restauração de imagens em panoramas 360°, mostrando a versatilidade das representações aprendidas." loading="lazy">
+          <figcaption>
+            Visão geral das aplicações do 360°-JEPA: detecção, segmentação, profundidade e restauração de imagens em panoramas 360°, mostrando a versatilidade das representações aprendidas.
+            <span class="source">Figura 1 do paper · Zhang et al., arXiv:2612.22573</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">A Ideia Central: Predição de Latentes Alinhada por Raios</span></h2>
+<p><span class="s" data-s="b2-p0-s0">O core do método, chamado 360°-JEPA (Joint-Embedding Predictive Architecture), baseia-se na observação de que, na esfera, a distorção de projeção sob mudança de orientação pode servir diretamente como um sinal de supervisão densa.</span> <span class="s" data-s="b2-p0-s1">Ao invés de tentar prever pixels ou usar rótulos externos, o modelo aprende a prever representações latentes de raios que correspondem fisicamente aos mesmos pontos no espaço 3D, apesar da deformação na grade 2D.</span></p><p><span class="s" data-s="b2-p1-s0">A abordagem adapta encoders visuais pré-treinados e não modificados para panoramas sem rótulos.</span> <span class="s" data-s="b2-p1-s1">O objetivo é surpreendentemente simples: prever as representações do professor (teacher) ao longo de raios alinhados.</span> <span class="s" data-s="b2-p1-s2">Isso é instantiado de duas formas: como embeddings contínuos ou como distribuições de protótipos aprendidos.</span> <span class="s" data-s="b2-p1-s3">Não há necessidade de operadores esféricos especializados, pseudo-rótulos de tarefas específicas ou reconstrução de pixels.</span></p><p><span class="s" data-s="b2-p2-s0">Essa estratégia permite que o modelo aprenda a ser invariante ou equivariante às rotações de câmera, pois o sinal de erro não vem de uma correspondência visual direta na grade 2D (que estaria distorcida), mas de uma correspondência semântica e geométrica no espaço de latentes, que é robusta à projeção.</span></p><p><span class="s" data-s="b2-p3-s0">A eficácia dessa abordagem reside na natureza única da captura de esfera completa.</span> <span class="s" data-s="b2-p3-s1">Diferente de vídeos de perspectiva ou imagens multi-visão, onde relacionar vistas depende da profundidade da cena, translação da câmera e desocluções, qualquer rotação esférica define uma bijeção conhecida e de forma fechada sobre os raios físicos.</span> <span class="s" data-s="b2-p3-s2">Isso elimina a ambiguidade inerente à predição em cenas 3D complexas.</span></p>        <h2><span class="s" data-s="b3-h">Detalhes da Arquitetura: Student, Teacher e Preditor</span></h2>
+<p><span class="s" data-s="b3-p0-s0">O pipeline do 360°-JEPA opera com três componentes principais: um Student ViT, um Teacher ViT e um Preditor ViT leve.</span> <span class="s" data-s="b3-p0-s1">O Student codifica um panorama ERP mascarado e rotacionado, geralmente na resolução de 256x512.</span> <span class="s" data-s="b3-p0-s2">O Teacher, que usa uma média móvel exponencial (EMA) para estabilidade, codifica o panorama completo na resolução mais alta de 384x768.</span></p><p><span class="s" data-s="b3-p1-s0">O preditor, um Transformer leve com 12 camadas, largura 384 e 12 heads, é treinado para estimar a representação densa do panorama completo produzida pelo Teacher ao longo dos raios físicos correspondentes.</span> <span class="s" data-s="b3-p1-s1">Dentro da arquitetura preditiva, os autores instanciam dois tipos de alvos latentes:</span></p><p><span class="s" data-s="b3-p2-s0">1.</span> <span class="s" data-s="b3-p2-s1">Predição Contínua (360°-JEPA-C): O modelo regride vetores de características normalizados do professor.</span> <span class="s" data-s="b3-p2-s2">Isso tenta capturar a estrutura vetorial exata do embedding.</span></p><p><span class="s" data-s="b3-p3-s0">2.</span> <span class="s" data-s="b3-p3-s1">Predição Probabilística (360°-JEPA-P): O modelo corresponde distribuições categóricas sobre protótipos aprendidos, livres de anotações, similar à auto-distilação.</span> <span class="s" data-s="b3-p3-s2">Isso pode ser mais robusto a variações sutis na representação.</span></p><p><span class="s" data-s="b3-p4-s0">O treinamento é feito com um batch global de 32 imagens, usando AdamW.</span> <span class="s" data-s="b3-p4-s1">O momentum do professor é mantido constante em 0.996.</span> <span class="s" data-s="b3-p4-s2">Uma passagem única sobre o conjunto de 85k panoramas de adaptação leva apenas 2.656 atualizações, executando em cerca de 1,5 horas de GPU.</span> <span class="s" data-s="b3-p4-s3">Isso é extremamente eficiente comparado a métodos que exigem pré-processamento massivo ou treinamento de especialistas externos.</span></p><p><span class="s" data-s="b3-p5-s0">Durante a inferência, apenas o Student ViT é utilizado, na resolução original e com o mesmo custo computacional do modelo pré-treinado.</span> <span class="s" data-s="b3-p5-s1">O Teacher e o Preditor são descartados, tornando a adaptação prática para implantação em produção.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.22573/figure3.webp" alt="Diagrama do método: o modelo prevê características de raios alinhados para aprender geometria 360° sem arquitetura especializada, mostrando a interação entre Student, Teacher e Preditor." loading="lazy">
+          <figcaption>
+            Diagrama do método: o modelo prevê características de raios alinhados para aprender geometria 360° sem arquitetura especializada, mostrando a interação entre Student, Teacher e Preditor.
+            <span class="source">Figura 3 do paper · Zhang et al., arXiv:2612.22573</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b5-h">Por que a Predição de Raios Visíveis Funciona?</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Um ponto crucial do paper é desvendar por que prever raios que já são visíveis em frames rotacionados funciona tão bem.</span> <span class="s" data-s="b5-p0-s1">Em imagens de perspectiva, a predição deve inferir regiões não observadas sob incerteza.</span> <span class="s" data-s="b5-p0-s2">Na esfera, a rotação da câmera altera a parametrização raster 2D, mas preserva a identidade exata do raio físico em toda a esfera.</span></p><p><span class="s" data-s="b5-p1-s0">Isso transforma a predição cruzada de frames em um sinal de supervisão direto contra o &#39;drift&#39; de features induzido pela projeção.</span> <span class="s" data-s="b5-p1-s1">Quando o modelo tenta prever o embedding do raio físico X no frame rotacionado, ele é forçado a aprender uma representação que é invariante à distorção da grade ERP.</span> <span class="s" data-s="b5-p1-s2">O alinhamento de raios físicos atua como um regularizador geométrico implícito e poderoso.</span></p><p><span class="s" data-s="b5-p2-s0">Os autores mostram que mesmo sem mascaramento (0% masking), quando todos os patches são visíveis para o student, trocar alvos de mesmo frame para frames cruzados (cross-frame) eleva significativamente a precisão de segmentação rotacionada.</span> <span class="s" data-s="b5-p2-s1">O mascaramento (50% block masking) adiciona inferência contextual global, mas o ganho principal vem do transporte de coordenadas e alinhamento de raios.</span></p><p><span class="s" data-s="b5-p3-s0">Essa separação entre a forma do alvo e o transporte de coordenadas revela que a predição de raios visíveis através de frames rotacionados é o motor principal do ganho de desempenho, suprimindo diretamente a deriva de features causada pela distorção esférica.</span></p>        <h2><span class="s" data-s="b6-h">Avaliação e Resultados Empíricos</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Os autores avaliam o método em quatro estágios, incluindo a introdução do 360RepBench, um benchmark unificado com 14 tracks.</span> <span class="s" data-s="b6-p0-s1">Isso inclui tarefas de percepção de cena (segmentação semântica, profundidade, normais), restauração de imagem (remoção de chuva, névoa, ruído), compreensão de instâncias (detecção de objetos, segmentação de instância, pose humana) e compreensão esférica (retenção polar, correspondência de raios SO(3)).</span></p><p><span class="s" data-s="b6-p1-s0">No benchmark Stanford2D3D, o 360°-JEPA supera métodos auto-supervisionados e baseados em malhas esféricas (como EquiSSL) sem usar rótulos externos.</span> <span class="s" data-s="b6-p1-s1">O método dobra a retenção semântica nos polos e aumenta a precisão de profundidade em mais de 10 pontos no DINOv3-L.</span> <span class="s" data-s="b6-p1-s2">A abordagem é generalizável: melhora a segmentação rotacionada em 15 de 16 backbones pré-treinados diversos, incluindo aqueles já distilados para tarefas panorâmicas.</span></p><p><span class="s" data-s="b6-p2-s0">O scaling é monótono: ao escalar através de seis capacidades do DINOv3 (de 21M a 6,7B parâmetros), o modelo atinge 54.98 mIoU ereto e 54.49 mIoU rotacionado, praticamente fechando a lacuna de orientação.</span> <span class="s" data-s="b6-p2-s1">Isso demonstra que a técnica não é apenas um truque para modelos pequenos, mas uma melhoria fundamental para a geometria esférica em modelos grandes.</span></p><p><span class="s" data-s="b6-p3-s0">Em tarefas de restauração, o 360°-JEPA mostra capacidade de preservar detalhes finos radiométricos.</span> <span class="s" data-s="b6-p3-s1">Em benchmarks de pose humana e detecção de objetos, a representação congelada do modelo permite que readouts padrão (como Mask R-CNN) funcionem bem mesmo em cenários de rotação extrema, onde outros métodos falham.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.22573/figure5.webp" alt="Gráficos mostrando que o método elimina a perda de informação nos polos e melhora a precisão em rotações extremas, demonstrando a resiliência à distorção da projeção." loading="lazy">
+          <figcaption>
+            Gráficos mostrando que o método elimina a perda de informação nos polos e melhora a precisão em rotações extremas, demonstrando a resiliência à distorção da projeção.
+            <span class="source">Figura 5 do paper · Zhang et al., arXiv:2612.22573</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Limitações e Escopo</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Embora o método seja robusto, ele não é uma bala de prata para todos os problemas esféricos.</span> <span class="s" data-s="b8-p0-s1">A abordagem depende criticamente da disponibilidade de dados de panorama não rotulados para a adaptação.</span> <span class="s" data-s="b8-p0-s2">Embora o custo de treinamento seja baixo (1,5h GPU), ainda é necessário um conjunto de dados diversificado (85k panoramas) para garantir a generalização.</span></p><p><span class="s" data-s="b8-p1-s0">O paper foca na adaptação de encoders visuais pré-treinados.</span> <span class="s" data-s="b8-p1-s1">Não aborda a pré-treinamento do zero (pre-training from scratch) em dados esféricos, embora a técnica possa ser estendida.</span> <span class="s" data-s="b8-p1-s2">Além disso, a qualidade da predição depende da precisão da correspondência de raios; em cenas com texturas muito repetitivas ou sem características distintivas, a ambiguidade na correspondência pode persistir, embora os resultados mostrem que a estrutura latente aprendida é suficientemente rica para mitigar isso.</span></p><p><span class="s" data-s="b8-p2-s0">Outra limitação implícita é a resolução do Student vs. Teacher.</span> <span class="s" data-s="b8-p2-s1">O uso de resoluções diferentes (256x512 para student, 384x768 para teacher) é parte do design para capturar contexto global, mas introduz uma complexidade adicional na correspondência de patches que não existe em métodos de mesmo tamanho de patch.</span> <span class="s" data-s="b8-p2-s2">No entanto, os autores mostram que isso não impede o desempenho.</span></p><p><span class="s" data-s="b8-p3-s0">Finalmente, o método é avaliado principalmente em ambientes urbanos e interiores (Stanford2D3D, Matterport3D).</span> <span class="s" data-s="b8-p3-s1">A generalização para cenários naturais complexos, com vegetação densa e variações de iluminação extremas, requer mais investigação, embora o benchmark 360RepBench inclua alguns dados externos para transferência.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.22573/figure6.webp" alt="Comparação visual mostrando a precisão da segmentação semântica do 360°-JEPA em cenários com distorções severas, destacando a consistência semântica sob inclinações extremas." loading="lazy">
+          <figcaption>
+            Comparação visual mostrando a precisão da segmentação semântica do 360°-JEPA em cenários com distorções severas, destacando a consistência semântica sob inclinações extremas.
+            <span class="source">Figura 6 do paper · Zhang et al., arXiv:2612.22573</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b10-h">Conclusão: Predição de Latentes é Tudo o que Você Precisa</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O 360°-JEPA demonstra que, para adaptar encoders visuais padrão a panoramas 360°, a predição de latentes alinhada por raios físicos é suficiente.</span> <span class="s" data-s="b10-p0-s1">Não são necessários operadores esféricos especializados, pseudo-rótulos de tarefas externas ou reconstrução de pixels.</span> <span class="s" data-s="b10-p0-s2">A simplicidade do objetivo, combinada com a geometria limpa da esfera, permite que modelos pré-treinados aprendam a ser resilientes a rotações com custo mínimo.</span></p><p><span class="s" data-s="b10-p1-s0">Os resultados mostram que a estrutura semântica e geométrica já codificada em ViTs modernos pode ser alinhada com a geometria esférica através de uma única passagem de predição.</span> <span class="s" data-s="b10-p1-s1">Isso não apenas melhora o desempenho em tarefas de percepção, mas também abre caminho para a criação de modelos de fundação verdadeiramente omnidirecionais, escaláveis e eficientes.</span></p><p><span class="s" data-s="b10-p2-s0">A introdução do 360RepBench e do dataset PanoEnhance-10K fornece à comunidade uma base sólida para avaliar futuras pesquisas em representação panorâmica, destacando a importância de métricas que vão além da precisão em orientação ereta, incluindo a preservação de informação nos polos e a robustez a rotações arbitrárias.</span></p><p><span class="s" data-s="b10-p3-s0">Em resumo, o paper estabelece um novo padrão para aprendizado auto-supervisionado em geometria esférica, provando que a inteligência geométrica pode emergir de princípios simples de predição de latentes, sem a necessidade de complexidade arquitetural desnecessária.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">A predição de latentes entre frames rotacionados compensa a distorção da projeção equiretangular (ERP) sem alterar o encoder base.</span></li><li><span class="s" data-s="k1">O método requer apenas 1,5 horas de GPU e funciona com ViTs pré-treinados, sem pseudo-rótulos ou arquiteturas esféricas.</span></li><li><span class="s" data-s="k2">A abordagem melhora a retenção semântica nos polos e a precisão de profundidade, escalando de 21M a 6,7B parâmetros.</span></li><li><span class="s" data-s="k3">O alinhamento de raios físicos é mais eficaz que a reconstrução de pixels ou perdas relacionais para aprendizado auto-supervisionado.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.22573" rel="noopener">360°-JEPA: Latent Prediction Is All You Need</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.22573" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

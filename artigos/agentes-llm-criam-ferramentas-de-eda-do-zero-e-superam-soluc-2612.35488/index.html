@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes LLM Criam Ferramentas de EDA do Zero e Superam Soluções Comerciais — arXiv em 5</title>
+<meta name="description" content="Um estudo mostra que agentes de LLM podem desenvolver ferramentas completas de design físico de chips em C++, superando OpenROAD e fluxos comerciais em PPA, sem usar motores existentes.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agentes LLM Criam Ferramentas de EDA do Zero e Superam Soluções Comerciais">
+<meta property="og:description" content="Um estudo mostra que agentes de LLM podem desenvolver ferramentas completas de design físico de chips em C++, superando OpenROAD e fluxos comerciais em PPA, sem usar motores existentes.">
+<meta property="og:image" content="../../assets/papers/2612.35488/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Agentes</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.35488" rel="noopener">arXiv:2612.35488</a>
+    </div>
+    <h1><span class="s" data-s="t">Agentes LLM Criam Ferramentas de EDA do Zero e Superam Soluções Comerciais</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um estudo mostra que agentes de LLM podem desenvolver ferramentas completas de design físico de chips em C++, superando OpenROAD e fluxos comerciais em PPA, sem usar motores existentes.</span></p>
+    <p class="byline">
+      <span>Chen et al.</span>
+      <span>6 min de leitura</span>
+<span>21/12/2026</span>    </p>
+    <div class="listen" data-article="2612.35488" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=PFuu2JRPVPI" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Desafio do Design Físico de Chips</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A indústria de semicondutores depende criticamente de ferramentas de Automação de Design Eletrônico (EDA).</span> <span class="s" data-s="b0-p0-s1">O estágio de design físico é decisivo: ele transforma uma rede de portas lógicas em um layout manufaturável, determinando o consumo de energia (Power), a velocidade (Performance) e a área (Area) do chip, conhecidos coletivamente como PPA.</span> <span class="s" data-s="b0-p0-s2">Este processo envolve uma sequência longa e acoplada de etapas, como floorplanning, placement, síntese de árvore de clock e routing, sob restrições rigorosas de timing e regras de design (DRC).</span></p><p><span class="s" data-s="b0-p1-s0">Ferramentas comerciais dominam este campo, construídas ao longo de décadas de expertise.</span> <span class="s" data-s="b0-p1-s1">Ferramentas de código aberto, como o OpenROAD, ainda apresentam lacunas significativas em PPA e conformidade com regras.</span> <span class="s" data-s="b0-p1-s2">Tentativas anteriores de usar IA para EDA focaram em otimizar parâmetros de fluxos existentes ou modificar partes específicas do código-fonte de ferramentas abertas.</span> <span class="s" data-s="b0-p1-s3">Nenhuma abordagem anterior demonstrou vantagem clara sobre ferramentas comerciais no design físico completo do início ao fim.</span></p><p><span class="s" data-s="b0-p2-s0">A pergunta central deste paper é: um agente de Modelo de Linguagem de Grande Escala (LLM) pode projetar e implementar algoritmos de placement e routing do zero, sem motores EDA pré-existentes, e superar ferramentas comerciais maduras?</span> <span class="s" data-s="b0-p2-s1">Os autores, da Universidade de Nanjing e do Huawei Noah’s Ark Lab, afirmam que sim.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.35488/table1.webp" alt="Posicionamento no estado da arte: este trabalho é o único que desenvolve uma ferramenta completa de design físico do zero, avaliada contra ferramentas comerciais, sem depender de motores externos ou scripts de fluxo." loading="lazy">
+          <figcaption>
+            Posicionamento no estado da arte: este trabalho é o único que desenvolve uma ferramenta completa de design físico do zero, avaliada contra ferramentas comerciais, sem depender de motores externos ou scripts de fluxo.
+            <span class="source">Tabela 1 do paper · Chen et al., arXiv:2612.35488</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">A Abordagem: Construção Autônoma de Ferramentas</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Diferente de trabalhos anteriores que usam agentes apenas para ajustar parâmetros ou gerar scripts, esta abordagem exige que o agente escreva o código-fonte da ferramenta EDA em C++.</span> <span class="s" data-s="b2-p0-s1">O agente opera dentro de um container Linux isolado de rede, com acesso apenas a ferramentas de programação padrão e aos arquivos de design do chip.</span> <span class="s" data-s="b2-p0-s2">Não há motores de placement ou routing pré-instalados.</span></p><p><span class="s" data-s="b2-p1-s0">O processo é iterativo e guiado por um orçamento de tempo.</span> <span class="s" data-s="b2-p1-s1">Para cada design, o agente passa por três etapas cíclicas: 1) Construção da ferramenta, onde o agente projeta e implementa um fluxo end-to-end em C++ cobrindo todas as etapas do design físico; 2) Geração do layout, onde a ferramenta é compilada e executada para produzir um layout candidato; 3) Revisão da ferramenta, onde o agente analisa relatórios de diagnóstico de violações (timing, DRC, DRV) e revisa o código para corrigir os problemas.</span></p><p><span class="s" data-s="b2-p2-s0">A avaliação é feita por um avaliador independente que usa ferramentas comerciais para verificar a legalidade física (zero violações DRC/DRV) e a equivalência funcional (CEC).</span> <span class="s" data-s="b2-p2-s1">O objetivo é otimizar as métricas PPA sob essas restrições rígidas.</span> <span class="s" data-s="b2-p2-s2">O agente não tem acesso direto às ferramentas comerciais, apenas aos relatórios de erro gerados por elas.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.35488/figure3.webp" alt="Evolução da ferramenta construída pelo agente em 24 horas. O gráfico mostra a melhoria contínua no timing de setup (WNS) através de 70 submissões, passando por fases de correção de DRC, adição de análise de timing e superação da linha de base comercial." loading="lazy">
+          <figcaption>
+            Evolução da ferramenta construída pelo agente em 24 horas. O gráfico mostra a melhoria contínua no timing de setup (WNS) através de 70 submissões, passando por fases de correção de DRC, adição de análise de timing e superação da linha de base comercial.
+            <span class="source">Figura 3 do paper · Chen et al., arXiv:2612.35488</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b4-h">Resultados em Design 2D: Superação de Baselines</span></h2>
+<p><span class="s" data-s="b4-p0-s0">Os autores avaliaram a abordagem em sete processadores RISC-V, testados em dois nós de processo: 45 nm (Nangate45) e 7 nm (ASAP7), totalizando 14 pares design-tecnologia.</span> <span class="s" data-s="b4-p0-s1">O agente GPT-6.3-Astra desenvolveu uma ferramenta separada do zero para cada par.</span> <span class="s" data-s="b4-p0-s2">Em todos os 14 casos, as ferramentas desenvolvidas pelo agente superaram tanto o OpenROAD quanto um fluxo comercial líder em todas as cinco métricas PPA (setup WNS, hold WNS, power, area e routed wirelength), com zero violações DRC e DRV.</span></p><p><span class="s" data-s="b4-p1-s0">Um ponto crucial é a otimização cruzada entre estágios.</span> <span class="s" data-s="b4-p1-s1">Como a ferramenta é construída em um único codebase, o agente pode otimizar placement e routing simultaneamente, em vez de tratá-los como etapas isoladas.</span> <span class="s" data-s="b4-p1-s2">Isso permite que decisões de placement influenciem diretamente a estratégia de routing e vice-versa, algo difícil de alcançar com fluxos modulares tradicionais.</span> <span class="s" data-s="b4-p1-s3">A ferramenta do agente atendeu ao timing de setup em 12 dos 14 casos, contra 10 do fluxo comercial.</span></p><p><span class="s" data-s="b4-p2-s0">A tabela de resultados mostra que, para designs como &#39;bp_fe&#39; e &#39;swerv_wrapper&#39;, a ferramenta do agente reduziu significativamente o consumo de energia e o comprimento total dos fios roteados, mantendo a conformidade com todas as regras físicas.</span> <span class="s" data-s="b4-p2-s1">Isso demonstra que a geração de código do zero permite algoritmos mais adaptados às características específicas de cada chip, em vez de usar heurísticas genéricas.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.35488/table3.webp" alt="Comparação direta de PPA: a ferramenta desenvolvida pelo agente supera OpenROAD e a ferramenta comercial em todas as métricas (Setup, Hold, Power, Area, rWL) e não apresenta violações DRC/Cap/Tran." loading="lazy">
+          <figcaption>
+            Comparação direta de PPA: a ferramenta desenvolvida pelo agente supera OpenROAD e a ferramenta comercial em todas as métricas (Setup, Hold, Power, Area, rWL) e não apresenta violações DRC/Cap/Tran.
+            <span class="source">Tabela 3 do paper · Chen et al., arXiv:2612.35488</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b6-h">Melhoria Recursiva e Transferência de Conhecimento</span></h2>
+<p><span class="s" data-s="b6-p0-s0">O paper também explora se o agente pode melhorar continuamente e transferir conhecimento.</span> <span class="s" data-s="b6-p0-s1">Ao longo de cinco designs públicos, o agente refina um &#39;scaffold&#39; compartilhado, que consiste no codebase da ferramenta e um playbook de habilidades de engenharia.</span> <span class="s" data-s="b6-p0-s2">Esse scaffold não é reiniciado do zero para cada novo chip.</span> <span class="s" data-s="b6-p0-s3">Quando testado em designs não vistos anteriormente (held-out), o agente usou o scaffold para superar a ferramenta comercial em todas as métricas PPA, com um speedup de 1.81x no tempo de desenvolvimento.</span></p><p><span class="s" data-s="b6-p1-s0">Isso sugere que o agente acumula expertise algorítmica.</span> <span class="s" data-s="b6-p1-s1">Além disso, o scaffold desenvolvido pelo modelo proprietário GPT-6.3-Astra foi transferido para cinco modelos de código aberto (open-weight).</span> <span class="s" data-s="b6-p1-s2">Enquanto nenhum dos modelos de código aberto conseguiu produzir layouts viáveis do zero, todos eles produziram layouts livres de DRC quando usaram o scaffold do agente.</span> <span class="s" data-s="b6-p1-s3">Quatro dos cinco modelos superaram a ferramenta comercial em timing de setup, indicando que a estrutura algorítmica é mais crítica do que a capacidade de geração de código pura.</span></p><p><span class="s" data-s="b6-p2-s0">Esta capacidade de transferência é um passo importante para a escalabilidade.</span> <span class="s" data-s="b6-p2-s1">Em vez de treinar um agente do zero para cada novo chip, é possível construir uma base de conhecimento algorítmico que pode ser adaptada por modelos mais acessíveis, democratizando o acesso a ferramentas de alta performance.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b7-t">Limitação dos Modelos Open-Weight</span></h3>
+          <p><span class="s" data-s="b7-c-s0">Embora os modelos open-weight consigam usar o scaffold para gerar layouts válidos, eles falham completamente ao tentar criar a ferramenta do zero.</span> <span class="s" data-s="b7-c-s1">Isso indica que, embora tenham capacidade computacional, carecem da &#39;conhecimento de engenharia&#39; internalizado pelo scaffold desenvolvido pelo modelo proprietário.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b8-h">Competição com Humanos e Design 3D</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Para testar a capacidade de competir com especialistas humanos, o agente participou de um desafio de otimização de timing pós-placement (ISPD 2026).</span> <span class="s" data-s="b8-p0-s1">Em apenas oito horas, o agente desenvolveu um otimizador que superou o vencedor humano em todos os 12 benchmarks.</span> <span class="s" data-s="b8-p0-s2">Isso demonstra que, para problemas específicos de otimização, um agente focado pode exceder a performance de engenheiros experientes em prazos curtos.</span></p><p><span class="s" data-s="b8-p1-s0">O paper também expande para o design de chips 3D (face-to-face stacking).</span> <span class="s" data-s="b8-p1-s1">O agente criou layouts 3D que passaram em todas as verificações de design, com uma área por die cerca de 40% menor que a linha de base comercial 2D.</span> <span class="s" data-s="b8-p1-s2">Cinco dos oito layouts 3D igualaram ou melhoraram a linha de base em timing de setup, potência e comprimento de fio roteado.</span> <span class="s" data-s="b8-p1-s3">Isso abre caminho para o uso de agentes em topologias mais complexas, onde a otimização de espaço é crítica.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.35488/table8.webp" alt="Layouts 3D gerados pelo agente: todos passam nas verificações e apresentam uma área por die 39.4-40.0% menor que a solução comercial 2D de referência." loading="lazy">
+          <figcaption>
+            Layouts 3D gerados pelo agente: todos passam nas verificações e apresentam uma área por die 39.4-40.0% menor que a solução comercial 2D de referência.
+            <span class="source">Tabela 8 do paper · Chen et al., arXiv:2612.35488</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b10-h">Limitações e Direções Futuras</span></h2>
+<p><span class="s" data-s="b10-p0-s0">Apesar dos resultados promissores, há limitações claras.</span> <span class="s" data-s="b10-p0-s1">O agente depende de um avaliador externo (ferramentas comerciais) para feedback, o que pode ser caro e lento.</span> <span class="s" data-s="b10-p0-s2">Além disso, o tempo de desenvolvimento, embora reduzido com o scaffold, ainda é significativo (horas a dias).</span> <span class="s" data-s="b10-p0-s3">O paper reconhece que a generalização de algoritmos desenvolvidos para um chip para outro pode variar, dependendo da arquitetura.</span></p><p><span class="s" data-s="b10-p1-s0">Os autores propõem a criação de um benchmark aberto para agentes de design de chips, permitindo a comparação justa de ferramentas desenvolvidas do zero sob orçamentos de computação semelhantes.</span> <span class="s" data-s="b10-p1-s1">Outra direção é melhorar a fine-tuning de modelos open-weight, coletando trajetórias de sucesso para treinamento supervisionado e reforço de longo prazo.</span> <span class="s" data-s="b10-p1-s2">O objetivo final é um ciclo de auto-melhoria contínua, onde agentes desenvolvem e refinam ferramentas de software industrial que superam soluções maduras.</span></p>        <h2><span class="s" data-s="b11-h">Conclusão</span></h2>
+<p><span class="s" data-s="b11-p0-s0">Este paper demonstra que agentes LLM não podem apenas usar ferramentas de EDA, mas podem criá-las do zero, superando tanto soluções open-source quanto comerciais em métricas de PPA.</span> <span class="s" data-s="b11-p0-s1">A capacidade de otimização cruzada entre estágios e a transferência de conhecimento através de scaffolds compartilhados são contribuições técnicas significativas.</span> <span class="s" data-s="b11-p0-s2">Embora desafios de generalização e custo de avaliação permaneçam, este trabalho abre um novo caminho para o desenvolvimento autônomo de software de engenharia de alto nível.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Agentes LLM podem escrever ferramentas EDA completas em C++ do zero, superando OpenROAD e fluxos comerciais em PPA e sem violações DRC/DRV.</span></li><li><span class="s" data-s="k1">A construção de um único codebase permite otimização cruzada entre placement e routing, algo difícil em fluxos modulares tradicionais.</span></li><li><span class="s" data-s="k2">Um scaffold de código e habilidades acumulado pode ser transferido para modelos open-weight, permitindo que gerem layouts válidos onde falhariam do zero.</span></li><li><span class="s" data-s="k3">O agente superou o vencedor humano em um benchmark de otimização de timing e criou layouts 3D com 40% menos área que soluções 2D comerciais.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.35488" rel="noopener">LLM Agents Can Beat Commercial EDA Tool from Scratch</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.35488" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sem bala de prata: engenharia de sistemas para dominar o ARC Prize — arXiv em 5</title>
+<meta name="description" content="Como combinar agentes autônomos, otimização de inferência e memória persistente para alcançar alto desempenho no desafio ARC-AGI sem treinamento online.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sem bala de prata: engenharia de sistemas para dominar o ARC Prize">
+<meta property="og:description" content="Como combinar agentes autônomos, otimização de inferência e memória persistente para alcançar alto desempenho no desafio ARC-AGI sem treinamento online.">
+<meta property="og:image" content="../../assets/papers/2612.07885/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Agentes</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.07885" rel="noopener">arXiv:2612.07885</a>
+    </div>
+    <h1><span class="s" data-s="t">Sem bala de prata: engenharia de sistemas para dominar o ARC Prize</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Como combinar agentes autônomos, otimização de inferência e memória persistente para alcançar alto desempenho no desafio ARC-AGI sem treinamento online.</span></p>
+    <p class="byline">
+      <span>Chen et al.</span>
+      <span>9 min de leitura</span>
+<span>04/12/2026</span>    </p>
+    <div class="listen" data-article="2612.07885" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=lAFJmD_5QBk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da generalização algorítmica</span></h2>
+<p><span class="s" data-s="b0-p0-s0">O desafio ARC-AGI (Abstraction and Reasoning Corpus) é amplamente considerado um teste de estresse para a inteligência artificial geral.</span> <span class="s" data-s="b0-p0-s1">Diferente de tarefas de classificação de imagens ou tradução, onde padrões estatísticos são suficientes, o ARC exige que o modelo descubra regras abstratas e transformações lógicas a partir de poucos exemplos.</span> <span class="s" data-s="b0-p0-s2">O ARC Prize 2026, dividido nas trilhas ARC-AGI-2 e ARC-AGI-3, colocou sistemas de agentes codificadores contra o relógio e contra hardware limitado.</span> <span class="s" data-s="b0-p0-s3">A pergunta central não é apenas se um modelo grande pode resolver o problema, mas como orquestrar a inferência, a memória e a exploração de forma eficiente para obter resultados competitivos.</span></p><p><span class="s" data-s="b0-p1-s0">O paper &#39;No Silver Bullets for Top-Ranked ARC-AGI-2 &amp; 3 Agents&#39;, de Yi-Chia Chen e Simon Frieder, da Fields Model Initiative, responde a essa questão com uma abordagem pragmática.</span> <span class="s" data-s="b0-p1-s1">Os autores não propõem um novo algoritmo de atenção ou uma arquitetura revolucionária de transformer.</span> <span class="s" data-s="b0-p1-s2">Em vez disso, eles demonstram que o desempenho de topo vem da composição cuidadosa de múltiplas técnicas de engenharia: desde a compressão do modelo até a gestão de estado entre sessões de agente.</span> <span class="s" data-s="b0-p1-s3">A mensagem principal é clara: não existe um único componente mágico; o sucesso reside na integração de solvers independentes, refinamento iterativo e infraestrutura de inferência otimizada.</span></p><p><span class="s" data-s="b0-p2-s0">O sistema é construído sobre o modelo de linguagem Qwen3.8-Flash-Next, de 176 bilhões de parâmetros, e roda sem acesso à internet em hardware restrito.</span> <span class="s" data-s="b0-p2-s1">Para o ARC-AGI-2, o foco está na geração e validação de programas de transformação.</span> <span class="s" data-s="b0-p2-s2">Para o ARC-AGI-3, o desafio é maior, exigindo aprendizado em tempo de teste (test-time learning) apenas através do contexto e de arquivos persistentes.</span> <span class="s" data-s="b0-p2-s3">Os autores evitam treinamento de pesos nos jogos de teste e não utilizam políticas de exploração aprendidas, confiando inteiramente na capacidade de raciocínio do LLM e na robustez do pipeline de execução.</span></p>        <h2><span class="s" data-s="b1-h">Arquitetura do pipeline ARC-AGI-2</span></h2>
+<p><span class="s" data-s="b1-p0-s0">A solução para o ARC-AGI-2 segue uma arquitetura de múltiplos agentes independentes.</span> <span class="s" data-s="b1-p0-s1">O sistema inicia dois solvers em paralelo, cada um operando em seu próprio espaço de trabalho isolado.</span> <span class="s" data-s="b1-p0-s2">Esses solvers são responsáveis por construir e testar programas de transformação que mapeiam entradas de demonstração para saídas esperadas.</span> <span class="s" data-s="b1-p0-s3">A independência é crucial: ela permite que diferentes estratégias de raciocínio sejam exploradas simultaneamente, sem que um agente interfira negativamente no estado do outro.</span></p><p><span class="s" data-s="b1-p1-s0">Após a conclusão dos solvers, um componente chamado &#39;refiner&#39; (refinador) entra em cena.</span> <span class="s" data-s="b1-p1-s1">O refinador não apenas revisa as soluções, mas inspeciona os workspaces completos dos solvers, incluindo scripts auxiliares, notas e resultados de verificações.</span> <span class="s" data-s="b1-p1-s2">Ele tem a capacidade de executar código e produzir até duas grades (grids) finais por entrada de teste, ordenadas por preferência.</span> <span class="s" data-s="b1-p1-s3">Esta etapa de refinamento atua como um mecanismo de correção de erros e seleção de melhores candidatos, aproveitando a diversidade de soluções geradas pelos solvers.</span></p><p><span class="s" data-s="b1-p2-s0">O sistema utiliza um runtime de agente chamado Codex, adaptado para gerenciar sessões concorrentes.</span> <span class="s" data-s="b1-p2-s1">Um detalhe importante é o uso de um &#39;harness&#39; (arremesso/orquestrador) que gerencia o ciclo de vida de cada tarefa.</span> <span class="s" data-s="b1-p2-s2">O solver recebe um orçamento de tokens e, ao atingir o limite, é solicitado a escrever sua melhor regra em um arquivo &#39;solution.py&#39;.</span> <span class="s" data-s="b1-p2-s3">O sistema então interrompe a sessão, garantindo que o programa final seja executado contra as entradas de teste apenas no final do episódio, assegurando consistência.</span></p>        <h2><span class="s" data-s="b2-h">Memória persistente e contexto limitado</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Um dos maiores desafios ao usar LLMs para tarefas complexas é o limite de contexto.</span> <span class="s" data-s="b2-p0-s1">O modelo Qwen3.8-Flash-Next possui uma janela de 150k tokens, mas o histórico de interações pode crescer rapidamente.</span> <span class="s" data-s="b2-p0-s2">Para contornar isso, os autores implementaram um mecanismo de compactação de contexto que preserva o estado essencial do agente.</span> <span class="s" data-s="b2-p0-s3">Quando o limite é atingido, o sistema salva notas, resumos e scripts em arquivos no workspace do agente.</span> <span class="s" data-s="b2-p0-s4">Esses arquivos persistem além da janela de contexto, permitindo que o agente &#39;lembre&#39; de descobertas anteriores em rodadas subsequentes.</span></p><p><span class="s" data-s="b2-p1-s0">Essa abordagem de memória externa é particularmente vital para o ARC-AGI-3, onde o agente deve aprender as regras de um jogo através de interação.</span> <span class="s" data-s="b2-p1-s1">Como não há treinamento de pesos online, o agente testa hipóteses sobre as regras do jogo em pequenos lotes de ações.</span> <span class="s" data-s="b2-p1-s2">As regras confirmadas, as hipóteses descartadas e scripts reutilizáveis são registrados em arquivos.</span> <span class="s" data-s="b2-p1-s3">Isso cria uma base de conhecimento acumulada que o agente pode consultar, efetivamente expandindo sua capacidade de raciocínio além do contexto imediato da conversa.</span></p><p><span class="s" data-s="b2-p2-s0">O uso de arquivos também beneficia o ARC-AGI-2.</span> <span class="s" data-s="b2-p2-s1">Ao salvar os resultados das verificações e os programas intermediários, o refinador tem acesso a um histórico rico de tentativas e erros.</span> <span class="s" data-s="b2-p2-s2">Isso permite que ele não apenas avalie a saída final, mas entenda o processo de dedução do solver, identificando falhas lógicas ou vieses que podem ter levado a uma solução incorreta.</span> <span class="s" data-s="b2-p2-s3">A persistência de dados transforma o agente de um modelo stateless em um sistema com memória de trabalho estruturada.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b3-t">Orçamento de tokens e limites de tempo</span></h3>
+          <p><span class="s" data-s="b3-c-s0">Cada solver tem um orçamento de 200k tokens por episódio.</span> <span class="s" data-s="b3-c-s1">O sistema concede uma extensão de 68k tokens apenas ao primeiro solver, se houver espaço antes do limite de 9 horas e antes do prazo de reserva de 75 minutos para o refinador.</span> <span class="s" data-s="b3-c-s2">Isso evita que o tempo seja desperdiçado em gerações tardias que não seriam usadas.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b4-h">Seleção e votação de respostas</span></h2>
+<p><span class="s" data-s="b4-p0-s0">Como decidir qual resposta submeter quando há múltiplas candidatas?</span> <span class="s" data-s="b4-p0-s1">O sistema implementa uma lógica de seleção baseada em votação e verificação.</span> <span class="s" data-s="b4-p0-s2">As saídas dos solvers são consolidadas, e as grades idênticas são agrupadas.</span> <span class="s" data-s="b4-p0-s3">A classificação inicial prioriza aquelas que passaram em todas as demonstrações.</span> <span class="s" data-s="b4-p0-s4">Em seguida, considera-se o número de pares de demonstrações passados, o número de solvers que produziram a grade e a ordem de geração.</span></p><p><span class="s" data-s="b4-p1-s0">Se o refinador produzir resultados, eles recebem dois votos cada para a primeira escolha e um voto para a segunda.</span> <span class="s" data-s="b4-p1-s1">Grades idênticas compartilham seus votos.</span> <span class="s" data-s="b4-p1-s2">As duas grades distintas com maior pontuação são submetidas.</span> <span class="s" data-s="b4-p1-s3">Em caso de empate, as regras de desempate priorizam as respostas do primeiro refinador.</span> <span class="s" data-s="b4-p1-s4">Se o refinador falhar ou não terminar, o sistema recorre a um pool de fallback, selecionando as melhores saídas dos solvers diretamente.</span> <span class="s" data-s="b4-p1-s5">Essa redundância garante que o sistema sempre tenha uma resposta válida, mesmo sob falhas parciais.</span></p>        <h2><span class="s" data-s="b5-h">Otimização de inferência em hardware restrito</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Executar um modelo de 176B parâmetros em apenas quatro GPUs L4 (para ARC-AGI-2) ou uma RTX PRO 6000 (para ARC-AGI-3) exige otimizações agressivas.</span> <span class="s" data-s="b5-p0-s1">Os autores combinam poda de especialistas (expert pruning), quantização de especialistas em três bits (three-bit expert quantization) e distilação consciente de quantização (quantization-aware distillation).</span> <span class="s" data-s="b5-p0-s2">Essas técnicas reduzem a carga de memória e computação sem comprometer significativamente a qualidade do modelo.</span></p><p><span class="s" data-s="b5-p1-s0">Uma adaptação significativa foi feita na biblioteca SGLang para gerenciar a memória.</span> <span class="s" data-s="b5-p1-s1">Em vez de manter todo o histórico de atenção na GPU, o sistema mantém o histórico de atenção esparsa na memória do host (RAM).</span> <span class="s" data-s="b5-p1-s2">Isso reduz a pressão sobre a VRAM e permite preservar o estado da sessão entre chamadas de ferramentas.</span> <span class="s" data-s="b5-p1-s3">Além disso, um &#39;speculative drafter&#39; treinado em trajetórias de agentes melhora a taxa de decodificação, permitindo que o modelo gere tokens mais rapidamente, o que é crítico para cumprir os prazos rigorosos do concurso.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.07885/figure2.webp" alt="Loop do agente ARC-AGI-2. O agente raciocina, chama ferramentas para editar e executar código, e os resultados retornam à conversa. Arquivos persistem entre compacts de contexto." loading="lazy">
+          <figcaption>
+            Loop do agente ARC-AGI-2. O agente raciocina, chama ferramentas para editar e executar código, e os resultados retornam à conversa. Arquivos persistem entre compacts de contexto.
+            <span class="source">Figura 2 do paper · Chen et al., arXiv:2612.07885</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">ARC-AGI-3: Aprendizado em tempo de teste</span></h2>
+<p><span class="s" data-s="b7-p0-s0">O ARC-AGI-3 apresenta um desafio diferente: o agente deve interagir com um ambiente dinâmico para descobrir regras ocultas.</span> <span class="s" data-s="b7-p0-s1">Sem treinamento de pesos, o aprendizado ocorre puramente através do contexto e dos arquivos persistentes.</span> <span class="s" data-s="b7-p0-s2">O agente testa hipóteses sobre as regras do jogo enviando lotes curtos de ações e observando as respostas do ambiente.</span> <span class="s" data-s="b7-p0-s3">Cada interação é registrada, e o agente atualiza seu conhecimento sobre o que é válido e o que não é.</span></p><p><span class="s" data-s="b7-p1-s0">Essa abordagem de &#39;test-time learning&#39; é essencialmente uma forma de busca guiada por raciocínio.</span> <span class="s" data-s="b7-p1-s1">O agente não explora aleatoriamente; ele formula hipóteses baseadas em tentativas anteriores e as testa de forma sistemática.</span> <span class="s" data-s="b7-p1-s2">Os arquivos persistentes atuam como um caderno de anotações, onde o agente registra descobertas.</span> <span class="s" data-s="b7-p1-s3">Isso permite que ele construa um modelo mental da regra do jogo ao longo do tempo, mesmo que o contexto da conversa tenha sido compactado.</span></p>        <h2><span class="s" data-s="b8-h">Coleta de trajetórias e distilação offline</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Para melhorar o desempenho, os autores implementaram um gravador de trajetórias do lado do servidor (TITO) que captura sequências exatas de tokens e probabilidades de comportamento.</span> <span class="s" data-s="b8-p0-s1">Esses dados são usados para distilação e aprendizado por reforço offline (RL).</span> <span class="s" data-s="b8-p0-s2">Embora o modelo não seja treinado online durante a competição, um conjunto de pesos treinado com RL é carregado no início (ARC-AGI-2) ou trocado após seis horas (ARC-AGI-3).</span> <span class="s" data-s="b8-p0-s3">Isso permite que o modelo aproveite o conhecimento adquirido de trajetórias anteriores, sem violar as regras de não treinamento durante a avaliação.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b9-t">Resultados de desempenho</span></h3>
+          <p><span class="s" data-s="b9-c-s0">A submissão mais alta marcou 87.22 no ARC-AGI-2 (4 GPUs L4, 12 horas) e 75.56 no ARC-AGI-3 (1 RTX PRO 6000, 9 horas).</span> <span class="s" data-s="b9-c-s1">Esses resultados foram alcançados com recursos limitados, demonstrando a eficácia da otimização de sistema.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b10-h">Resultados e análise de impacto</span></h2>
+<p><span class="s" data-s="b10-p0-s0">Os resultados do paper mostram que a combinação de técnicas é superior ao uso de qualquer uma isoladamente.</span> <span class="s" data-s="b10-p0-s1">A Figura 6 do paper ilustra a evolução das pontuações públicas, destacando marcos como a introdução de coletivos de memória no host e a distilação consciente de quantização.</span> <span class="s" data-s="b10-p0-s2">Cada melhoria contribuiu incrementalmente para o desempenho final, reforçando a tese de que não há &#39;bala de prata&#39;.</span></p><p><span class="s" data-s="b10-p1-s0">Os autores também analisaram o impacto do orçamento de tokens.</span> <span class="s" data-s="b10-p1-s1">Em execuções anteriores, 56-73% dos pontos perdidos ocorreram em tarefas onde um solver atingiu seu limite de tokens.</span> <span class="s" data-s="b10-p1-s2">A extensão do orçamento para o primeiro solver, combinada com a compactação eficiente de contexto, reduziu significativamente esse problema.</span> <span class="s" data-s="b10-p1-s3">Isso destaca a importância de alinhar os recursos computacionais com as necessidades do algoritmo de raciocínio.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.07885/figure6.webp" alt="Evolução das pontuações públicas. Pontos cinza representam runs individuais; a linha mostra a melhor pontuação até o momento. Estrelas indicam as submissões finais selecionadas, com marcos de desenvolvimento identificados." loading="lazy">
+          <figcaption>
+            Evolução das pontuações públicas. Pontos cinza representam runs individuais; a linha mostra a melhor pontuação até o momento. Estrelas indicam as submissões finais selecionadas, com marcos de desenvolvimento identificados.
+            <span class="source">Figura 6 do paper · Chen et al., arXiv:2612.07885</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b12-h">Limitações e considerações finais</span></h2>
+<p><span class="s" data-s="b12-p0-s0">Apesar do sucesso, o sistema tem limitações.</span> <span class="s" data-s="b12-p0-s1">A dependência de um modelo base de 176B parâmetros ainda exige hardware significativo, mesmo com otimizações.</span> <span class="s" data-s="b12-p0-s2">A eficiência da compactação de contexto depende da qualidade do resumo gerado pelo LLM, o que pode introduzir erros se o modelo falhar em capturar nuances importantes.</span> <span class="s" data-s="b12-p0-s3">Além disso, a abordagem não escalona facilmente para problemas que exigem exploração profunda ou raciocínio de longo prazo sem intervenção humana.</span></p><p><span class="s" data-s="b12-p1-s0">O paper também destaca a importância do &#39;human in the loop&#39; no desenvolvimento dos harnesses.</span> <span class="s" data-s="b12-p1-s1">A configuração inicial, a definição de regras de votação e a gestão de prazos exigem ajustes manuais.</span> <span class="s" data-s="b12-p1-s2">Isso sugere que, embora a automação seja poderosa, o design humano ainda é crucial para orquestrar sistemas complexos de agentes.</span> <span class="s" data-s="b12-p1-s3">O futuro do ARC-AGI pode depender não apenas de modelos maiores, mas de frameworks de orquestração mais robustos e adaptáveis.</span></p>        <h2><span class="s" data-s="b13-h">Conclusão</span></h2>
+<p><span class="s" data-s="b13-p0-s0">&#39;No Silver Bullets for Top-Ranked ARC-AGI-2 &amp; 3 Agents&#39; oferece uma lição valiosa para a comunidade de IA: a engenharia de sistemas é tão importante quanto a arquitetura do modelo.</span> <span class="s" data-s="b13-p0-s1">Ao combinar agentes independentes, memória persistente, otimização de inferência e distilação offline, os autores alcançaram resultados de topo em um desafio complexo com recursos limitados.</span> <span class="s" data-s="b13-p0-s2">O paper serve como um estudo de caso sobre como integrar componentes heterogêneos para criar um sistema coerente e eficiente.</span> <span class="s" data-s="b13-p0-s3">Para desenvolvedores e cientistas de dados, a mensagem é clara: olhe para além do modelo e considere todo o pipeline.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.07885/table2.webp" alt="Resumo das quatro submissões finais. Inclui pontuação no leaderboard público, número de runs e média de escores, demonstrando a consistência do sistema." loading="lazy">
+          <figcaption>
+            Resumo das quatro submissões finais. Inclui pontuação no leaderboard público, número de runs e média de escores, demonstrando a consistência do sistema.
+            <span class="source">Tabela 2 do paper · Chen et al., arXiv:2612.07885</span>
+          </figcaption>
+        </figure>
+
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">O desempenho de topo no ARC Prize vem da integração de múltiplas técnicas: agentes independentes, refinamento e otimização de inferência, não de um único componente.</span></li><li><span class="s" data-s="k1">Memória persistente em arquivos externos permite que agentes superem limites de contexto, acumulando conhecimento através de rodadas de interação.</span></li><li><span class="s" data-s="k2">Otimizações como quantização de 3 bits e histórico de atenção na RAM tornam viável rodar modelos de 176B parâmetros em hardware restrito.</span></li><li><span class="s" data-s="k3">Test-time learning sem treinamento de pesos é possível através de exploração guiada e registro de hipóteses em estruturas de dados persistentes.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.07885" rel="noopener">No Silver Bullets for Top-Ranked ARC-AGI-2 &amp; 3 Agents</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.07885" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

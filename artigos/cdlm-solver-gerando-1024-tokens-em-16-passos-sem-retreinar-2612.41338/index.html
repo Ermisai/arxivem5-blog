@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDLM-Solver: Gerando 1024 tokens em 16 passos sem retreinar — arXiv em 5</title>
+<meta name="description" content="Um sampler sem treinamento (training-free) que explora dependências entre posições em Modelos de Linguagem de Difusão Contínua, reduzindo perplexidade em até 57% e acelerando a geração 45 vezes.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CDLM-Solver: Gerando 1024 tokens em 16 passos sem retreinar">
+<meta property="og:description" content="Um sampler sem treinamento (training-free) que explora dependências entre posições em Modelos de Linguagem de Difusão Contínua, reduzindo perplexidade em até 57% e acelerando a geração 45 vezes.">
+<meta property="og:image" content="../../assets/papers/2612.41338/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.41338" rel="noopener">arXiv:2612.41338</a>
+    </div>
+    <h1><span class="s" data-s="t">CDLM-Solver: Gerando 1024 tokens em 16 passos sem retreinar</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um sampler sem treinamento (training-free) que explora dependências entre posições em Modelos de Linguagem de Difusão Contínua, reduzindo perplexidade em até 57% e acelerando a geração 45 vezes.</span></p>
+    <p class="byline">
+      <span>Zhang et al.</span>
+      <span>5 min de leitura</span>
+<span>24/12/2026</span>    </p>
+    <div class="listen" data-article="2612.41338" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=omh8IBred0c" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da geração paralela em CDLMs</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Modelos de Linguagem de Difusão Contínua (CDLMs) representam uma alternativa promissora à geração autoregressiva tradicional.</span> <span class="s" data-s="b0-p0-s1">Enquanto modelos como GPT geram texto token por token, os CDLMs, como LangFlow e FLM, representam todos os tokens de uma sequência em um estado contínuo e refinam-no através de denoising iterativo.</span> <span class="s" data-s="b0-p0-s2">Isso permite a síntese paralela de texto, onde o número de avaliações da função da rede (NFEs) não precisa crescer linearmente com o comprimento da sequência.</span> <span class="s" data-s="b0-p0-s3">No entanto, a qualidade da geração depende crucialmente de como o sampler converte as previsões da rede em texto final.</span></p>        <h2><span class="s" data-s="b1-h">Por que os samplers ODE tradicionais falham?</span></h2>
+<p><span class="s" data-s="b1-p0-s0">Na inferência, o sampler geralmente simula um fluxo de probabilidade (ODE) para transformar o ruído inicial em texto.</span> <span class="s" data-s="b1-p0-s1">Mesmo com integração precisa, essa abordagem pode produzir combinações incompatíveis de tokens que são individualmente plausíveis.</span> <span class="s" data-s="b1-p0-s2">Isso ocorre quando o modelo subestima as dependências entre posições distintas.</span> <span class="s" data-s="b1-p0-s3">Por exemplo, o modelo pode saber que &#39;New&#39; frequentemente vai com &#39;York&#39;, mas ainda atribuir probabilidade significativa a &#39;New Diego&#39; se as previsões locais não forem coordenadas.</span> <span class="s" data-s="b1-p0-s4">A integração ODE padrão apenas reproduz esses erros de forma mais fiel, sem corrigir a falta de coordenação global.</span></p>        <h2><span class="s" data-s="b2-h">A ideia central: Feedback entre posições</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Os autores introduzem o CDLM-Solver, um sampler sem treinamento (training-free) que explora as dependências aprendidas pelo modelo pré-treinado para melhorar a consistência do texto.</span> <span class="s" data-s="b2-p0-s1">A premissa é que, mesmo quando o modelo está indeciso sobre um token, ele pode conter informações sobre quais pares de tokens são compatíveis.</span> <span class="s" data-s="b2-p0-s2">O CDLM-Solver fortalece esse feedback entre posições ao extrapolar as mudanças nas previsões da rede.</span> <span class="s" data-s="b2-p0-s3">Isso permite que uma leve preferência por um par compatível cresça exponencialmente durante o processo de denoising, enquanto preferências incompatíveis são enfraquecidas.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41338/figure1.webp" alt="Redução de perplexidade gerativa (Gen-PPL) com CDLM-Solver em 16 chamadas, comparado a 1024 chamadas nativas. O gráfico mostra que o método atinge qualidade superior com muito menos avaliações da rede, variando entre 33% e 57% de redução dependendo do modelo e dataset." loading="lazy">
+          <figcaption>
+            Redução de perplexidade gerativa (Gen-PPL) com CDLM-Solver em 16 chamadas, comparado a 1024 chamadas nativas. O gráfico mostra que o método atinge qualidade superior com muito menos avaliações da rede, variando entre 33% e 57% de redução dependendo do modelo e dataset.
+            <span class="source">Figura 1 do paper · Zhang et al., arXiv:2612.41338</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b4-h">Como o CDLM-Solver funciona tecnicamente</span></h2>
+<p><span class="s" data-s="b4-p0-s0">O mecanismo chave do CDLM-Solver é a extrapolação das mudanças nas previsões do modelo.</span> <span class="s" data-s="b4-p0-s1">Em vez de seguir cegamente o fluxo de probabilidade, o método mede como as posições influenciam umas às outras.</span> <span class="s" data-s="b4-p0-s2">Ao identificar um intervalo estreito de níveis de ruído onde os tokens vizinhos tendem a se estabilizar juntos, o CDLM-Solver concentra as avaliações da rede neural nesse período crítico.</span> <span class="s" data-s="b4-p0-s3">Isso maximiza a informação de coordenação entre tokens, permitindo que o modelo &#39;decida&#39; entre pares compatíveis antes que o ruído seja completamente removido.</span></p>        <h2><span class="s" data-s="b5-h">Análise em um modelo simplificado</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Para validar a intuição, os autores analisam um modelo simplificado de dois tokens.</span> <span class="s" data-s="b5-p0-s1">Eles demonstram que, quando o modelo está indeciso, o feedback reforçado pelo CDLM-Solver pode fortalecer a preferência por um par compatível (como &#39;New York&#39;) enquanto enfraquece a preferência por um par incompatível (como &#39;New Diego&#39;).</span> <span class="s" data-s="b5-p0-s2">A extrapolação das previsões torna essas dependências latentes visíveis para as outras posições no passo seguinte, criando um ciclo de reforço positivo para sequências linguisticamente coerentes.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41338/table9.webp" alt="Tabela de ablação mostrando a contribuição de cada componente do CDLM-Solver. A remoção de componentes como &#39;Clamping&#39; ou mudanças na grade de avaliação degradam a performance, provando que a combinação de extrapolação e concentração em níveis de ruído específicos é essencial para o ganho de 16 NFEs." loading="lazy">
+          <figcaption>
+            Tabela de ablação mostrando a contribuição de cada componente do CDLM-Solver. A remoção de componentes como &#39;Clamping&#39; ou mudanças na grade de avaliação degradam a performance, provando que a combinação de extrapolação e concentração em níveis de ruído específicos é essencial para o ganho de 16 NFEs.
+            <span class="source">Tabela 9 do paper · Zhang et al., arXiv:2612.41338</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b7-h">Resultados empíricos em LangFlow e FLM</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Os experimentos foram conduzidos nos modelos LangFlow e FLM, treinados nos datasets LM1B e OpenWebText, sem qualquer retreinamento.</span> <span class="s" data-s="b7-p0-s1">O CDLM-Solver foi avaliado em 8, 16 e 32 NFEs.</span> <span class="s" data-s="b7-p0-s2">Os resultados mostram uma redução drástica na Perplexidade Gerativa (Gen-PPL), uma métrica que mede a previsibilidade do texto por um modelo de linguagem externo.</span> <span class="s" data-s="b7-p0-s3">No LangFlow-OpenWebText, o CDLM-Solver com 16 NFEs atingiu uma Gen-PPL de 18.8, comparado a 38.6 do sampler nativo com 1024 passos.</span> <span class="s" data-s="b7-p0-s4">Isso representa uma redução de 51% na perplexidade.</span></p>        <h2><span class="s" data-s="b8-h">Velocidade e Eficiência Computacional</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Além da qualidade, o CDLM-Solver oferece ganhos massivos de velocidade.</span> <span class="s" data-s="b8-p0-s1">No benchmark executado em uma GPU H200 com batch size 32, o método gerou passagens de 1024 tokens em apenas 16 NFEs, sendo 45 vezes mais rápido que a amostragem nativa de 1024 passos.</span> <span class="s" data-s="b8-p0-s2">Mesmo com 8 NFEs, o método já superava a qualidade do sampler nativo completo.</span> <span class="s" data-s="b8-p0-s3">A eficiência vem da capacidade do sampler de concentrar os cálculos nas regiões mais informativas do espaço de ruído, ignorando etapas de integração que não contribuem para a coordenação dos tokens.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b9-t">Qualidade vs. Entropia</span></h3>
+          <p><span class="s" data-s="b9-c-s0">O CDLM-Solver não apenas reduz a perplexidade, mas também aumenta a entropia dentro da amostra em três dos quatro configurações testadas.</span> <span class="s" data-s="b9-c-s1">Isso indica que o texto gerado é mais diverso e menos repetitivo dentro da mesma sequência, desafiando a noção de que samplers mais rápidos produzem textos mais monótonos.</span></p>
+        </aside>
+        <figure class="figure">
+          <img src="../../assets/papers/2612.41338/figure14.webp" alt="Gráfico de dispersão mostrando o equilíbrio entre fidelidade e cobertura do texto gerado. Os pontos correspondem a comparações texto-a-texto em 1024 amostras, demonstrando que o CDLM-Solver mantém alta fidelidade linguística enquanto preserva a cobertura do espaço de geração." loading="lazy">
+          <figcaption>
+            Gráfico de dispersão mostrando o equilíbrio entre fidelidade e cobertura do texto gerado. Os pontos correspondem a comparações texto-a-texto em 1024 amostras, demonstrando que o CDLM-Solver mantém alta fidelidade linguística enquanto preserva a cobertura do espaço de geração.
+            <span class="source">Figura 14 do paper · Zhang et al., arXiv:2612.41338</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b11-h">Avaliações Cegas e Comparação com Outros Samplers</span></h2>
+<p><span class="s" data-s="b11-p0-s0">As avaliações cegas por LLMs favoreceram fortemente o CDLM-Solver sobre a amostragem nativa.</span> <span class="s" data-s="b11-p0-s1">No LM1B, a proporção de vitórias foi de 155:2 a favor do CDLM-Solver com 16 NFEs.</span> <span class="s" data-s="b11-p0-s2">Em comparação com outros samplers few-step treinados ou sem treinamento, como DDIM, DPM-Solver++ e LA-DDIM, o CDLM-Solver obteve desempenho superior em termos de Gen-PPL.</span> <span class="s" data-s="b11-p0-s3">Isso sugere que a estratégia de extrapolação de feedback é mais eficaz do que apenas acelerar a integração numérica do fluxo de probabilidade.</span></p>        <h2><span class="s" data-s="b12-h">Limitações e Escopo</span></h2>
+<p><span class="s" data-s="b12-p0-s0">Apesar dos avanços, o paper reconhece limitações claras.</span> <span class="s" data-s="b12-p0-s1">As melhorias são mais pronunciadas em palavras, frases e sentenças, com pouco impacto na coerência em nível de documento.</span> <span class="s" data-s="b12-p0-s2">Além disso, amostras independentes geradas pelo CDLM-Solver compartilham mais frases do que sob a amostragem nativa, mesmo quando a entropia dentro da amostra permanece alta.</span> <span class="s" data-s="b12-p0-s3">Isso pode indicar uma tendência à repetição de estruturas linguísticas comuns entre diferentes gerações.</span> <span class="s" data-s="b12-p0-s4">Os experimentos principais cobrem dois modelos de aproximadamente 170M parâmetros, com testes de transferência limitados.</span></p>        <h2><span class="s" data-s="b13-h">Conclusão e Perspectivas Futuras</span></h2>
+<p><span class="s" data-s="b13-p0-s0">O CDLM-Solver demonstra que a qualidade da geração em CDLMs pode ser significativamente melhorada apenas alterando o sampler, sem necessidade de retreinamento.</span> <span class="s" data-s="b13-p0-s1">Ao explorar as dependências latentes entre posições de tokens, o método consegue gerar texto de alta qualidade com uma fração mínima das avaliações de rede necessárias.</span> <span class="s" data-s="b13-p0-s2">O trabalho abre questões sobre como modelos com auto-condicionamento podem usar melhor as previsões dos vizinhos, e como fortalecer a coordenação interna do texto sem comprometer a diversidade entre amostras.</span> <span class="s" data-s="b13-p0-s3">É um passo importante para tornar a geração paralela de linguagem viável em larga escala.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">CDLM-Solver é um sampler sem treinamento que melhora a qualidade do texto em CDLMs ao fortalecer o feedback entre posições de tokens.</span></li><li><span class="s" data-s="k1">Ao extrapolar mudanças nas previsões do modelo, o método concentra avaliações de rede em níveis de ruído específicos, reduzindo drasticamente o custo computacional.</span></li><li><span class="s" data-s="k2">Resultados mostram redução de 33-57% na perplexidade gerativa com apenas 16 NFEs, comparado a 1024 passos nativos, sem alterar os pesos do modelo.</span></li><li><span class="s" data-s="k3">Limitações incluem pouco impacto na coerência em nível de documento e maior repetição de frases em amostras independentes.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.41338" rel="noopener">CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.41338" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

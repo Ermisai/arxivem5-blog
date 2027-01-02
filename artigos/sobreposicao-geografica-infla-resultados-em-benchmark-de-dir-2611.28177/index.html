@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobreposição Geográfica Infla Resultados em Benchmark de Direção Autônoma — arXiv em 5</title>
+<meta name="description" content="Este paper demonstra que benchmarks populares de direção end-to-end falham ao testar em locais vistos no treino, inflando pontuações por memorização. Apresentamos um novo split geograficamente disjoint para medir generalização real.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sobreposição Geográfica Infla Resultados em Benchmark de Direção Autônoma">
+<meta property="og:description" content="Este paper demonstra que benchmarks populares de direção end-to-end falham ao testar em locais vistos no treino, inflando pontuações por memorização. Apresentamos um novo split geograficamente disjoint para medir generalização real.">
+<meta property="og:image" content="../../assets/papers/2611.28177/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Robótica</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2611.28177" rel="noopener">arXiv:2611.28177</a>
+    </div>
+    <h1><span class="s" data-s="t">Sobreposição Geográfica Infla Resultados em Benchmark de Direção Autônoma</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Este paper demonstra que benchmarks populares de direção end-to-end falham ao testar em locais vistos no treino, inflando pontuações por memorização.</span> <span class="s" data-s="d-s1">Apresentamos um novo split geograficamente disjoint para medir generalização real.</span></p>
+    <p class="byline">
+      <span>Poh et al.</span>
+      <span>6 min de leitura</span>
+<span>20/11/2026</span>    </p>
+    <div class="listen" data-article="2611.28177" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=z-HbEFCgjmU" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Problema da Generalização em Dirigir Autônomo</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A promessa dos modelos end-to-end para direção autônoma é a capacidade de aprender diretamente de sensores e planejar trajetórias seguras em cenários nunca vistos.</span> <span class="s" data-s="b0-p0-s1">Para validar essa promessa, é necessário um conjunto de teste válido, que não contenha dados de treinamento.</span> <span class="s" data-s="b0-p0-s2">No entanto, a tarefa de dirigir impõe uma restrição adicional crítica: os dados devem ser geograficamente disjointes.</span> <span class="s" data-s="b0-p0-s3">Se um modelo pode memorizar o layout ambiental de um local específico, ele performará melhor nesse local do que em um novo, independentemente de sua capacidade de generalização.</span></p><p><span class="s" data-s="b0-p1-s0">Benchmarks recentes, como o NAVSIMv1, têm sido usados para avaliar esses modelos.</span> <span class="s" data-s="b0-p1-s1">O problema é que, no NAVSIMv1 padrão, 89,6% das cenas de teste estão localizadas a menos de 4 metros de uma cena de treinamento.</span> <span class="s" data-s="b0-p1-s2">Isso significa que, para a maioria dos testes, o modelo não está enfrentando um ambiente novo, mas sim revisitando locais que já foram percorridos durante o treinamento.</span> <span class="s" data-s="b0-p1-s3">Essa sobreposição geográfica infla artificialmente as pontuações reportadas, mascarando a verdadeira capacidade de generalização dos algoritmos.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.28177/figure1.webp" alt="Exemplo de falha: modelo treinado no split original prevê uma estrada que não está visível na câmera, mas existia nos dados de treino. No split geográfico, a previsão é correta (ausência da estrada imaginária)." loading="lazy">
+          <figcaption>
+            Exemplo de falha: modelo treinado no split original prevê uma estrada que não está visível na câmera, mas existia nos dados de treino. No split geográfico, a previsão é correta (ausência da estrada imaginária).
+            <span class="source">Figura 1 do paper · Poh et al., arXiv:2611.28177</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Memorização vs. Percepção</span></h2>
+<p><span class="s" data-s="b2-p0-s0">A hipótese central deste trabalho é que os modelos end-to-end estão, em grande parte, memorizando a localização dos testes.</span> <span class="s" data-s="b2-p0-s1">Isso é particularmente preocupante porque, para o mapeamento online, já se sabia que a memorização de locais era um problema, levando a resetes em benchmarks anteriores.</span> <span class="s" data-s="b2-p0-s2">No entanto, para benchmarks end-to-end, que pontuam apenas a trajetória planejada, assumia-se que a memorização era uma explicação improvável para o desempenho.</span> <span class="s" data-s="b2-p0-s3">Este paper testa essa suposição diretamente nos dados logados do NAVSIMv1.</span></p><p><span class="s" data-s="b2-p1-s0">Os autores avaliam três modelos baseados em sensores (DiffusionDrive, Latent TransFuser e DrivoR) e um baseline sem percepção visual (Ego-MLP).</span> <span class="s" data-s="b2-p1-s1">A pergunta chave é: se removermos a sobreposição geográfica, o desempenho cai?</span> <span class="s" data-s="b2-p1-s2">Se sim, quanto disso se deve à capacidade real de planejamento e quanto à memória de lugares específicos?</span> <span class="s" data-s="b2-p1-s3">Os resultados sugerem que os modelos não estão apenas reagindo ao que veem no momento, mas usando informações contextuais aprendidas de passes anteriores no mesmo local.</span></p>        <h2><span class="s" data-s="b3-h">Metodologia: O Novo Split Geográfico</span></h2>
+<p><span class="s" data-s="b3-p0-s0">Para isolar o efeito da memorização geográfica, os autores propõem um novo split para o NAVSIMv1, chamado de &#39;geo split&#39;.</span> <span class="s" data-s="b3-p0-s1">Neste novo conjunto de dados, os conjuntos de treinamento, validação e teste são geograficamente disjointes.</span> <span class="s" data-s="b3-p0-s2">Enquanto o split original tinha 89,6% de sobreposição, o novo split reduz essa taxa para apenas 0,2%.</span> <span class="s" data-s="b3-p0-s3">O objetivo é garantir que, ao ser testado, o modelo esteja realmente enfrentando um ambiente que nunca viu, nem mesmo de relance.</span></p><p><span class="s" data-s="b3-p1-s0">O novo split mantém a diversidade de cenários, incluindo cidades diferentes e situações raras como rotatórias e zonas de embarque/desembarque, distribuídas igualmente entre treino, validação e teste.</span> <span class="s" data-s="b3-p1-s1">Isso permite uma avaliação justa da generalização.</span> <span class="s" data-s="b3-p1-s2">Os autores lançam este split publicamente para que a comunidade possa avaliar a verdadeira capacidade dos modelos de lidar com novos lugares, separando o progresso real da memorização de dados.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2611.28177/figure2.webp" alt="Visualização do novo split geográfico proposto para Boston. Treino (azul), validação (vermelho) e teste (verde) são separados espacialmente, eliminando a sobreposição." loading="lazy">
+          <figcaption>
+            Visualização do novo split geográfico proposto para Boston. Treino (azul), validação (vermelho) e teste (verde) são separados espacialmente, eliminando a sobreposição.
+            <span class="source">Figura 2 do paper · Poh et al., arXiv:2611.28177</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b5-h">Configuração Experimental e Métricas</span></h2>
+<p><span class="s" data-s="b5-p0-s0">A avaliação foi conduzida comparando dois esquemas de avaliação.</span> <span class="s" data-s="b5-p0-s1">No esquema &#39;Original vs. Geo&#39; (OVG), cada modelo é avaliado em seu próprio conjunto de teste, como faria um benchmark padrão.</span> <span class="s" data-s="b5-p0-s2">Isso não permite uma comparação direta, pois os dados são diferentes.</span> <span class="s" data-s="b5-p0-s3">No esquema &#39;Never Seen In Training&#39; (NSIT), ambos os modelos são avaliados nos mesmos 7.941 amostras que nenhum deles viu durante o treinamento.</span> <span class="s" data-s="b5-p0-s4">O modelo treinado no split original pode ter visto esses locais em outros drives de treino, enquanto o modelo treinado no split geográfico não.</span></p><p><span class="s" data-s="b5-p1-s0">As métricas utilizadas incluem o PDM Score (PDMS), que avalia a segurança e eficiência da trajetória, e a Intersection over Union (IoU) para mapas preditos.</span> <span class="s" data-s="b5-p1-s1">Os modelos testados incluem DiffusionDrive (câmera e LiDAR), Latent TransFuser (câmera apenas, com latent LiDAR), DrivoR (câmeras apenas, sem mapa explícito) e Ego-MLP (baseline sem percepção).</span> <span class="s" data-s="b5-p1-s2">A análise estatística usa intervalos de confiança de 95% obtidos via bootstrap, considerando a correlação entre cenas do mesmo drive.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b6-t">Queda de Desempenho Significativa</span></h3>
+          <p><span class="s" data-s="b6-c-s0">No esquema NSIT, todos os modelos sensoriais sofreram queda drástica no PDMS ao serem avaliados em locais novos: DiffusionDrive perdeu 6,1 pontos, Latent TransFuser 3,8 e DrivoR 3,4.</span> <span class="s" data-s="b6-c-s1">O baseline Ego-MLP, sem percepção visual, perdeu apenas 1,5 pontos, isolando o efeito da memória geográfica.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b7-h">Onde a Falha Ocorre</span></h2>
+<p><span class="s" data-s="b7-p0-s0">A análise detalhada mostra que a queda de performance não é uniforme.</span> <span class="s" data-s="b7-p0-s1">Ela se concentra nos locais exatos onde um drive de treinamento do split original passou.</span> <span class="s" data-s="b7-p0-s2">Em outros lugares, os modelos treinados no split original não são melhores do que os treinados no split geográfico.</span> <span class="s" data-s="b7-p0-s3">Nos locais memorizados, os modelos treinados no split geográfico tendem a sair da pista, colidir ou se aproximar perigosamente de outros objetos.</span> <span class="s" data-s="b7-p0-s4">Além disso, há um aumento na proporção de cenas com PDMS zero (falha crítica) para os modelos geográficos.</span></p><p><span class="s" data-s="b7-p1-s0">Isso significa que a vantagem dos modelos treinados no split original não vem de uma melhor compreensão geral da direção, mas de uma recuperação específica de memória para locais conhecidos.</span> <span class="s" data-s="b7-p1-s1">Quando o modelo não tem essa memória, seu desempenho cai para o nível de um modelo que nunca viu o local, demonstrando que a generalização real é limitada.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b8-t">Causas da Falha</span></h3>
+          <p><span class="s" data-s="b8-c-s0">A diferença de PDMS entre os splits é atribuída principalmente a saídas de pista e colisões.</span> <span class="s" data-s="b8-c-s1">Quando o modelo perde a memória geográfica, ele não consegue prever corretamente a geometria da estrada ou a posição de obstáculos, levando a decisões de planejamento inseguras.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b9-h">Memorização de Mapas Invisíveis</span></h2>
+<p><span class="s" data-s="b9-p0-s0">Um dos achados mais intrigantes é que os modelos treinados no split original preveem elementos de mapa que estão fora da visibilidade da câmera.</span> <span class="s" data-s="b9-p0-s1">Em locais onde um drive de treino passou, a qualidade do mapa previsto é quase tão alta quanto em áreas visíveis.</span> <span class="s" data-s="b9-p0-s2">Para os modelos treinados no split geográfico, a qualidade do mapa degrada significativamente nessas áreas.</span> <span class="s" data-s="b9-p0-s3">Isso sugere que os modelos estão &#39;imaginando&#39; o ambiente com base na memória, não na percepção atual.</span></p><p><span class="s" data-s="b9-p1-s0">Esse fenômeno persiste mesmo quando a perda auxiliar de mapa (map loss) é removida do treinamento.</span> <span class="s" data-s="b9-p1-s1">Ou seja, os modelos memorizam a localização e a estrutura do mapa mesmo sem serem explicitamente supervisionados para isso.</span> <span class="s" data-s="b9-p1-s2">Isso levanta questões importantes sobre como os modelos end-to-end devem ser supervisionados e quão dependente é o planejamento da percepção de mapa real versus memória de dados.</span></p>        <h2><span class="s" data-s="b10-h">Validação no nuScenes</span></h2>
+<p><span class="s" data-s="b10-p0-s0">Para confirmar que o problema não é exclusivo do NAVSIMv1, os autores também testaram o modelo SparseDrive no benchmark nuScenes, utilizando um split geográfico proposto anteriormente.</span> <span class="s" data-s="b10-p0-s1">Os resultados foram consistentes: a precisão do mapeamento caiu 59% e o planejamento também degradou.</span> <span class="s" data-s="b10-p0-s2">Isso reforça a conclusão de que a memorização de locais é um viés sistêmico em benchmarks que não garantem a disjunção geográfica, afetando tanto modelos end-to-end quanto modulares.</span></p>        <h2><span class="s" data-s="b11-h">Limitações e Considerações Finais</span></h2>
+<p><span class="s" data-s="b11-p0-s0">Este paper foca em cenas logadas.</span> <span class="s" data-s="b11-p0-s1">Uma limitação importante é que não está claro se a memorização de locais também afeta pontuações em cenas re-renderizadas, como as usadas no NAVSIMv2.</span> <span class="s" data-s="b11-p0-s2">Se os cenários são sintéticos ou recriados, a memória de dados logados pode não ser tão relevante, mas a generalização para novos ambientes ainda é um desafio.</span> <span class="s" data-s="b11-p0-s3">Os autores recomendam que, para avaliar a capacidade de planejamento em novos lugares, seja obrigatório o uso de splits geograficamente disjointes.</span></p><p><span class="s" data-s="b11-p1-s0">A proposta de um novo split para o NAVSIMv1 é uma contribuição valiosa para a comunidade.</span> <span class="s" data-s="b11-p1-s1">Ao liberar este split, os autores incentivam a separação entre melhorias reais nos algoritmos e ganhos artificiais por memorização.</span> <span class="s" data-s="b11-p1-s2">A recomendação é reportar resultados no split geográfico junto com o navtest padrão, para que o progresso real possa ser medido.</span> <span class="s" data-s="b11-p1-s3">Sem essa separação, estamos correndo o risco de acreditar que nossos modelos são mais inteligentes do que realmente são.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">89,6% das cenas de teste do NAVSIMv1 estão a menos de 4m de cenas de treino, permitindo memorização.</span></li><li><span class="s" data-s="k1">Modelos sensoriais perdem de 3,4 a 6,1 pontos PDMS ao serem avaliados em locais geograficamente novos.</span></li><li><span class="s" data-s="k2">A queda de performance concentra-se em locais exatos onde o modelo passou durante o treino.</span></li><li><span class="s" data-s="k3">Modelos preveem elementos de mapa invisíveis na câmera, indicando que não estão apenas reagindo ao sensor.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2611.28177" rel="noopener">Don&#39;t Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2611.28177" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

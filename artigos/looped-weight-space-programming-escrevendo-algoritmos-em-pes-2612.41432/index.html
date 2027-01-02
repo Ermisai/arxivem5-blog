@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looped Weight-Space Programming: Escrevendo Algoritmos em Pesos de Transformadores — arXiv em 5</title>
+<meta name="description" content="Um novo método usa LLMs para codificar diretamente os pesos de um transformador repetitivo, resolvendo tarefas algorítmicas complexas com 100% de acurácia e generalização perfeita, sem treinamento por gradiente.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Looped Weight-Space Programming: Escrevendo Algoritmos em Pesos de Transformadores">
+<meta property="og:description" content="Um novo método usa LLMs para codificar diretamente os pesos de um transformador repetitivo, resolvendo tarefas algorítmicas complexas com 100% de acurácia e generalização perfeita, sem treinamento por gradiente.">
+<meta property="og:image" content="../../assets/papers/2612.41432/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>LLMs</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.41432" rel="noopener">arXiv:2612.41432</a>
+    </div>
+    <h1><span class="s" data-s="t">Looped Weight-Space Programming: Escrevendo Algoritmos em Pesos de Transformadores</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Um novo método usa LLMs para codificar diretamente os pesos de um transformador repetitivo, resolvendo tarefas algorítmicas complexas com 100% de acurácia e generalização perfeita, sem treinamento por gradiente.</span></p>
+    <p class="byline">
+      <span>Elsayed et al.</span>
+      <span>7 min de leitura</span>
+<span>24/12/2026</span>    </p>
+    <div class="listen" data-article="2612.41432" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=pap1ZjyWBoo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Problema da Execução Algorítmica em LLMs</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Um dos maiores desafios na interseção entre linguagem e lógica é a incapacidade de modelos de linguagem grandes (LLMs) de executar algoritmos longos de forma confiável.</span> <span class="s" data-s="b0-p0-s1">Embora esses modelos possam descrever procedimentos como busca em largura (BFS) ou ordenação com precisão verbal, eles frequentemente falham ao tentar executá-los passo a passo em texto.</span> <span class="s" data-s="b0-p0-s2">Um único erro em uma cadeia longa de raciocínio invalida toda a resposta.</span> <span class="s" data-s="b0-p0-s3">Modelos de raciocínio (reasoning models) mitigam isso gerando cadeias de pensamento mais longas, mas o custo computacional cresce linearmente com o tamanho da entrada, e os limites de saída do modelo podem ser excedidos.</span></p><p><span class="s" data-s="b0-p1-s0">A comunidade científica tem buscado soluções para que redes neurais executem algoritmos de forma eficiente e generalizável.</span> <span class="s" data-s="b0-p1-s1">As abordagens atuais se dividem em três categorias principais: métodos auxiliados por programas, onde o LLM gera código executado por um interpretador externo; modelos em loop treinados, que aprendem a executar o algoritmo internamente mas falham em entradas maiores que as vistas durante o treinamento; e métodos construtivos, onde os pesos são definidos manualmente ou compilados a partir de programas.</span></p><p><span class="s" data-s="b0-p2-s0">A maioria dos transformadores escritos por LLMs existentes utiliza camadas separadas para cada passo do algoritmo, limitando-os a tarefas curtas como adição de múltiplos dígitos.</span> <span class="s" data-s="b0-p2-s1">Quando um bloco é repetido, o número de loops é fixo e os inputs são curtos.</span> <span class="s" data-s="b0-p2-s2">Outros métodos permitem loops mais longos, mas exigem que humanos projetem os pesos ou programas específicos para cada algoritmo.</span> <span class="s" data-s="b0-p2-s3">Este paper propõe uma via intermediária: usar um LLM para escrever os pesos de um bloco que se repete, criando um transformador que executa o algoritmo passo a passo sem treinamento.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41432/figure1.webp" alt="Comparativo de desempenho: o modelo com pesos escritos (Ours) atinge 100% de acurácia em minutos, enquanto modelos treinados levam horas e falham." loading="lazy">
+          <figcaption>
+            Comparativo de desempenho: o modelo com pesos escritos (Ours) atinge 100% de acurácia em minutos, enquanto modelos treinados levam horas e falham.
+            <span class="source">Figura 1 do paper · Elsayed et al., arXiv:2612.41432</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Looped Weight-Space Programming: A Ideia Central</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Os autores introduzem o &#39;Looped Weight-Space Programming&#39; (Programação de Espaço de Pesos em Loop).</span> <span class="s" data-s="b2-p0-s1">A premissa é simples, mas poderosa: em vez de pedir ao LLM para executar o algoritmo ou escrever um programa completo, pedimos que ele escreva um único passo do algoritmo dentro dos pesos de um bloco de transformador.</span> <span class="s" data-s="b2-p0-s2">Esse bloco é então repetido (em loop) tantas vezes quanto a entrada exigir.</span> <span class="s" data-s="b2-p0-s3">O transformador em loop aplica o mesmo bloco de pesos atrelados (weight-tied) a cada iteração.</span></p><p><span class="s" data-s="b2-p1-s0">O LLM atua como um &#39;arquiteto de pesos&#39;.</span> <span class="s" data-s="b2-p1-s1">Ele primeiro atribui um significado semântico a cada número oculto (hidden state) que um token carrega de um loop para o próximo.</span> <span class="s" data-s="b2-p1-s2">Por exemplo, em um problema de labirinto, um número oculto pode representar se a busca já alcançou uma célula específica.</span> <span class="s" data-s="b2-p1-s3">Em seguida, o LLM define todos os pesos do bloco usando fórmulas de forma fechada (closed-form formulas), garantindo que cada iteração do loop avance o algoritmo em exatamente um passo.</span></p><p><span class="s" data-s="b2-p2-s0">Essa abordagem tem duas vantagens fundamentais.</span> <span class="s" data-s="b2-p2-s1">Primeiro, os pesos escritos são interpretáveis por construção, pois cada dimensão oculta tem um significado explícito definido pelo LLM antes da codificação.</span> <span class="s" data-s="b2-p2-s2">Segundo, como o número de loops escala com o tamanho da entrada, os mesmos pesos generalizam para entradas muito maiores do que aquelas usadas para verificar o funcionamento inicial.</span> <span class="s" data-s="b2-p2-s3">Não há aprendizado estatístico envolvido; é uma implementação direta de um algoritmo conhecido na arquitetura de um transformador.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41432/figure5.webp" alt="Fluxo do método: o LLM recebe a descrição da tarefa e gera os pesos de um bloco que é repetido em loop para processar a entrada." loading="lazy">
+          <figcaption>
+            Fluxo do método: o LLM recebe a descrição da tarefa e gera os pesos de um bloco que é repetido em loop para processar a entrada.
+            <span class="source">Figura 5 do paper · Elsayed et al., arXiv:2612.41432</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b4-h">Metodologia: Do Prompt ao Transformador Funcional</span></h2>
+<p><span class="s" data-s="b4-p0-s0">O protocolo de construção começa com uma descrição textual da tarefa algorítmica.</span> <span class="s" data-s="b4-p0-s1">O LLM (especificamente o Qwen3-235B-A22B ou Claude Opus 5.5, dependendo da tarefa) é instruído a definir a estrutura de estados ocultos e a fórmula de atualização dos pesos.</span> <span class="s" data-s="b4-p0-s2">O LLM não apenas gera os pesos, mas também explica o raciocínio por trás de cada conexão, permitindo auditoria humana.</span> <span class="s" data-s="b4-p0-s3">Uma vez gerados, os pesos são aplicados a um transformador com um único bloco repetido.</span></p><p><span class="s" data-s="b4-p1-s0">A chave para o sucesso é a precisão numérica.</span> <span class="s" data-s="b4-p1-s1">Os autores observam que os scores de atenção em algumas tarefas (como &#39;Web of Lies&#39; e &#39;Shuffled Objects&#39;) podem atingir valores extremamente altos (cerca de 10^13).</span> <span class="s" data-s="b4-p1-s2">Isso exige o uso de números de 64 bits e uma implementação de softmax que subtrai o maior score antes da exponenciação para evitar estouro de precisão.</span> <span class="s" data-s="b4-p1-s3">Bibliotecas padrão de softmax podem falhar nesse cenário, retornando linhas de zeros e quebrando a execução.</span></p><p><span class="s" data-s="b4-p2-s0">O processo é iterativo.</span> <span class="s" data-s="b4-p2-s1">Se o primeiro conjunto de pesos falhar em um subconjunto de teste, o LLM é consultado novamente para corrigir ou ajustar os pesos.</span> <span class="s" data-s="b4-p2-s2">O objetivo é obter um conjunto de pesos que resolva 100% dos casos de treinamento.</span> <span class="s" data-s="b4-p2-s3">Diferente do fine-tuning, onde os pesos são ajustados gradualmente por gradiente descendente, aqui os pesos são definidos de uma vez só, baseados na lógica algorítmica.</span> <span class="s" data-s="b4-p2-s4">Isso transforma o problema de otimização em um problema de engenharia de prompts e verificação lógica.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b5-t">Por que o Gradiente Falha?</span></h3>
+          <p><span class="s" data-s="b5-c-s0">Nos experimentos com Maze-Hard, um transformador com 20.000 pesos escritos pelo LLM resolveu 100% dos labirintos.</span> <span class="s" data-s="b5-c-s1">No entanto, quando a mesma arquitetura foi treinada usando gradiente descendente, a acurácia foi de 0%.</span> <span class="s" data-s="b5-c-s2">Mesmo uma variante 16x mais larga, treinada com mais computação do que os baselines mais fortes, também falhou.</span> <span class="s" data-s="b5-c-s3">Isso sugere que o problema não é a capacidade do modelo, mas a dificuldade de encontrar os pesos corretos no espaço de otimização via gradiente.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b6-h">Resultados: Generalização e Custo</span></h2>
+<p><span class="s" data-s="b6-p0-s0">Os resultados são impressionantes em termos de acurácia e generalização.</span> <span class="s" data-s="b6-p0-s1">No benchmark Maze-Hard, o transformador escrito resolveu 100% dos labirintos de teste.</span> <span class="s" data-s="b6-p0-s2">O teste de generalização foi extremo: o mesmo modelo, sem qualquer ajuste, conseguiu resolver labirintos de até 100.000 x 100.000 células.</span> <span class="s" data-s="b6-p0-s3">Isso é possível porque a execução é determinística; cada loop avança o estado de forma previsível, independentemente do tamanho do mapa.</span></p><p><span class="s" data-s="b6-p1-s0">Em outros benchmarks, como &#39;Web of Lies&#39; (raciocínio lógico com declarações contraditórias) e &#39;Shuffled Objects&#39; (ordenação de objetos), os transformadores escritos também atingiram 100% de acurácia.</span> <span class="s" data-s="b6-p1-s1">O custo para construir esses modelos é baixo: entre 1 e 37 dólares em tokens de LLM por tarefa.</span> <span class="s" data-s="b6-p1-s2">Em comparação, modelos treinados levam de 2 a 55 horas em GPUs H200 e custam significativamente mais em energia e tempo de computação.</span></p><p><span class="s" data-s="b6-p2-s0">A Tabela 16 do paper mostra que os transformadores são robustos a mudanças de formatação, mas não invioláveis.</span> <span class="s" data-s="b6-p2-s1">Por exemplo, o &#39;Web of Lies&#39; transformer mantém 100% de acurácia mesmo com nomes de pessoas alterados ou reordenação de declarações.</span> <span class="s" data-s="b6-p2-s2">No entanto, se as declarações forem reescritas com outras palavras ou colocadas em uma única linha, a acurácia cai para 12,5%.</span> <span class="s" data-s="b6-p2-s3">Isso indica que o modelo depende da estrutura sintática específica que o LLM assumiu ao gerar os pesos, e não apenas do conteúdo lógico.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41432/figure10.webp" alt="Curvas de generalização: o modelo escrito mantém 100% de acurácia em inputs maiores, enquanto modelos treinados perdem performance." loading="lazy">
+          <figcaption>
+            Curvas de generalização: o modelo escrito mantém 100% de acurácia em inputs maiores, enquanto modelos treinados perdem performance.
+            <span class="source">Figura 10 do paper · Elsayed et al., arXiv:2612.41432</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b8-h">Limitações e Escopo</span></h2>
+<p><span class="s" data-s="b8-p0-s0">Apesar dos avanços, o paper reconhece limitações importantes.</span> <span class="s" data-s="b8-p0-s1">Primeiro, o método requer um algoritmo conhecido e bem definido.</span> <span class="s" data-s="b8-p0-s2">Ele não se aplica a tarefas abertas como modelagem de linguagem natural, onde não há uma regra algorítmica clara para codificar.</span> <span class="s" data-s="b8-p0-s3">Segundo, os transformadores têm limites explícitos impostos por suas tabelas de embedding, regras de loop e precisão numérica.</span> <span class="s" data-s="b8-p0-s4">Por exemplo, o transformador de Sudoku paga o custo computacional de um orçamento fixo de loops, mesmo que a solução seja encontrada antes.</span></p><p><span class="s" data-s="b8-p1-s0">Outra limitação é a sensibilidade à formatação de entrada.</span> <span class="s" data-s="b8-p1-s1">Em tarefas que envolvem leitura de texto, como &#39;Web of Lies&#39;, a estrutura da entrada deve ser consistente com o que o LLM assumiu ao gerar os pesos.</span> <span class="s" data-s="b8-p1-s2">Mudanças sutis na formatação podem quebrar a execução.</span> <span class="s" data-s="b8-p1-s3">Além disso, todos os experimentos usaram um único LLM para a escrita dos pesos.</span> <span class="s" data-s="b8-p1-s4">Embora isso demonstre a viabilidade da técnica, não está claro se outros LLMs ou combinações de modelos produziriam resultados equivalentes.</span></p><p><span class="s" data-s="b8-p2-s0">Os autores também apontam que combinar múltiplos módulos escritos em um único transformador permanece um problema em aberto.</span> <span class="s" data-s="b8-p2-s1">Atualmente, cada transformador é construído para uma tarefa específica.</span> <span class="s" data-s="b8-p2-s2">A composição de blocos escritos para formar sistemas mais complexos é uma direção futura promissora, mas ainda não explorada neste trabalho.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.41432/figure3.webp" alt="Detalhes do protocolo: o LLM formula e ajusta os pesos do transformador, com verificação humana e automática." loading="lazy">
+          <figcaption>
+            Detalhes do protocolo: o LLM formula e ajusta os pesos do transformador, com verificação humana e automática.
+            <span class="source">Figura 3 do paper · Elsayed et al., arXiv:2612.41432</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b10-h">Conclusão e Implicações</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O &#39;Looped Weight-Space Programming&#39; demonstra que, para tarefas algorítmicas específicas, a limitação principal não é o tamanho do modelo ou a capacidade de otimização, mas a dificuldade de encontrar os pesos corretos.</span> <span class="s" data-s="b10-p0-s1">Ao usar LLMs para escrever esses pesos diretamente, os autores criam soluções exatas que generalizam perfeitamente, sem o risco de overfitting ou falha de convergência do gradiente descendente.</span></p><p><span class="s" data-s="b10-p1-s0">Este trabalho tem implicações importantes para a pesquisa em interpretabilidade e otimização.</span> <span class="s" data-s="b10-p1-s1">Ao fornecer um &#39;conhecido&#39; exato (uma solução algorítmica perfeita) para problemas de teste, os autores oferecem um benchmark ideal para avaliar novos métodos de otimização e técnicas de interpretabilidade.</span> <span class="s" data-s="b10-p1-s2">Se um novo método de treinamento ou análise não puder reproduzir ou explicar o comportamento deste transformador escrito, há algo fundamental a ser aprendido.</span></p><p><span class="s" data-s="b10-p2-s0">Para a área de LLMs, a técnica muda o custo da execução longa: em vez de pagar tokens para cada passo de raciocínio em tempo de inferência, o custo é pago uma vez na construção dos pesos.</span> <span class="s" data-s="b10-p2-s1">Isso permite gerar respostas extremamente longas e complexas, que excederiam os limites de saída de modelos de texto tradicionais.</span> <span class="s" data-s="b10-p2-s2">O código e os pesos estão disponíveis no GitHub dos autores, convidando a comunidade a explorar e estender essa abordagem.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Transformadores com pesos escritos por LLMs resolvem 100% dos labirintos Maze-Hard, enquanto o mesmo modelo treinado com gradiente atinge 0%.</span></li><li><span class="s" data-s="k1">O método permite generalização para entradas massivas (100.000x100.000) porque a computação é determinística e não depende de aprendizado estatístico.</span></li><li><span class="s" data-s="k2">Cada tarefa custa entre 1 e 37 dólares em tokens de LLM para construir, eliminando a necessidade de horas de treinamento em GPUs.</span></li><li><span class="s" data-s="k3">Limitações incluem dependência de algoritmos conhecidos e sensibilidade a formatação de texto em algumas tarefas específicas.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.41432" rel="noopener">Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.41432" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

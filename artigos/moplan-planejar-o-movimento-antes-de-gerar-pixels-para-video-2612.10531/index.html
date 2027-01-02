@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoPlan: Planejar o movimento antes de gerar pixels para vídeo realista — arXiv em 5</title>
+<meta name="description" content="O paper MoPlan identifica falhas sistemáticas em modelos de imagem-para-vídeo e propõe uma arquitetura de dois estágios que planeja trajetórias explícitas, corrigindo física e coerência temporal.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MoPlan: Planejar o movimento antes de gerar pixels para vídeo realista">
+<meta property="og:description" content="O paper MoPlan identifica falhas sistemáticas em modelos de imagem-para-vídeo e propõe uma arquitetura de dois estágios que planeja trajetórias explícitas, corrigindo física e coerência temporal.">
+<meta property="og:image" content="../../assets/papers/2612.10531/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Vídeo</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.10531" rel="noopener">arXiv:2612.10531</a>
+    </div>
+    <h1><span class="s" data-s="t">MoPlan: Planejar o movimento antes de gerar pixels para vídeo realista</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">O paper MoPlan identifica falhas sistemáticas em modelos de imagem-para-vídeo e propõe uma arquitetura de dois estágios que planeja trajetórias explícitas, corrigindo física e coerência temporal.</span></p>
+    <p class="byline">
+      <span>Yang et al.</span>
+      <span>4 min de leitura</span>
+<span>07/12/2026</span>    </p>
+    <div class="listen" data-article="2612.10531" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=bmzlBl7A31s" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O problema da física implícita em I2V</span></h2>
+<p><span class="s" data-s="b0-p0-s0">A geração de vídeo a partir de uma única imagem e um prompt de texto (Image-to-Video ou I2V) tem avançado rapidamente, permitindo que cenas estáticas ganhem vida.</span> <span class="s" data-s="b0-p0-s1">No entanto, o realismo visual não garante correção física.</span> <span class="s" data-s="b0-p0-s2">Modelos atuais, como o Wan2.2-I2V-A14B, frequentemente produzem movimentos que violam as leis da física, mesmo que cada quadro individual pareça convincente.</span> <span class="s" data-s="b0-p0-s3">Os autores identificam que o problema central não é a qualidade dos pixels, mas a ausência de um componente explícito que decida qual objeto se move e para onde.</span></p><p><span class="s" data-s="b0-p1-s0">Em testes no benchmark PisaBench, o modelo Wan2.2-I2V-A14B levou uma mediana de 1,60 segundos para fazer um objeto cair metade da distância real, contra 0,23 segundos em vídeos reais.</span> <span class="s" data-s="b0-p1-s1">Isso indica uma gravidade efetiva muito mais fraca do que a realidade.</span> <span class="s" data-s="b0-p1-s2">Além disso, cinco modelos de código aberto analisados pelos autores exibem três falhas recorrentes que comprometem a utilidade desses geradores como simuladores de mundo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.10531/figure1.webp" alt="MoPlan corrige falhas de física como inventar objetos e mover a câmera indevidamente, seguindo prompts opostos e mantendo a câmera estática quando necessário." loading="lazy">
+          <figcaption>
+            MoPlan corrige falhas de física como inventar objetos e mover a câmera indevidamente, seguindo prompts opostos e mantendo a câmera estática quando necessário.
+            <span class="source">Figura 1 do paper · Yang et al., arXiv:2612.10531</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b2-h">Três falhas de movimento sistemáticas</span></h2>
+<p><span class="s" data-s="b2-p0-s0">Os autores categorizam as falhas em três tipos principais.</span> <span class="s" data-s="b2-p0-s1">A primeira é a Inércia: o modelo ignora mudanças no prompt de texto, continuando a gerar o movimento sugerido pelo primeiro quadro mesmo quando o texto solicita o oposto.</span> <span class="s" data-s="b2-p0-s2">Em cerca de metade dos pares de prompts opostos testados, o resultado visual não muda.</span> <span class="s" data-s="b2-p0-s3">A segunda é a Confabulação: o modelo inventa mãos ou objetos que não existem na imagem original ou na continuação real, adicionando elementos ausentes para justificar o movimento.</span> <span class="s" data-s="b2-p0-s4">A terceira é o Entrelaçamento (Entanglement): o movimento do objeto é acoplado incorretamente ao movimento da câmera.</span> <span class="s" data-s="b2-p0-s5">Se a câmera real é estática, o modelo gerado frequentemente a move ou a inclina na direção do objeto, criando uma ilusão de perspectiva falsa.</span></p>        <h2><span class="s" data-s="b3-h">A solução: Planejar antes de gerar</span></h2>
+<p><span class="s" data-s="b3-p0-s0">O MoPlan propõe uma mudança de paradigma: decidir o movimento antes de gerar os pixels.</span> <span class="s" data-s="b3-p0-s1">Em vez de confiar no denoising de pixels para inferir implicitamente a física, o método usa um preditor de movimento explícito.</span> <span class="s" data-s="b3-p0-s2">Este preditor calcula o deslocamento de cada objeto do primeiro quadro ao longo de quatro segundos, em coordenadas do primeiro quadro, assumindo que a câmera não se move.</span> <span class="s" data-s="b3-p0-s3">O plano de movimento é então usado para condicionar um gerador de vídeo, como o Wan2.2-I2V-A14B, através de um adaptador de movimento.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.10531/figure4.webp" alt="Visão geral do MoPlan: um preditor mapeia o primeiro quadro, máscaras de instância e texto para um plano de movimento independente de câmera, que condiciona o gerador." loading="lazy">
+          <figcaption>
+            Visão geral do MoPlan: um preditor mapeia o primeiro quadro, máscaras de instância e texto para um plano de movimento independente de câmera, que condiciona o gerador.
+            <span class="source">Figura 4 do paper · Yang et al., arXiv:2612.10531</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b5-h">Treinamento do preditor de movimento</span></h2>
+<p><span class="s" data-s="b5-p0-s0">O preditor é treinado com três fontes de dados: dados sintéticos contrafactuais, dados de simulação e vídeos reais.</span> <span class="s" data-s="b5-p0-s1">Os dados contrafactuais são cruciais para resolver a Inércia.</span> <span class="s" data-s="b5-p0-s2">Eles consistem em pares onde a mesma imagem de primeiro quadro é associada a prompts de texto diferentes, forçando o modelo a aprender que o texto é o único sinal para qual objeto deve se mover.</span> <span class="s" data-s="b5-p0-s3">Os dados de simulação e vídeos reais supervisionam a distância e a velocidade, garantindo que a física seja correta.</span> <span class="s" data-s="b5-p0-s4">Ao excluir o movimento da câmera do plano, o modelo evita o Entrelaçamento.</span></p>        <h2><span class="s" data-s="b6-h">Adaptação do gerador de vídeo</span></h2>
+<p><span class="s" data-s="b6-p0-s0">O segundo estágio envolve o ajuste fino (fine-tuning) do gerador de vídeo para seguir os planos medidos.</span> <span class="s" data-s="b6-p0-s1">Os autores usam Supervised Fine-Tuning (SFT) com 21.572 clipes distintos de datasets como PhyCo, Physics 101 e Something-Something V2.</span> <span class="s" data-s="b6-p0-s2">O modelo aprende a gerar pixels que correspondem às trajetórias previstas pelo preditor.</span> <span class="s" data-s="b6-p0-s3">Para lidar com planos preditos pelo próprio MoPlan (e não apenas dados reais), um terceiro estágio usa Aprendizado por Reforço (RL).</span> <span class="s" data-s="b6-p0-s4">O RL ajusta o gerador para maximizar uma recompensa baseada na trajetória, melhorando a robustez do sistema.</span></p>        <h2><span class="s" data-s="b7-h">Resultados quantitativos</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Sob o mesmo protocolo de geração, o MoPlan melhora significativamente o Wan2.2-I2V-A14B em todos os benchmarks.</span> <span class="s" data-s="b7-p0-s1">No PisaBench, o tempo mediano para cair metade da distância real cai de 1,60 segundos para 0,28 segundos.</span> <span class="s" data-s="b7-p0-s2">A proporção de quedas com gravidade efetiva dentro de um fator de 2 da real sobe de 2,5% para 43,6%.</span> <span class="s" data-s="b7-p0-s3">No Physics-IQ, a pontuação Verified sobe de 31,8 para 41,4, a mais alta entre os métodos comparados.</span> <span class="s" data-s="b7-p0-s4">No Morpheus, a invariância física sobe de 0,659 para 0,781, superando o PhiZero.</span> <span class="s" data-s="b7-p0-s5">O MoPlan também atinge a maior pontuação de IQ Físico e invariância física entre os métodos comparados, com protocolos de geração idênticos.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b8-t">Limitações e escopo</span></h3>
+          <p><span class="s" data-s="b8-c-s0">O MoPlan não resolve todos os problemas de geração de vídeo.</span> <span class="s" data-s="b8-c-s1">Ele assume que a câmera é estática ou que seu movimento pode ser ignorado no plano de movimento.</span> <span class="s" data-s="b8-c-s2">A edição explícita do plano para controle fino de movimento permanece como trabalho futuro.</span> <span class="s" data-s="b8-c-s3">Além disso, o método depende da qualidade do preditor de movimento e do gerador base.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b9-h">Correção das falhas específicas</span></h2>
+<p><span class="s" data-s="b9-p0-s0">O MoPlan também aborda diretamente as três falhas identificadas.</span> <span class="s" data-s="b9-p0-s1">Na análise de Inércia, o modelo segue corretamente prompts opostos, enquanto o Wan2.2 base falha em 39-63% dos casos.</span> <span class="s" data-s="b9-p0-s2">Para a Confabulação, em imagens sem pessoas, o MoPlan não inventa mãos ou objetos, ao contrário dos 15-46% de erros do modelo base.</span> <span class="s" data-s="b9-p0-s3">No Entrelaçamento, o MoPlan mantém a câmera estática quando a câmera real é estática, reduzindo drasticamente os movimentos de câmera desnecessários que ocorriam em 43% dos clipes do modelo base.</span></p>        <h2><span class="s" data-s="b10-h">Conclusão</span></h2>
+<p><span class="s" data-s="b10-p0-s0">O MoPlan demonstra que a correção de movimento em I2V requer decisões explícitas sobre física e trajetória, não apenas a geração de pixels realistas.</span> <span class="s" data-s="b10-p0-s1">Ao separar o planejamento do movimento da geração de pixels, o método corrige falhas fundamentais de física e coerência, estabelecendo um novo padrão para a precisão física em geração de vídeo.</span> <span class="s" data-s="b10-p0-s2">Os autores deixam em aberto a possibilidade de editar explicitamente os planos para controle de movimento, sugerindo direções futuras para a pesquisa.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Modelos I2V atuais falham em física devido à ausência de planejamento explícito de movimento, gerando quedas lentas e objetos inventados.</span></li><li><span class="s" data-s="k1">O MoPlan prediz trajetórias de objetos antes de gerar pixels, usando um preditor treinado com dados contrafactuais e simulações.</span></li><li><span class="s" data-s="k2">O método corrige Inércia, Confabulação e Entrelaçamento, melhorando a precisão física e a consistência temporal dos vídeos gerados.</span></li><li><span class="s" data-s="k3">O ganho quantitativo é significativo: o tempo de queda no PisaBench cai de 1,60s para 0,28s, e a invariância física sobe para 0,781.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.10531" rel="noopener">Decide Motion Before Pixels: Planning Object Motion for Image-to-Video Generation</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.10531" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treinando Agentes de Busca na Fronteira: Síntese Guiada por Política — arXiv em 5</title>
+<meta name="description" content="Este paper apresenta o Cirrus-Search-35B, um modelo que melhora sua capacidade de pesquisa usando seus próprios erros para gerar tarefas de treinamento mais difíceis, eliminando a necessidade de busca na web real durante o treino.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Treinando Agentes de Busca na Fronteira: Síntese Guiada por Política">
+<meta property="og:description" content="Este paper apresenta o Cirrus-Search-35B, um modelo que melhora sua capacidade de pesquisa usando seus próprios erros para gerar tarefas de treinamento mais difíceis, eliminando a necessidade de busca na web real durante o treino.">
+<meta property="og:image" content="../../assets/papers/2612.28290/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="wordmark" href="../../">arXiv <em>em 5</em></a>
+    <nav class="site-nav">
+      <a class="send-paper" href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a>
+      <a class="icon-link" href="https://instagram.com/arxivemcinco" rel="noopener" target="_blank"
+         aria-label="arXiv em 5 no Instagram" title="@arxivemcinco no Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<article>
+  <header class="article-head wrap">
+    <a class="back" href="../../">← Todos os artigos</a>
+    <div class="article-meta">
+      <span class="chip"><span class="dot"></span>Agentes</span>
+      <a class="arxiv-id" href="https://arxiv.org/abs/2612.28290" rel="noopener">arXiv:2612.28290</a>
+    </div>
+    <h1><span class="s" data-s="t">Treinando Agentes de Busca na Fronteira: Síntese Guiada por Política</span></h1>
+    <p class="dek"><span class="s" data-s="d-s0">Este paper apresenta o Cirrus-Search-35B, um modelo que melhora sua capacidade de pesquisa usando seus próprios erros para gerar tarefas de treinamento mais difíceis, eliminando a necessidade de busca na web real durante o treino.</span></p>
+    <p class="byline">
+      <span>Miao et al.</span>
+      <span>6 min de leitura</span>
+<span>17/12/2026</span>    </p>
+    <div class="listen" data-article="2612.28290" data-api="http://127.0.0.1:8001">
+      <button class="listen-read" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Ouvir o artigo
+      </button>
+      <a class="listen-yt" href="https://www.youtube.com/watch?v=C5H-IXGaryE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        Ouça no YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="article-body wrap">
+        <h2><span class="s" data-s="b0-h">O Problema da Busca Autônoma</span></h2>
+<p><span class="s" data-s="b0-p0-s0">Agentes baseados em LLMs frequentemente precisam investigar questões que não estão contidas em seus dados de treinamento.</span> <span class="s" data-s="b0-p0-s1">Isso envolve pesquisar repositórios de código ou relatórios internos e, em seguida, buscar na web por estudos recentes.</span> <span class="s" data-s="b0-p0-s2">O desafio não é apenas encontrar informações, mas decidir quais ferramentas usar, quais consultas fazer e quando parar de buscar, mesmo quando o histórico de pesquisa excede a janela de contexto do modelo.</span></p><p><span class="s" data-s="b0-p1-s0">Treinar esses agentes para fazer essas decisões é difícil por três motivos principais.</span> <span class="s" data-s="b0-p1-s1">Primeiro, a busca na web real é cara e lenta.</span> <span class="s" data-s="b0-p1-s2">APIs de busca cobram por requisição e têm limites de taxa, o que torna inviável coletar grandes quantidades de dados de treinamento (rollouts) necessários para o aprendizado por reforço.</span></p><p><span class="s" data-s="b0-p2-s0">Segundo, criar perguntas de treinamento adequadas em escala é complexo.</span> <span class="s" data-s="b0-p2-s1">Uma pergunta precisa ter uma resposta verificável e exigir investigação sustentada.</span> <span class="s" data-s="b0-p2-s2">Se a pergunta for muito fácil, o modelo a resolve rapidamente sem aprender nada novo.</span> <span class="s" data-s="b0-p2-s3">Se for ambígua, o modelo pode encontrar uma resposta alternativa que satisfaz as pistas, mas não a resposta de referência, gerando ruído nos dados de treinamento.</span></p><p><span class="s" data-s="b0-p3-s0">Terceiro, buscas longas complicam a coleta de dados e a supervisão.</span> <span class="s" data-s="b0-p3-s1">Diferentes tentativas da mesma pergunta podem ter comprimentos variáveis, atrasando a atualização do modelo.</span> <span class="s" data-s="b0-p3-s2">Além disso, se o modelo encontrar uma resposta plausível cedo demais, ele pode parar de buscar, aprendendo um comportamento de &#34;atalho&#34; que falha em perguntas mais difíceis que exigem verificação completa.</span></p>        <h2><span class="s" data-s="b1-h">A Solução: Cirrus-Search-35B e Síntese de Tarefas</span></h2>
+<p><span class="s" data-s="b1-p0-s0">Para contornar esses obstáculos, os autores da Georgia Institute of Technology, Google Cloud AI e Google Research propõem o Cirrus-Search-35B, treinado a partir do Qwen3.5-35B-A3B.</span> <span class="s" data-s="b1-p0-s1">A ideia central é usar o próprio agente para refinar as perguntas nas quais ele será treinado.</span> <span class="s" data-s="b1-p0-s2">Em vez de depender de dados estáticos, o modelo gera novas tarefas baseadas em seus próprios fracassos e sucessos, criando um ciclo de autoaperfeiçoamento.</span></p><p><span class="s" data-s="b1-p1-s0">Para tornar esse processo economicamente viável, os autores desenvolveram um ambiente de busca local.</span> <span class="s" data-s="b1-p1-s1">Este ambiente simula a busca na web real sobre um corpus de 645 milhões de documentos.</span> <span class="s" data-s="b1-p1-s2">A recuperação de informações e os trechos (snippets) são calibrados para aproximar a experiência da busca na web real, permitindo que o modelo generalize para tarefas de busca ao vivo sem necessidade de adaptação adicional.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.28290/figure2.webp" alt="Ilustração do ambiente de busca local. O modelo interage com um índice de 645 milhões de documentos, simulando a latência e os resultados da web real para treinar de forma econômica." loading="lazy">
+          <figcaption>
+            Ilustração do ambiente de busca local. O modelo interage com um índice de 645 milhões de documentos, simulando a latência e os resultados da web real para treinar de forma econômica.
+            <span class="source">Figura 2 do paper · Miao et al., arXiv:2612.28290</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b3-h">Construindo Perguntas com Grafos de Evidência</span></h2>
+<p><span class="s" data-s="b3-p0-s0">A síntese de perguntas não é aleatória.</span> <span class="s" data-s="b3-p0-s1">Os autores utilizam grafos de evidência extraídos de artigos da Wikipedia hiperligados.</span> <span class="s" data-s="b3-p0-s2">As entidades são os nós e as relações factuais são as arestas.</span> <span class="s" data-s="b3-p0-s3">Essas estruturas fornecem as &#34;pistas&#34; necessárias para formar perguntas multi-hop, onde a resposta requer conectar informações de várias páginas.</span></p><p><span class="s" data-s="b3-p1-s0">Durante a síntese, o ambiente local é usado para avaliar a dificuldade das perguntas.</span> <span class="s" data-s="b3-p1-s1">O modelo atual tenta resolver a pergunta gerada.</span> <span class="s" data-s="b3-p1-s2">Se ele falha ou leva muitas etapas, a pergunta é considerada difícil o suficiente para gerar aprendizado.</span> <span class="s" data-s="b3-p1-s3">Se ele a resolve rapidamente, a pergunta é descartada ou refinada.</span> <span class="s" data-s="b3-p1-s4">Isso garante que o modelo esteja sempre sendo desafiado na &#34;fronteira de capacidade&#34;, nem muito fácil, nem impossível.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.28290/figure7.webp" alt="Os dois loops de síntese. O loop de alta vazão filtra rascunhos em lotes, enquanto o loop guiado por verificação checa cada pista contra a fonte original para garantir qualidade e dificuldade." loading="lazy">
+          <figcaption>
+            Os dois loops de síntese. O loop de alta vazão filtra rascunhos em lotes, enquanto o loop guiado por verificação checa cada pista contra a fonte original para garantir qualidade e dificuldade.
+            <span class="source">Figura 7 do paper · Miao et al., arXiv:2612.28290</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b5-h">Dois Loops de Síntese para Diferentes Estágios</span></h2>
+<p><span class="s" data-s="b5-p0-s0">Os autores propõem dois loops de síntese de tarefas para diferentes estágios do treinamento.</span> <span class="s" data-s="b5-p0-s1">O primeiro é um loop de alta vazão que filtra rascunhos em lotes.</span> <span class="s" data-s="b5-p0-s2">Ele usa perguntas mais fáceis para um início frio (cold start) com SFT (Supervised Fine-Tuning).</span> <span class="s" data-s="b5-p0-s3">Isso estabelece uma linha de base sólida antes de introduzir complexidade.</span></p><p><span class="s" data-s="b5-p1-s0">O segundo loop é guiado por verificação.</span> <span class="s" data-s="b5-p1-s1">Ele verifica cada pista contra sua fonte original e busca por perguntas de maior qualidade e dificuldade.</span> <span class="s" data-s="b5-p1-s2">As perguntas geradas por este loop são usadas para o aprendizado por reforço (RL) assíncrono.</span> <span class="s" data-s="b5-p1-s3">Essa separação permite que o modelo primeiro aprenda a estrutura básica da busca e depois refine sua estratégia para problemas complexos.</span></p>        <aside class="callout">
+          <h3><span class="s" data-s="b6-t">Por que dois loops?</span></h3>
+          <p><span class="s" data-s="b6-c-s0">Usar perguntas fáceis primeiro para SFT estabiliza o modelo.</span> <span class="s" data-s="b6-c-s1">Pular direto para RL com perguntas difíceis pode levar a instabilidade ou convergência prematura para soluções superficiais.</span> <span class="s" data-s="b6-c-s2">A transição gradual é crucial.</span></p>
+        </aside>
+        <h2><span class="s" data-s="b7-h">Recompensa Baseada em Evidências</span></h2>
+<p><span class="s" data-s="b7-p0-s0">Um componente crítico do treinamento é a função de recompensa.</span> <span class="s" data-s="b7-p0-s1">Em vez de dar crédito apenas por acertar a resposta final, os autores usam uma recompensa baseada em eventos (outcome-gated).</span> <span class="s" data-s="b7-p0-s2">O crédito é dado apenas se a resposta final estiver correta E se o relatório final cobrir totalmente as afirmações derivadas do grafo de evidências.</span></p><p><span class="s" data-s="b7-p1-s0">Além disso, a recompensa considera a compressão do contexto.</span> <span class="s" data-s="b7-p1-s1">O modelo é incentivado a preservar as evidências coletadas que suportam a resposta, mesmo quando o histórico de busca se torna muito longo.</span> <span class="s" data-s="b7-p1-s2">Isso força o agente a aprender a distinguir entre informações relevantes e ruído, uma habilidade essencial para buscas de longo prazo.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.28290/figure8.webp" alt="O ciclo de autoaperfeiçoamento. O modelo gera tarefas, é treinado e usa a nova política para criar questões mais difíceis, fechando o loop de melhoria contínua." loading="lazy">
+          <figcaption>
+            O ciclo de autoaperfeiçoamento. O modelo gera tarefas, é treinado e usa a nova política para criar questões mais difíceis, fechando o loop de melhoria contínua.
+            <span class="source">Figura 8 do paper · Miao et al., arXiv:2612.28290</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b9-h">Resultados e Generalização</span></h2>
+<p><span class="s" data-s="b9-p0-s0">Os resultados mostram ganhos significativos em cada etapa.</span> <span class="s" data-s="b9-p0-s1">No conjunto de avaliação interno, a precisão saltou de 17,5% para o modelo base, para 46,8% após o SFT.</span> <span class="s" data-s="b9-p0-s2">Após a primeira rodada de RL, a precisão chegou a 69,6%, e após a segunda rodada, atingiu 73,1%.</span> <span class="s" data-s="b9-p0-s3">Isso representa um ganho total de 55,6 pontos percentuais.</span></p><p><span class="s" data-s="b9-p1-s0">O que é particularmente impressionante é a generalização.</span> <span class="s" data-s="b9-p1-s1">Como todo o pós-treinamento foi feito no ambiente local, o Cirrus-Search-35B generalizou diretamente para a busca na web real sem adaptação adicional.</span> <span class="s" data-s="b9-p1-s2">Em benchmarks como BrowseComp, o modelo alcançou 85,6%, e no DeepSearchQA, 88,0%.</span></p>        <figure class="figure">
+          <img src="../../assets/papers/2612.28290/figure9.webp" alt="Dinâmica de treinamento. A precisão no conjunto de avaliação interno aumenta consistentemente após cada rodada de RL, mostrando a eficácia da síntese guiada por política." loading="lazy">
+          <figcaption>
+            Dinâmica de treinamento. A precisão no conjunto de avaliação interno aumenta consistentemente após cada rodada de RL, mostrando a eficácia da síntese guiada por política.
+            <span class="source">Figura 9 do paper · Miao et al., arXiv:2612.28290</span>
+          </figcaption>
+        </figure>
+        <h2><span class="s" data-s="b11-h">Configuração Multi-Agente e Comparação</span></h2>
+<p><span class="s" data-s="b11-p0-s0">Os autores também avaliaram uma configuração multi-agente, o Cirrus-Search-35B-M, onde múltiplos agentes colaboram.</span> <span class="s" data-s="b11-p0-s1">Essa configuração elevou as pontuações para 89,1% no BrowseComp, 59,4% no HLE (com ferramentas) e 90,9% no DeepSearchQA.</span> <span class="s" data-s="b11-p0-s2">Esses resultados rivalizam com muitos modelos de fronteira, apesar do Cirrus-Search-35B ter apenas 35 bilhões de parâmetros.</span></p><p><span class="s" data-s="b11-p1-s0">Isso sugere que a qualidade do treinamento e a arquitetura do agente são tão importantes quanto o tamanho do modelo.</span> <span class="s" data-s="b11-p1-s1">Ao focar na síntese de tarefas desafiadoras e na recompensa baseada em evidências, os autores demonstraram que é possível alcançar alto desempenho com recursos computacionais moderados.</span></p>        <h2><span class="s" data-s="b12-h">Limitações e Escopo</span></h2>
+<p><span class="s" data-s="b12-p0-s0">Apesar dos resultados promissores, o paper tem limitações.</span> <span class="s" data-s="b12-p0-s1">O ambiente local, embora calibrado para a web real, ainda é uma simulação.</span> <span class="s" data-s="b12-p0-s2">Pode haver diferenças sutis na distribuição de dados ou na latência que afetam o desempenho em cenários de produção reais.</span> <span class="s" data-s="b12-p0-s3">Além disso, a síntese de perguntas depende da qualidade dos grafos de evidência da Wikipedia.</span> <span class="s" data-s="b12-p0-s4">Se o grafo estiver incompleto ou desatualizado, as perguntas geradas podem ser enviesadas ou inválidas.</span></p><p><span class="s" data-s="b12-p1-s0">Outra limitação é a complexidade do sistema.</span> <span class="s" data-s="b12-p1-s1">Manter dois loops de síntese e um ambiente de busca local requer infraestrutura significativa.</span> <span class="s" data-s="b12-p1-s2">Embora seja mais barato que a busca na web real, ainda é um custo não trivial para equipes menores.</span> <span class="s" data-s="b12-p1-s3">Finalmente, o paper foca em perguntas factuais e de múltiplas etapas.</span> <span class="s" data-s="b12-p1-s4">A eficácia do método em tarefas de busca mais abertas ou criativas não é explorada.</span></p>        <h2><span class="s" data-s="b13-h">Conclusão</span></h2>
+<p><span class="s" data-s="b13-p0-s0">O Cirrus-Search-35B demonstra que agentes de busca podem melhorar significativamente através da síntese de tarefas guiada por política.</span> <span class="s" data-s="b13-p0-s1">Ao usar seus próprios erros para gerar perguntas mais difíceis e validar essas perguntas com grafos de evidência, os autores criaram um ciclo de aprendizado robusto.</span> <span class="s" data-s="b13-p0-s2">A combinação de SFT inicial com RL assíncrono e recompensas baseadas em evidências permite que o modelo aprenda a buscar de forma eficiente e precisa.</span></p><p><span class="s" data-s="b13-p1-s0">Este trabalho abre caminho para futuros agentes autônomos que podem melhorar continuamente sem depender de grandes conjuntos de dados estáticos ou custos elevados de API.</span> <span class="s" data-s="b13-p1-s1">A chave está em fazer o modelo ensinar a si mesmo, na fronteira de suas capacidades atuais.</span></p>
+    <section class="takeaways">
+      <h2><span class="s" data-s="k-h">O que fica</span></h2>
+      <ul><li><span class="s" data-s="k0">Os autores criam um ambiente local com 645 milhões de documentos para simular a web, reduzindo custos e latência durante o treinamento.</span></li><li><span class="s" data-s="k1">O método usa grafos de evidência da Wikipedia para gerar perguntas multi-hop, onde a dificuldade é medida pelo próprio modelo.</span></li><li><span class="s" data-s="k2">Dois loops de síntese filtram rascunhos e verificam fontes, garantindo que o modelo treine apenas em tarefas válidas e desafiadoras.</span></li><li><span class="s" data-s="k3">A precisão saltou de 46,8% para 73,1% após refinamentos, rivalizando com modelos muito maiores em benchmarks de busca.</span></li></ul>
+    </section>
+
+    <p class="paper-link">
+      Paper original: <a href="https://arxiv.org/abs/2612.28290" rel="noopener">Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis</a>
+    </p>
+    <p class="back-bottom"><a href="../../">← Todos os artigos</a></p>
+
+    <section class="engage" data-article="2612.28290" data-api="http://127.0.0.1:8001">
+      <button class="like" type="button" aria-pressed="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="like-label">Curtir</span>
+        <span class="like-count" hidden>0</span>
+      </button>
+
+      <h2 class="comments-title">Comentários</h2>
+      <p class="comments-empty" hidden>Nenhum comentário ainda. Seja o primeiro.</p>
+      <ol class="comments"></ol>
+
+      <form class="comment-form" novalidate>
+        <label class="sr-only" for="c-author">Seu nome</label>
+        <input id="c-author" name="author" placeholder="Seu nome" maxlength="40" required>
+        <label class="sr-only" for="c-body">Comentário</label>
+        <textarea id="c-body" name="body" rows="4" placeholder="O que você achou?" maxlength="2000" required></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row">
+          <button type="submit">Enviar</button>
+          <span class="form-note">Sem cadastro. Seu comentário aparece depois de aprovado.</span>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <script src="../../assets/engage.js" defer></script>
+    <script src="../../assets/reader.js" defer></script>
+  </div>
+</article>
+
+<div class="reader" hidden role="region" aria-label="Leitura em voz">
+  <div class="reader-inner">
+    <button class="reader-toggle" type="button" aria-label="Pausar">❚❚</button>
+    <div class="reader-info">
+      <span class="reader-status">Lendo</span>
+      <span class="reader-voice"></span>
+    </div>
+    <div class="reader-bar"><div class="reader-fill"></div></div>
+    <button class="reader-follow" type="button" hidden>Voltar à leitura</button>
+    <button class="reader-stop" type="button" aria-label="Parar a leitura">✕</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p><strong>arXiv em 5</strong> — Um paper por dia, explicado de verdade — para ler e para ouvir.</p>
+    <p><a href="https://t.me/arxivemcinco_bot" rel="noopener" target="_blank">Envie seu paper</a> pelo Telegram e ele vira vídeo, carrossel e artigo aqui.</p>
+    <p>Os textos são produzidos com apoio de IA a partir dos papers originais e revisados antes da publicação. As figuras pertencem aos autores dos papers e são reproduzidas com crédito.</p>
+  </div>
+</footer>
+</body>
+</html>
